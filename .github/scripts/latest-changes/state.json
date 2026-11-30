@@ -18,7 +18,6 @@
     "1c23e52fcf5b9c44be18b7d9c17004f63a629dfd": "2026-10-15",
     "8bdcebc7ddf2f5083d1aeee3a8546cacd5cfe086": "2026-10-15",
     "e76d0087548b3d62ac5c05da9e874a165d6fc677": "2026-10-15",
-    "f682c0ffeb2d86211eba501d21995ee53fb3ef72": "2026-09-01",
     "62bc828db6d97af307180314e7019f7675ba43f8": "2026-09-02",
     "2da81964f9a02bf10e7e29f6b3d293dcb53b76f0": "2026-09-02",
     "27ee7d88dc1867e4ab635f90e62eaeddfc129ee8": "2026-09-02",
@@ -422,19 +421,6 @@
     "b42db935bd22f2b303db66d7d0bd0f4c52e1087a": "2026-09-21",
     "8e4d2901d8607b75816478423a70d8cad9071e58": "2026-09-21",
     "9d583fe2b3f564444dc7e549b1ebbaa615dda506": "2026-10-16",
-    "0369cdea63e0cf2bbaf40a163367076e906c342f": "2026-09-01",
-    "c3df25984ae15a3486f0948a15c7d9358c57161f": "2026-09-01",
-    "6b2bc971fb00fcbedafba235f9192505a8b125e3": "2026-09-01",
-    "5d6675567270e4c7157252a066d558089bdbdfd6": "2026-09-01",
-    "0e1394569359da2cb4a253e8305ed22d2a26b3c1": "2026-09-01",
-    "2293c3de3d48a1e1e238e652f06caa93304832e4": "2026-09-01",
-    "3d5e2116fa3bf9e3ee5f6efa126e0b3dbf6b016a": "2026-09-01",
-    "9b73d6d89e2a4ddfb8ffe64691ca852394009b01": "2026-09-01",
-    "157803472bdae7390efd8a90850959df74439a38": "2026-09-01",
-    "50ae6a44a9739c74ef6e01219965156e4195aed1": "2026-09-01",
-    "d5ab3e6ae2e37350d61a1080e9d5d2be134c8ff0": "2026-09-01",
-    "4ccde393ad2fc8893d374e34c1e051e37d2ae943": "2026-09-01",
-    "cea014d4d0ed0fab6d8a3338c7b9af89924aeb83": "2026-09-01",
     "20dc83dda5b87ab223e98951134867d13ef88abb": "2026-09-02",
     "06000c3ff67eb8a32148a48a0b1bb8a937edb12a": "2026-09-02",
     "4146579596e9dad9f18ea48503c6d6d279662137": "2026-09-02",
@@ -4467,51 +4453,6 @@
       "description": "Added documentation for font settings configuration at the business profile level in Omnia 7.12 and later.",
       "sources": [
         "883aa2259dc1acb61c3e5947b06c4bcdc11e30d4"
-      ]
-    },
-    {
-      "date": "2026-09-01",
-      "path": "general-assets/rtf-editor/index.rst",
-      "classification": "Added information",
-      "description": "Added Call to action feature documentation with instructions and examples for creating link buttons in RTF editor text, available in Omnia 7.12+.",
-      "sources": [
-        "0e1394569359da2cb4a253e8305ed22d2a26b3c1",
-        "2293c3de3d48a1e1e238e652f06caa93304832e4"
-      ]
-    },
-    {
-      "date": "2026-09-01",
-      "path": "admin-settings/tenant-settings/webcontent-managament/reindex-pages-semantic-search/index.rst",
-      "classification": "New page",
-      "description": "New page documenting the semantic search reindex feature for managing page indexing in Omnia web content management.",
-      "sources": [
-        "157803472bdae7390efd8a90850959df74439a38",
-        "4ccde393ad2fc8893d374e34c1e051e37d2ae943",
-        "50ae6a44a9739c74ef6e01219965156e4195aed1",
-        "cea014d4d0ed0fab6d8a3338c7b9af89924aeb83",
-        "d5ab3e6ae2e37350d61a1080e9d5d2be134c8ff0"
-      ]
-    },
-    {
-      "date": "2026-09-01",
-      "path": "admin-settings/tenant-settings/webcontent-managament/index.rst",
-      "classification": "Navigation update",
-      "description": "Added link to semantic search reindexing section and updated screenshot for version 7.12.",
-      "sources": [
-        "3d5e2116fa3bf9e3ee5f6efa126e0b3dbf6b016a",
-        "9b73d6d89e2a4ddfb8ffe64691ca852394009b01"
-      ]
-    },
-    {
-      "date": "2026-09-01",
-      "path": "admin-settings/business-group-settings/settings/theme/index.rst",
-      "classification": "Added information",
-      "description": "Added Call to action style section with guidance on setting general button styles for the RTF editor in Omnia 7.12 and later.",
-      "sources": [
-        "0369cdea63e0cf2bbaf40a163367076e906c342f",
-        "5d6675567270e4c7157252a066d558089bdbdfd6",
-        "6b2bc971fb00fcbedafba235f9192505a8b125e3",
-        "c3df25984ae15a3486f0948a15c7d9358c57161f"
       ]
     }
   ]

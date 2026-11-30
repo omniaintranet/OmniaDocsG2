@@ -1181,15 +1181,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `User sync - sign-off requests <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/sign-off-requests-613/user-sync-sign-off-requests/index.html>`__ — **New page**
   Added documentation for the user sync feature in sign-off requests, describing how group membership changes are automatically synchronized with active requests.
-
-1 September 2026
-----------------
-
-* `Editing text with the RTF editor <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/rtf-editor/index.html>`__ — **Added information**
-  Added Call to action feature documentation with instructions and examples for creating link buttons in RTF editor text, available in Omnia 7.12+.
-
-* `Semantic search - reindex content <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/webcontent-managament/reindex-pages-semantic-search/index.html>`__ — **New page**
-  New page documenting the semantic search reindex feature for managing page indexing in Omnia web content management.
-
-* `Theme for the business profile <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/settings/theme/index.html>`__ — **Added information**
-  Added Call to action style section with guidance on setting general button styles for the RTF editor in Omnia 7.12 and later.
