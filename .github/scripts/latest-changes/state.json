@@ -18,9 +18,6 @@
     "1c23e52fcf5b9c44be18b7d9c17004f63a629dfd": "2026-10-15",
     "8bdcebc7ddf2f5083d1aeee3a8546cacd5cfe086": "2026-10-15",
     "e76d0087548b3d62ac5c05da9e874a165d6fc677": "2026-10-15",
-    "62bc828db6d97af307180314e7019f7675ba43f8": "2026-09-02",
-    "2da81964f9a02bf10e7e29f6b3d293dcb53b76f0": "2026-09-02",
-    "27ee7d88dc1867e4ab635f90e62eaeddfc129ee8": "2026-09-02",
     "c7477f47a31c53cf5acbed3db00a1d4eee88a8e1": "2026-09-03",
     "7614f65bbf43f63278e119d10d350708639fe7f3": "2026-09-03",
     "f55e1a499c1e29cde504eb9e7939b16b7f9d3e0f": "2026-09-03",
@@ -421,28 +418,6 @@
     "b42db935bd22f2b303db66d7d0bd0f4c52e1087a": "2026-09-21",
     "8e4d2901d8607b75816478423a70d8cad9071e58": "2026-09-21",
     "9d583fe2b3f564444dc7e549b1ebbaa615dda506": "2026-10-16",
-    "20dc83dda5b87ab223e98951134867d13ef88abb": "2026-09-02",
-    "06000c3ff67eb8a32148a48a0b1bb8a937edb12a": "2026-09-02",
-    "4146579596e9dad9f18ea48503c6d6d279662137": "2026-09-02",
-    "63819dda7d1f598bf6a56d1f9d6c6676df65224e": "2026-09-02",
-    "4b5f277bc8b7e678126ab8c5c310b9cff7540015": "2026-09-02",
-    "6cf07dbd34c9d497fe406111ccfb514ba0735a5e": "2026-09-02",
-    "c354e54ce8854eaf1e7ca3f4a8fba681522a5262": "2026-09-02",
-    "d0ea3449a4faba5c173a4c5f0012d884782de012": "2026-09-02",
-    "9f89fdd51d8d3258e6cb69e1ed9d21f15410504a": "2026-09-02",
-    "0499cddf5ad68dbe530550d9a03edc6bedfb7f4b": "2026-09-02",
-    "822b0b473899e05fb0c5a5f747cb0c14cab7c127": "2026-09-02",
-    "bbfd3576e001dd41af2ea0a973d67d3aece7c687": "2026-09-02",
-    "aaada0d926f78338b8bb06e133bf503ad191caea": "2026-09-02",
-    "e673e70cd7fd505a285a692a338548aec0218393": "2026-09-02",
-    "08823cb6cb49d8696e2deb9b4b1f595183fdba01": "2026-09-02",
-    "883aa2259dc1acb61c3e5947b06c4bcdc11e30d4": "2026-09-02",
-    "858c6bbc0c54c896ef56263758a6b7e80aaecbe6": "2026-09-02",
-    "290389759da373b2efa7169938a132710c7cf7ee": "2026-09-02",
-    "c92ca193e53414ffee52e2c2d4eb08844ebc0c31": "2026-09-02",
-    "f2e3b9d800e87256da615cbcbe5425779e6ee6b9": "2026-09-02",
-    "6d5a932dfd471374a568ef41ab46d4ca39f92f89": "2026-09-02",
-    "ed63fb0d98b4ab62831a0a0110a74f52df242d28": "2026-09-02",
     "28fb007ef840469c5ea86c9b76c28108b43cd757": "2026-09-03",
     "209004a8c5475a8c7e8ce1e468a5483a4e21bd3c": "2026-10-16",
     "f3779c6548cc96f0bb90044806ea9db155adcdd9": "2026-10-16",
@@ -4374,85 +4349,6 @@
       "description": "Clarified that font settings can be inherited from tenant or customized per business profile, with guidance referencing the tenant settings documentation.",
       "sources": [
         "28fb007ef840469c5ea86c9b76c28108b43cd757"
-      ]
-    },
-    {
-      "date": "2026-09-02",
-      "path": "admin-settings/tenant-settings/sign-off-requests-613/user-sync-sign-off-requests/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for the user sync feature in sign-off requests, describing how group membership changes are automatically synchronized with active requests.",
-      "sources": [
-        "20dc83dda5b87ab223e98951134867d13ef88abb",
-        "4b5f277bc8b7e678126ab8c5c310b9cff7540015",
-        "63819dda7d1f598bf6a56d1f9d6c6676df65224e",
-        "6cf07dbd34c9d497fe406111ccfb514ba0735a5e",
-        "822b0b473899e05fb0c5a5f747cb0c14cab7c127",
-        "9f89fdd51d8d3258e6cb69e1ed9d21f15410504a",
-        "bbfd3576e001dd41af2ea0a973d67d3aece7c687",
-        "c354e54ce8854eaf1e7ca3f4a8fba681522a5262",
-        "d0ea3449a4faba5c173a4c5f0012d884782de012"
-      ]
-    },
-    {
-      "date": "2026-09-02",
-      "path": "admin-settings/tenant-settings/sign-off-requests-613/sign-off-request-requests-613/index.rst",
-      "classification": "Added information",
-      "description": "Added clarification that when selecting Individual sign-off type with a group recipient, all group members must sign-off.",
-      "sources": [
-        "0499cddf5ad68dbe530550d9a03edc6bedfb7f4b",
-        "aaada0d926f78338b8bb06e133bf503ad191caea"
-      ]
-    },
-    {
-      "date": "2026-09-02",
-      "path": "admin-settings/tenant-settings/sign-off-requests-613/index.rst",
-      "classification": "Navigation update",
-      "description": "Added user sync sign-off requests section to navigation and updated screenshot for Omnia 7.12.",
-      "sources": [
-        "06000c3ff67eb8a32148a48a0b1bb8a937edb12a",
-        "4146579596e9dad9f18ea48503c6d6d279662137"
-      ]
-    },
-    {
-      "date": "2026-09-02",
-      "path": "admin-settings/tenant-settings/settings/text-styles/index.rst",
-      "classification": "Updated guidance",
-      "description": "Clarified Omnia 7.12 text style settings for business profiles and Apply everywhere functionality with added configuration guidance.",
-      "sources": [
-        "6d5a932dfd471374a568ef41ab46d4ca39f92f89",
-        "ed63fb0d98b4ab62831a0a0110a74f52df242d28",
-        "f2e3b9d800e87256da615cbcbe5425779e6ee6b9"
-      ]
-    },
-    {
-      "date": "2026-09-02",
-      "path": "admin-settings/business-group-settings/settings/text-styles-bp/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for configuring text styles at the business profile level, including inheritance from tenant settings and applying built-in styles to page elements.",
-      "sources": [
-        "290389759da373b2efa7169938a132710c7cf7ee",
-        "883aa2259dc1acb61c3e5947b06c4bcdc11e30d4",
-        "c92ca193e53414ffee52e2c2d4eb08844ebc0c31"
-      ]
-    },
-    {
-      "date": "2026-09-02",
-      "path": "admin-settings/business-group-settings/settings/index.rst",
-      "classification": "Added information",
-      "description": "Added text-styles and fonts business group settings to the documentation with updated screenshot reflecting Omnia 7.12.",
-      "sources": [
-        "08823cb6cb49d8696e2deb9b4b1f595183fdba01",
-        "858c6bbc0c54c896ef56263758a6b7e80aaecbe6",
-        "e673e70cd7fd505a285a692a338548aec0218393"
-      ]
-    },
-    {
-      "date": "2026-09-02",
-      "path": "admin-settings/business-group-settings/settings/fonts-bp/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for font settings configuration at the business profile level in Omnia 7.12 and later.",
-      "sources": [
-        "883aa2259dc1acb61c3e5947b06c4bcdc11e30d4"
       ]
     }
   ]

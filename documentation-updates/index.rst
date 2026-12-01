@@ -1160,24 +1160,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Font - Tenant <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/settings/fonts-tenant/index.html>`__ — **New page**
   Added documentation for Font - Tenant settings, covering how to add and apply custom fonts in Omnia.
-
-2 September 2026
-----------------
-
-* `Font - Business profile <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/settings/fonts-bp/index.html>`__ — **New page**
-  Added documentation for font settings configuration at the business profile level in Omnia 7.12 and later.
-
-* `Requests <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/sign-off-requests-613/sign-off-request-requests-613/index.html>`__ — **Added information**
-  Added clarification that when selecting Individual sign-off type with a group recipient, all group members must sign-off.
-
-* `Settings <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/settings/index.html>`__ — **Added information**
-  Added text-styles and fonts business group settings to the documentation with updated screenshot reflecting Omnia 7.12.
-
-* `Text styles <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/settings/text-styles/index.html>`__ — **Updated guidance**
-  Clarified Omnia 7.12 text style settings for business profiles and Apply everywhere functionality with added configuration guidance.
-
-* `Text styles - Business profile <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/settings/text-styles-bp/index.html>`__ — **New page**
-  Added documentation for configuring text styles at the business profile level, including inheritance from tenant settings and applying built-in styles to page elements.
-
-* `User sync - sign-off requests <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/sign-off-requests-613/user-sync-sign-off-requests/index.html>`__ — **New page**
-  Added documentation for the user sync feature in sign-off requests, describing how group membership changes are automatically synchronized with active requests.
