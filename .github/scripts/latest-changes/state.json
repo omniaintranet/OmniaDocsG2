@@ -18,9 +18,6 @@
     "1c23e52fcf5b9c44be18b7d9c17004f63a629dfd": "2026-10-15",
     "8bdcebc7ddf2f5083d1aeee3a8546cacd5cfe086": "2026-10-15",
     "e76d0087548b3d62ac5c05da9e874a165d6fc677": "2026-10-15",
-    "c7477f47a31c53cf5acbed3db00a1d4eee88a8e1": "2026-09-03",
-    "7614f65bbf43f63278e119d10d350708639fe7f3": "2026-09-03",
-    "f55e1a499c1e29cde504eb9e7939b16b7f9d3e0f": "2026-09-03",
     "0355ff02303eae859ce5d204f648b0c688840e55": "2026-09-04",
     "66711a56ee550b286f352286acf4359a93df0942": "2026-09-11",
     "351e34ac28a095dd43d062ffc363b927e3b27957": "2026-09-11",
@@ -323,16 +320,6 @@
     "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
-    "c0fcf4987858d9b9a55582c9f32fd0628f46a128": "2026-09-03",
-    "c86d31cead8a53606c15d753252c62361c34a286": "2026-09-03",
-    "4c212796c94b653ec1c9819414747c750839dbcc": "2026-09-03",
-    "58dc06c4b4c50c8cca4304f419dc491683dfea1f": "2026-09-03",
-    "a2884265ae3e5886d64e1a6830b5897a11cd3f6f": "2026-09-03",
-    "f0411bddc727fc03e2730f1c76d88ae1fcc3776c": "2026-09-03",
-    "ed0c9f6e5d5363934fbcb27210ccfd12ad1bd22d": "2026-09-03",
-    "17dc3992158f1e3a9cf52996a5b1eeb3f16eb407": "2026-09-03",
-    "ced3feea5ba3a8f879a7d5e2065ffee1ab8ab34f": "2026-09-03",
-    "f22265ca6f6da2447cac2360b19d3ac5d1e7207c": "2026-09-03",
     "c949733462e782b677b00a244129f78bbcd6b948": "2026-09-04",
     "bf8474308b68ea2261b9affd0d8cd600db137f3c": "2026-09-04",
     "82b6b3b4e94888f0d7b117a0a4882809c6285bb0": "2026-09-09",
@@ -418,7 +405,6 @@
     "b42db935bd22f2b303db66d7d0bd0f4c52e1087a": "2026-09-21",
     "8e4d2901d8607b75816478423a70d8cad9071e58": "2026-09-21",
     "9d583fe2b3f564444dc7e549b1ebbaa615dda506": "2026-10-16",
-    "28fb007ef840469c5ea86c9b76c28108b43cd757": "2026-09-03",
     "209004a8c5475a8c7e8ce1e468a5483a4e21bd3c": "2026-10-16",
     "f3779c6548cc96f0bb90044806ea9db155adcdd9": "2026-10-16",
     "64a90f7fc4a943cbf33113bee5c7ad8e4920d4f8": "2026-10-20",
@@ -4314,41 +4300,6 @@
       "sources": [
         "bf8474308b68ea2261b9affd0d8cd600db137f3c",
         "c949733462e782b677b00a244129f78bbcd6b948"
-      ]
-    },
-    {
-      "date": "2026-09-03",
-      "path": "admin-settings/tenant-settings/settings/index.rst",
-      "classification": "Navigation update",
-      "description": "Added fonts-tenant settings section to navigation menu and updated screenshot to version 7.12.",
-      "sources": [
-        "c86d31cead8a53606c15d753252c62361c34a286"
-      ]
-    },
-    {
-      "date": "2026-09-03",
-      "path": "admin-settings/tenant-settings/settings/fonts-tenant/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for Font - Tenant settings, covering how to add and apply custom fonts in Omnia.",
-      "sources": [
-        "17dc3992158f1e3a9cf52996a5b1eeb3f16eb407",
-        "4c212796c94b653ec1c9819414747c750839dbcc",
-        "58dc06c4b4c50c8cca4304f419dc491683dfea1f",
-        "a2884265ae3e5886d64e1a6830b5897a11cd3f6f",
-        "c0fcf4987858d9b9a55582c9f32fd0628f46a128",
-        "ced3feea5ba3a8f879a7d5e2065ffee1ab8ab34f",
-        "ed0c9f6e5d5363934fbcb27210ccfd12ad1bd22d",
-        "f0411bddc727fc03e2730f1c76d88ae1fcc3776c",
-        "f22265ca6f6da2447cac2360b19d3ac5d1e7207c"
-      ]
-    },
-    {
-      "date": "2026-09-03",
-      "path": "admin-settings/business-group-settings/settings/fonts-bp/index.rst",
-      "classification": "Updated guidance",
-      "description": "Clarified that font settings can be inherited from tenant or customized per business profile, with guidance referencing the tenant settings documentation.",
-      "sources": [
-        "28fb007ef840469c5ea86c9b76c28108b43cd757"
       ]
     }
   ]

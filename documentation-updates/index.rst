@@ -1151,12 +1151,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **New page**
   Added new page documenting how to use Omnia functionality within SharePoint, including webparts and font configuration.
-
-3 September 2026
-----------------
-
-* `Font - Business profile <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/settings/fonts-bp/index.html>`__ — **Updated guidance**
-  Clarified that font settings can be inherited from tenant or customized per business profile, with guidance referencing the tenant settings documentation.
-
-* `Font - Tenant <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/settings/fonts-tenant/index.html>`__ — **New page**
-  Added documentation for Font - Tenant settings, covering how to add and apply custom fonts in Omnia.
