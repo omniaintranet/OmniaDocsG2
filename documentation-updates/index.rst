@@ -1145,9 +1145,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Theme colours <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/theme/index.html>`__ — **New page**
   New page documenting how to read and manage primary and secondary theme colours for business profiles using the connector.
-
-4 September 2026
-----------------
-
-* `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **New page**
-  Added new page documenting how to use Omnia functionality within SharePoint, including webparts and font configuration.

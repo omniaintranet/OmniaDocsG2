@@ -18,7 +18,6 @@
     "1c23e52fcf5b9c44be18b7d9c17004f63a629dfd": "2026-10-15",
     "8bdcebc7ddf2f5083d1aeee3a8546cacd5cfe086": "2026-10-15",
     "e76d0087548b3d62ac5c05da9e874a165d6fc677": "2026-10-15",
-    "0355ff02303eae859ce5d204f648b0c688840e55": "2026-09-04",
     "66711a56ee550b286f352286acf4359a93df0942": "2026-09-11",
     "351e34ac28a095dd43d062ffc363b927e3b27957": "2026-09-11",
     "e827d70b1c384bf33abd7de368f932561594e2be": "2026-09-11",
@@ -320,8 +319,6 @@
     "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
-    "c949733462e782b677b00a244129f78bbcd6b948": "2026-09-04",
-    "bf8474308b68ea2261b9affd0d8cd600db137f3c": "2026-09-04",
     "82b6b3b4e94888f0d7b117a0a4882809c6285bb0": "2026-09-09",
     "3b756783fdc557b0e584ed6903b932d8b448c9cd": "2026-09-09",
     "3e444cfc85bfcf45a823adc2960f3ab966ee4468": "2026-09-09",
@@ -4291,16 +4288,6 @@
       "path": "mcp/examples/announcement/index.rst",
       "classification": "New page",
       "description": "Added documentation for using the Announcements feature, including how to list, read, publish, update and remove announcements through the connector."
-    },
-    {
-      "date": "2026-09-04",
-      "path": "use-omnia-in-sharepoint/index.rst",
-      "classification": "New page",
-      "description": "Added new page documenting how to use Omnia functionality within SharePoint, including webparts and font configuration.",
-      "sources": [
-        "bf8474308b68ea2261b9affd0d8cd600db137f3c",
-        "c949733462e782b677b00a244129f78bbcd6b948"
-      ]
     }
   ]
 }
