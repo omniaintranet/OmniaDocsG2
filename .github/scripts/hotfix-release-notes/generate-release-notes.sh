@@ -130,6 +130,7 @@ Requirements:
 - Generate release notes only for the release in the supplied JSON.
 - Use the supplied issue bodies, labels, and recent comments as the source of truth. Prefer implemented and QA-verified behavior in recent comments over the initial proposal.
 - Do not invent functionality or ticket numbers.
+- Put customer references last, after any sentence punctuation: "- Customer-facing sentence. (#59036, #59606)". Never put punctuation after the closing reference parenthesis.
 - Account for every supplied issue. An included issue is associated with at least one release-note bullet; when one issue contains several separate user-visible changes, write a separate bullet for each and list the issue as a source of each. Otherwise list the issue exactly once under omittedIssues or pendingReviewIssues. Never list an issue both in a bullet and under omittedIssues or pendingReviewIssues.
 - Do not return the general security/performance bullet. The script adds it once after all batches; put every security-sensitive source issue under pendingReviewIssues instead. Every returned bullet must have nonempty sourceIssues.
 - Put potentially security-sensitive issues under pendingReviewIssues with a concise, high-level reason for manual review. Do not put them in public bullets or treat them as finally omitted, and do not write release-note wording for them: the script covers every pending issue with one general bullet in the draft. Do not disclose technical details that could identify, reproduce, or exploit a weakness.
@@ -882,27 +883,33 @@ references_result=$(
         )
       | unique;
 
-    # {text, removed}: the text with only the trailing references in $allowed.
+    # Keep only verified references from a terminal numeric reference group.
+    # Copilot can put sentence punctuation after it (7.12.16); move that before
+    # the group so both source verification and the unchanged validator apply.
     def keep_references($allowed):
-      if test("\\(#[0-9]+(, #[0-9]+)*\\)$") then
-        capture("^(?<text>.*?)[[:space:]]*\\((?<references>#[0-9]+(, #[0-9]+)*)\\)$") as $match
+      if test("\\(#[0-9]+(, #[0-9]+)*\\)[.!?]?$") then
+        capture("^(?<text>.*?)[[:space:]]*\\((?<references>#[0-9]+(, #[0-9]+)*)\\)(?<punctuation>[.!?]?)$") as $match
         | [$match.references | scan("[0-9]+")] as $references
         | [$references[] | select(. as $reference | any($allowed[]; . == $reference))] as $kept
         | {
-            text: ($match.text + (if ($kept | length) > 0 then " (" + ($kept | map("#" + .) | join(", ")) + ")" else "" end)),
-            removed: ($references - $kept)
+            text: ($match.text
+                   + (if ($match.text | endswith($match.punctuation)) then "" else $match.punctuation end)
+                   + (if ($kept | length) > 0 then " (" + ($kept | map("#" + .) | join(", ")) + ")" else "" end)),
+            removed: ($references - $kept),
+            normalized: ($match.punctuation != "")
           }
       else
-        {text: ., removed: []}
+        {text: ., removed: [], normalized: false}
       end;
 
     ($release[0].releases[0].issues | map({key: key, value: customer_references}) | from_entries) as $known
     | def allowed($sources): [$sources[] | key | ($known[.] // [])[]] | unique;
     reduce range(0; .bullets | length) as $n (
-      {audit: ., removed: []};
+      {audit: ., removed: [], normalized: 0};
       allowed(.audit.bullets[$n].sourceIssues) as $allowed
       | (.audit.bullets[$n].text | keep_references($allowed)) as $result
       | .audit.bullets[$n].text = $result.text
+      | if $result.normalized then .normalized += 1 else . end
       | if ($result.removed | length) > 0 then
           .removed += [{where: "the bullet from \([.audit.bullets[$n].sourceIssues[] | key] | join(", "))", references: $result.removed}]
         else . end
@@ -911,6 +918,10 @@ references_result=$(
 )
 
 jq '.audit' <<< "$references_result" > "$AUDIT_FILE"
+normalized_references=$(jq '.normalized' <<< "$references_result")
+if [ "$normalized_references" -gt 0 ]; then
+  echo "Normalized customer-reference placement on $normalized_references bullet(s)."
+fi
 jq -r '
   .removed[]
   | "Removed customer reference(s) \(.references | map("#" + .) | join(", ")) from \(.where): no source URL on its own issue(s)."

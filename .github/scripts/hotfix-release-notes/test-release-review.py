@@ -576,6 +576,65 @@ class ReleaseReviewTests(unittest.TestCase):
             self.assertIn(f"bullets[{n}].sourceIssues: must contain at least one source issue", result.stderr)
         self.assertNotIn("PRIVATE_TEXT_NEVER_LOG", result.stdout + result.stderr)
 
+    def test_sentence_punctuation_moves_before_customer_reference_suffix(self):
+        self.data["releases"][0]["issues"][0]["body"] = (
+            "https://support.example/agent/tickets/59036 https://oim.example/issues/166490")
+        original = self.response["bullets"][0]["text"]
+        sources = self.response["bullets"][0]["sourceIssues"]
+        for punctuation in (".", "!", "?"):
+            with self.subTest(punctuation=punctuation):
+                self.response["bullets"][0]["text"] = original + " (#59036, #166490)" + punctuation
+                result = self.generate()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                audit = json.loads((self.folder / "release-notes-audit.json").read_text())
+                self.assertEqual(audit["bullets"][0]["text"], original + punctuation + " (#59036, #166490)")
+                self.assertEqual(audit["bullets"][0]["sourceIssues"], sources)
+                self.assertIn("Normalized customer-reference placement on 1 bullet(s).", result.stdout)
+                self.assertNotIn(original, result.stdout + result.stderr)
+
+    def test_punctuated_suffix_cannot_borrow_another_issues_reference(self):
+        self.data["releases"][0]["issues"][0]["body"] = "https://support.example/agent/tickets/59036"
+        self.data["releases"][0]["issues"][1]["body"] = "https://support.example/agent/tickets/59606"
+        original = self.response["bullets"][0]["text"]
+        self.response["bullets"][0]["text"] += " (#59036, #59606)."
+        result = self.generate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        audit = json.loads((self.folder / "release-notes-audit.json").read_text())
+        self.assertEqual(audit["bullets"][0]["text"], original + ". (#59036)")
+        self.assertEqual((self.folder / "release-notes-removed-references.txt").read_text(), "#59606\n")
+
+    def test_punctuated_suffix_with_no_supported_references_keeps_sentence(self):
+        self.data["releases"][0]["issues"][1]["body"] = "https://support.example/agent/tickets/59606"
+        original = self.response["bullets"][0]["text"]
+        self.response["bullets"][0]["text"] += " (#59606)."
+        result = self.generate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        audit = json.loads((self.folder / "release-notes-audit.json").read_text())
+        self.assertEqual(audit["bullets"][0]["text"], original + ".")
+        self.assertEqual((self.folder / "release-notes-removed-references.txt").read_text(), "#59606\n")
+
+    def test_already_valid_reference_suffix_stays_unchanged(self):
+        self.data["releases"][0]["issues"][0]["body"] = "https://support.example/agent/tickets/59036"
+        self.response["bullets"][0]["text"] += ". (#59036)"
+        result = self.generate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        audit = json.loads((self.folder / "release-notes-audit.json").read_text())
+        self.assertEqual(audit["bullets"][0]["text"], self.response["bullets"][0]["text"])
+        self.assertNotIn("Normalized customer-reference placement", result.stdout)
+
+    def test_inline_customer_reference_is_still_rejected(self):
+        self.data["releases"][0]["issues"][0]["body"] = "https://support.example/agent/tickets/59036"
+        self.response["bullets"][0]["text"] = "- Quick Search (#59036) now handles document filters"
+        result = self.generate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Customer references must be formatted at the end", result.stderr)
+
+    def test_validator_still_rejects_reference_suffix_followed_by_period(self):
+        self.data["releases"][0]["issues"][0]["body"] = "https://support.example/agent/tickets/59036"
+        result = self.validate("- Quick Search handles document filters (#59036).\n")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Customer references must be formatted at the end", result.stderr)
+
     def test_bullet_cannot_borrow_another_issues_reference(self):
         self.data["releases"][0]["issues"][1]["body"] = "https://support.example/agent/tickets/59036"
         self.response["bullets"][0]["text"] += " (#59036)"
