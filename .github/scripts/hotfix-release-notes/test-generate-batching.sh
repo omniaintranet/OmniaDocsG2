@@ -253,6 +253,8 @@ make_release 52 20 "$test_dir/batch-audit.json"
 run_generate batch-general "$test_dir/batch-audit.json" MAX_ISSUES_PER_REQUEST=13 FAKE_MODE=batch-general
 [ "$run_status" -eq 0 ] || { fail "batch audit: failed-run answer shape rejected"; tail -20 "$run_log" >&2; }
 [ "$(wc -l < "$run_dir/prompts.log")" -eq 4 ] && pass "batch audit: four batches, no retry" || fail "batch audit: unexpected retry"
+grep -Fq "Removed 1 source-free general security bullet" "$run_log" &&
+  pass "batch audit: removed general bullet logged by count" || fail "batch audit: no removal log"
 [ "$(grep -c '^- General performance and security improvements' "$run_dir/generated-release-notes.rst")" -eq 1 ] &&
   pass "batch audit: exactly one general bullet" || fail "batch audit: wrong general bullet count"
 jq -e '

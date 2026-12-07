@@ -192,7 +192,7 @@ trap 'rm -f "$batch_remaining_file" "$batch_file" "$response_file" "$extracted_r
 # JSON, wrong shape), which request_audit may ask again, and 2 when Copilot itself failed.
 # request_audit calls it in a condition, where `set -e` does not apply: every step here is checked.
 request_audit_once() {
-  local label="$1" prompt="$2" audit_errors audit_shape
+  local label="$1" prompt="$2" audit_errors audit_shape input_bullets kept_bullets
 
   if ! printf '%s\n' "$prompt" |
     copilot \
@@ -499,6 +499,19 @@ request_audit_once() {
   ' "$normalized_response_file" > "$canonical_response_file" 2>/dev/null; then
     echo "Copilot returned an unsupported release-note audit structure." >&2
     return 1
+  fi
+
+  # Keep a count-only record of the source-free summary normalization.
+  if ! input_bullets=$(jq '
+    (.bullets // .releaseNotes // .release_notes // [])
+    | if type == "array" then length else 1 end
+  ' "$normalized_response_file") ||
+    ! kept_bullets=$(jq '.bullets | length' "$canonical_response_file"); then
+    echo "Could not count release-note audit bullets." >&2
+    return 1
+  fi
+  if [ "$input_bullets" -gt "$kept_bullets" ]; then
+    echo "Removed $((input_bullets - kept_bullets)) source-free general security bullet(s) from Copilot's answer; the script adds the standard one once."
   fi
 
   # Validate the canonical shape and report paths, never model-provided text,
