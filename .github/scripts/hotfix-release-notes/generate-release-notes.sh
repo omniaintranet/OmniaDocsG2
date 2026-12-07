@@ -893,7 +893,7 @@ references_result=$(
         | [$references[] | select(. as $reference | any($allowed[]; . == $reference))] as $kept
         | {
             text: ($match.text
-                   + (if ($match.text | endswith($match.punctuation)) then "" else $match.punctuation end)
+                   + (if ($match.text | test("[.!?]$")) then "" else $match.punctuation end)
                    + (if ($kept | length) > 0 then " (" + ($kept | map("#" + .) | join(", ")) + ")" else "" end)),
             removed: ($references - $kept),
             normalized: ($match.punctuation != "")

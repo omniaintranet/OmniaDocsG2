@@ -581,13 +581,20 @@ class ReleaseReviewTests(unittest.TestCase):
             "https://support.example/agent/tickets/59036 https://oim.example/issues/166490")
         original = self.response["bullets"][0]["text"]
         sources = self.response["bullets"][0]["sourceIssues"]
-        for punctuation in (".", "!", "?"):
-            with self.subTest(punctuation=punctuation):
-                self.response["bullets"][0]["text"] = original + " (#59036, #166490)" + punctuation
+        cases = [
+            (original, ".", original + "."),
+            (original, "!", original + "!"),
+            (original, "?", original + "?"),
+            (original + ".", ".", original + "."),
+            (original + "?", ".", original + "?"),
+        ]
+        for sentence, punctuation, expected in cases:
+            with self.subTest(sentence=sentence, punctuation=punctuation):
+                self.response["bullets"][0]["text"] = sentence + " (#59036, #166490)" + punctuation
                 result = self.generate()
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 audit = json.loads((self.folder / "release-notes-audit.json").read_text())
-                self.assertEqual(audit["bullets"][0]["text"], original + punctuation + " (#59036, #166490)")
+                self.assertEqual(audit["bullets"][0]["text"], expected + " (#59036, #166490)")
                 self.assertEqual(audit["bullets"][0]["sourceIssues"], sources)
                 self.assertIn("Normalized customer-reference placement on 1 bullet(s).", result.stdout)
                 self.assertNotIn(original, result.stdout + result.stderr)
