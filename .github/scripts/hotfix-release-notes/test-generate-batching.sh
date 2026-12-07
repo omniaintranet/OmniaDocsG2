@@ -68,6 +68,31 @@ case "${FAKE_MODE:-}" in
     exit 0
     ;;
 esac
+# Reproduce 7.12.16 batch 2: six public sources, one omitted and six pending,
+# plus the source-free general security bullet that only the script should add.
+case "${FAKE_MODE:-}" in
+  batch-*)
+    if [ "$(wc -l < "$FAKE_LOG")" -eq 2 ]; then
+      answer=$(jq '
+        .bullets as $b
+        | {
+            bullets: ($b[:6] + [{text: "- General security improvements",
+                                 category: "Security", sourceIssues: []}]),
+            omittedIssues: [($b[6].sourceIssues[0] + {reason: "Internal maintenance"})],
+            pendingReviewIssues: [$b[7:][] | .sourceIssues[0] + {reason: "Manual security review required"}]
+          }
+      ' <<< "$answer")
+      case "$FAKE_MODE" in
+        batch-missing) answer=$(jq '.pendingReviewIssues |= .[1:]' <<< "$answer") ;;
+        batch-unsourced) answer=$(jq 'del(.bullets[0].sourceIssues) | .bullets[0].text = "- PRIVATE_TEXT_NEVER_LOG"' <<< "$answer") ;;
+        batch-arbitrary) answer=$(jq '.bullets[-1].text = "- A different security summary"' <<< "$answer") ;;
+        batch-unknown) answer=$(jq '.bullets[0].sourceIssues[0].number = 9999' <<< "$answer") ;;
+        batch-conflict) answer=$(jq '.pendingReviewIssues += [(.bullets[0].sourceIssues[0] + {reason: "Manual review"})]' <<< "$answer") ;;
+        batch-duplicate) answer=$(jq '.pendingReviewIssues += [.pendingReviewIssues[0]]' <<< "$answer") ;;
+      esac
+    fi
+    ;;
+esac
 printf '%s\n' "$answer"
 FAKE
 chmod +x "$test_dir/bin/copilot"
@@ -222,6 +247,40 @@ jq -e '([.pendingReviewIssues[].number] | sort) == [5, 25, 45]' "$run_dir/releas
   pass "pending batched: the held issues are 5, 25 and 45" || fail "pending batched: wrong issues held"
 jq -e '([.bullets[].sourceIssues[].number] | sort) == ([range(1; 58)] - [5, 25, 45])' "$run_dir/release-notes-audit.json" >/dev/null &&
   pass "pending batched: held issues stay out of public bullets" || fail "pending batched: a held issue leaked into a bullet"
+
+# 11. The failed 7.12.16 answer shape must pass without a retry. Synthetic data only.
+make_release 52 20 "$test_dir/batch-audit.json"
+run_generate batch-general "$test_dir/batch-audit.json" MAX_ISSUES_PER_REQUEST=13 FAKE_MODE=batch-general
+[ "$run_status" -eq 0 ] || { fail "batch audit: failed-run answer shape rejected"; tail -20 "$run_log" >&2; }
+[ "$(wc -l < "$run_dir/prompts.log")" -eq 4 ] && pass "batch audit: four batches, no retry" || fail "batch audit: unexpected retry"
+grep -Fq "Removed 1 source-free general security bullet" "$run_log" &&
+  pass "batch audit: removed general bullet logged by count" || fail "batch audit: no removal log"
+[ "$(grep -c '^- General performance and security improvements' "$run_dir/generated-release-notes.rst")" -eq 1 ] &&
+  pass "batch audit: exactly one general bullet" || fail "batch audit: wrong general bullet count"
+jq -e '
+  (.bullets | length) == 46 and (.omittedIssues | length) == 1 and (.pendingReviewIssues | length) == 6
+  and ([.bullets[].sourceIssues[].number, .omittedIssues[].number, .pendingReviewIssues[].number] | sort) == [range(1; 53)]
+' "$run_dir/release-notes-audit.json" >/dev/null &&
+  pass "batch audit: all 52 issues accounted for" || fail "batch audit: incomplete source accounting"
+
+# 12. Dropping the general bullet must not relax ordinary sources or whole-release accounting.
+for mode in missing unsourced arbitrary unknown conflict duplicate; do
+  run_generate "batch-$mode" "$test_dir/batch-audit.json" MAX_ISSUES_PER_REQUEST=13 MAX_FOLLOW_UPS=0 MAX_REQUEST_ATTEMPTS=1 "FAKE_MODE=batch-$mode"
+  [ "$run_status" -ne 0 ] && pass "batch $mode: rejected" || fail "batch $mode: accepted invalid audit"
+  case "$mode" in
+    missing) diagnostic="Missing from the audit: omniaintranet/OmniaMono#21" ;;
+    unsourced) diagnostic="bullets[0].sourceIssues: must contain at least one source issue" ;;
+    arbitrary) diagnostic="bullets[6].sourceIssues: must contain at least one source issue" ;;
+    unknown) diagnostic="names issues that are not in that batch: omniaintranet/OmniaMono#9999" ;;
+    conflict) diagnostic="In a bullet and also omitted or pending review: omniaintranet/OmniaMono#14" ;;
+    duplicate) diagnostic="Listed more than once under omittedIssues or pendingReviewIssues: omniaintranet/OmniaMono#21" ;;
+  esac
+  grep -Fq "$diagnostic" "$run_log" && pass "batch $mode: clear diagnostic" || { fail "batch $mode: missing diagnostic"; tail -12 "$run_log" >&2; }
+  if [ "$mode" = unsourced ]; then
+    grep -Fq "sourceIssueReferences=5" "$run_log" && pass "batch unsourced: numeric source count" || fail "batch unsourced: source count not computed"
+    grep -Fq "PRIVATE_TEXT_NEVER_LOG" "$run_log" && fail "batch unsourced: diagnostic leaked bullet text" || pass "batch unsourced: diagnostic contains no bullet text"
+  fi
+done
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures check(s) failed." >&2

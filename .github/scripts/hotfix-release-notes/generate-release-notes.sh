@@ -131,6 +131,7 @@ Requirements:
 - Use the supplied issue bodies, labels, and recent comments as the source of truth. Prefer implemented and QA-verified behavior in recent comments over the initial proposal.
 - Do not invent functionality or ticket numbers.
 - Account for every supplied issue. An included issue is associated with at least one release-note bullet; when one issue contains several separate user-visible changes, write a separate bullet for each and list the issue as a source of each. Otherwise list the issue exactly once under omittedIssues or pendingReviewIssues. Never list an issue both in a bullet and under omittedIssues or pendingReviewIssues.
+- Do not return the general security/performance bullet. The script adds it once after all batches; put every security-sensitive source issue under pendingReviewIssues instead. Every returned bullet must have nonempty sourceIssues.
 - Put potentially security-sensitive issues under pendingReviewIssues with a concise, high-level reason for manual review. Do not put them in public bullets or treat them as finally omitted, and do not write release-note wording for them: the script covers every pending issue with one general bullet in the draft. Do not disclose technical details that could identify, reproduce, or exploit a weakness.
 - Review all bullets together for repetitive sentence openings before returning the response.
 - When several issues are consolidated into one bullet, associate every included source issue with that bullet. Consolidated issues are included, not omitted.
@@ -191,7 +192,7 @@ trap 'rm -f "$batch_remaining_file" "$batch_file" "$response_file" "$extracted_r
 # JSON, wrong shape), which request_audit may ask again, and 2 when Copilot itself failed.
 # request_audit calls it in a condition, where `set -e` does not apply: every step here is checked.
 request_audit_once() {
-  local label="$1" prompt="$2"
+  local label="$1" prompt="$2" audit_errors audit_shape input_bullets kept_bullets
 
   if ! printf '%s\n' "$prompt" |
     copilot \
@@ -484,51 +485,85 @@ request_audit_once() {
           }
       ]
     }
+    # Copilot sometimes adds the general security bullet itself (7.12.16 batch 2).
+    # Remove only these exact source-free summaries when pending entries exist.
+    # They account for no issue; every pending source must still be listed and
+    # the script adds its standard summary once, after all batches are checked.
+    | if (.pendingReviewIssues | length) > 0 then
+        .bullets |= map(select(
+          (.sourceIssues | length) > 0
+          or (.text != "- General security improvements"
+              and .text != "- General performance and security improvements")
+        ))
+      else . end
   ' "$normalized_response_file" > "$canonical_response_file" 2>/dev/null; then
     echo "Copilot returned an unsupported release-note audit structure." >&2
     return 1
   fi
 
-  if ! jq -e '
-    type == "object"
-    and (.bullets | type == "array")
-    and (.omittedIssues | type == "array")
-    and (.pendingReviewIssues | type == "array")
-    and all(
-      .bullets[];
-      (.text | type == "string" and startswith("- ") and (contains("\n") | not))
-      # Plain words only: a category becomes a bold RST header.
-      and (.category | type == "string" and test("^[A-Za-z0-9]([A-Za-z0-9 ,&/-]{0,38}[A-Za-z0-9])?$"))
-      and (.sourceIssues | type == "array" and length > 0)
-      and all(
-        .sourceIssues[];
-        (.repositoryWithOwner | type == "string" and length > 0)
-        and (.number | type == "number" and floor == . and . > 0)
-      )
-    )
-    and all(
-      (.omittedIssues[], .pendingReviewIssues[]);
-      (.repositoryWithOwner | type == "string" and length > 0)
-      and (.number | type == "number" and floor == . and . > 0)
-      and (
-        .reason
-        | type == "string"
-          and length > 0
-          and length <= 300
-          and (contains("\n") | not)
-          and (test("https?://|www\\.|@|[<>]"; "i") | not)
-      )
-    )
-  ' "$canonical_response_file" >/dev/null; then
+  # Keep a count-only record of the source-free summary normalization.
+  if ! input_bullets=$(jq '
+    (.bullets // .releaseNotes // .release_notes // [])
+    | if type == "array" then length else 1 end
+  ' "$normalized_response_file") ||
+    ! kept_bullets=$(jq '.bullets | length' "$canonical_response_file"); then
+    echo "Could not count release-note audit bullets." >&2
+    return 1
+  fi
+  if [ "$input_bullets" -gt "$kept_bullets" ]; then
+    echo "Removed $((input_bullets - kept_bullets)) source-free general security bullet(s) from Copilot's answer; the script adds the standard one once."
+  fi
+
+  # Validate the canonical shape and report paths, never model-provided text,
+  # reasons or identifiers. The same checks produce the verdict and diagnostics.
+  if ! audit_errors=$(jq -c '
+    def problem($valid; $path; $message):
+      if $valid then empty else "\($path): \($message)" end;
+
+    def issue_problems($path):
+      problem((.repositoryWithOwner | type == "string" and length > 0);
+              $path + ".repositoryWithOwner"; "must be a nonempty string"),
+      problem((.number | if type == "number" then floor == . and . > 0 else false end);
+              $path + ".number"; "must be a positive integer");
+
+    [
+      (.bullets | to_entries[] | .key as $n | .value
+       | "bullets[\($n)]" as $path
+       | problem((.text | if type == "string" then startswith("- ") and (contains("\n") | not) else false end);
+                 $path + ".text"; "must be a single-line bullet starting with - "),
+         problem((.category | if type == "string" then test("^[A-Za-z0-9]([A-Za-z0-9 ,&/-]{0,38}[A-Za-z0-9])?$") else false end);
+                 $path + ".category"; "must be a short plain-text category"),
+         problem((.sourceIssues | length > 0);
+                 $path + ".sourceIssues"; "must contain at least one source issue"),
+         (.sourceIssues | to_entries[] | .key as $i | .value
+          | issue_problems($path + ".sourceIssues[\($i)]"))),
+      (["omittedIssues", "pendingReviewIssues"][] as $list
+       | .[$list] | to_entries[] | .key as $n | .value
+       | "\($list)[\($n)]" as $path
+       | issue_problems($path),
+         problem((.reason | if type == "string" then
+                    length > 0 and length <= 300 and (contains("\n") | not)
+                    and (test("https?://|www\\.|@|[<>]"; "i") | not)
+                  else false end);
+                 $path + ".reason"; "must be a nonempty private-data-free reason of at most 300 characters"))
+    ]
+  ' "$canonical_response_file"); then
+    echo "Could not validate the canonical release-note audit structure." >&2
+    return 1
+  fi
+
+  if [ "$audit_errors" != '[]' ]; then
     audit_shape=$(
       jq -r '
         "bullets=\(.bullets | length), "
         + "omittedIssues=\(.omittedIssues | length), "
-        + "sourceIssueReferences=([.bullets[].sourceIssues[]?] | length)"
+        + "pendingReviewIssues=\(.pendingReviewIssues | length), "
+        + "sourceIssueReferences=\([.bullets[].sourceIssues[]] | length)"
       ' "$canonical_response_file"
     )
     echo "Copilot did not return the required release-note audit JSON." >&2
     echo "Safe audit shape: $audit_shape" >&2
+    jq -r '.[] | "Invalid audit field: " + .' <<< "$audit_errors" >&2
     return 1
   fi
 }
@@ -706,6 +741,7 @@ $written_bullets
 The release data below holds only some of this release's issues. The other issues are handled in separate requests, so account for the issues below only."
       fi
       extra="- Account for every issue in the release data below, and for no other issue.
+- The context bullets above contain only text and category for comparison; they are not complete response objects. Never copy them into the answer without sourceIssues from the current batch.
 - When an issue below describes the same user-visible change as a bullet already written, return that bullet with its text copied exactly and only the issue below under sourceIssues; the script adds the issue to the existing bullet. Otherwise write a new bullet, and do not repeat the opening of a bullet already written."
     fi
 

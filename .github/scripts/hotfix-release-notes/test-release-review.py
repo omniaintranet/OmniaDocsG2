@@ -133,7 +133,8 @@ class ReleaseReviewTests(unittest.TestCase):
         self.assertTrue(rendered.stdout.startswith(sync.GENERATED_START), "The draft carries the sync's markers")
         pr = {"merged": True, "html_url": "https://github.com/omniaintranet/OmniaDocsG2/pull/43"}
         project = {"id": "project", "fields": {"nodes": [{"id": "field", "name": "Status", "options": [
-            {"id": "release", "name": "Wait for RN - Omnia 7.11.99"}, {"id": "released", "name": "Released"}]}]}}
+            {"id": "release", "name": "Wait for RN - Omnia 7.11.99"}, {"id": "released", "name": "Released"}]},
+            {"id": "order-field", "name": "Release order", "dataType": "NUMBER"}]}}
         items = [{"id": "item", "status": {"optionId": "release"}, "content": {
             "__typename": "DraftIssue", "id": "draft", "title": "Release notes for Omnia 7.11.99 are now ready",
             "body": rendered.stdout}}]
@@ -534,6 +535,46 @@ class ReleaseReviewTests(unittest.TestCase):
         self.assertNotIn("suggestedText", audit["pendingReviewIssues"][0])
         self.assertNotIn("Improved security validation of URLs",
                          (self.folder / "generated-release-notes.rst").read_text())
+
+    def test_model_general_security_summary_is_added_only_once(self):
+        for wording in ("General security improvements", "General performance and security improvements"):
+            with self.subTest(wording=wording):
+                self.response["bullets"] = self.response["bullets"][:1] + [
+                    {"text": "- " + wording, "category": "Security", "sourceIssues": []}]
+                result = self.generate()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                audit = json.loads((self.folder / "release-notes-audit.json").read_text())
+                self.assertEqual(len(audit["bullets"]), 2)
+                self.assertEqual(audit["bullets"][-1], {
+                    "text": "- General performance and security improvements", "category": "Other", "sourceIssues": []})
+                self.assertEqual(len(audit["pendingReviewIssues"]), 1)
+
+    def test_source_free_general_summary_without_pending_issues_is_rejected(self):
+        self.response["pendingReviewIssues"] = []
+        self.response["bullets"].append({
+            "text": "- General security improvements", "category": "Security", "sourceIssues": []})
+        result = self.generate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("bullets[1].sourceIssues: must contain at least one source issue", result.stderr)
+
+    def test_sourced_general_summary_still_validates_its_sources(self):
+        self.response["bullets"].append({"text": "- General security improvements", "category": "Security",
+            "sourceIssues": [{"repositoryWithOwner": "omniaintranet/test", "number": 0}]})
+        result = self.generate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("bullets[1].sourceIssues[0].number: must be a positive integer", result.stderr)
+
+    def test_context_shaped_bullets_fail_with_safe_field_diagnostics(self):
+        # The second 7.12.16 attempt copied nine context objects, none with sourceIssues.
+        self.response["bullets"] = [{"text": "- PRIVATE_TEXT_NEVER_LOG", "category": "Other"}] * 9
+        result = self.generate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.copilot_calls(), 2)
+        self.assertIn("sourceIssueReferences=0", result.stderr)
+        self.assertIn("pendingReviewIssues=1", result.stderr)
+        for n in range(9):
+            self.assertIn(f"bullets[{n}].sourceIssues: must contain at least one source issue", result.stderr)
+        self.assertNotIn("PRIVATE_TEXT_NEVER_LOG", result.stdout + result.stderr)
 
     def test_bullet_cannot_borrow_another_issues_reference(self):
         self.data["releases"][0]["issues"][1]["body"] = "https://support.example/agent/tickets/59036"
