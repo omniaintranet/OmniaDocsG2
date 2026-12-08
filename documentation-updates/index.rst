@@ -1055,18 +1055,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Team news rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/team-news-rollup/index.html>`__ — **Updated guidance**
   Clarified that Team news rollup is replaced by SharePoint page rollup in Omnia 7.12 and added a documentation link to the replacement block.
-
-9 September 2026
-----------------
-
-* `Omnia 7 release notes <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.0/versions.html>`__ — **Added information**
-  Added release notes for Omnia 7.11.26 including improvements to Semantic Search, multilingual support, and various bug fixes.
-
-* `Search config <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/search/search-config/index.html>`__ — **Added information**
-  Updated screenshot to Omnia 7.12 version and added explanation of when to use SharePoint templates in search results.
-
-* `Targeting personas <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/user-management/targeting-personas/index.html>`__ — **New page**
-  Added documentation for targeting personas, a feature for testing targeting settings without using real users, including setup and configuration guidance.
-
-* `Team news rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/team-news-rollup/index.html>`__ — **Added information**
-  Added information about the block being renamed to SharePoint page rollup in Omnia 7.12 and later.

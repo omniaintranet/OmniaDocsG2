@@ -318,19 +318,6 @@
     "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
-    "82b6b3b4e94888f0d7b117a0a4882809c6285bb0": "2026-09-09",
-    "3b756783fdc557b0e584ed6903b932d8b448c9cd": "2026-09-09",
-    "3e444cfc85bfcf45a823adc2960f3ab966ee4468": "2026-09-09",
-    "69d309a14218633ad78cd5da11b3271a992f5705": "2026-09-09",
-    "2812f729f8fed539b14ee1e8ad3660884f5ed01a": "2026-09-09",
-    "91a74005fcfbaaf892a8529bf93e64cea0c2bc96": "2026-09-09",
-    "78b2babae320ad03c906599d94b306a9204e34d7": "2026-09-09",
-    "ff55eb1611cf0dd41438462ebd3c84252b61b277": "2026-09-09",
-    "6e3ea0ab433fbaf0e4790c82d7b86c977c6d8908": "2026-09-09",
-    "494bca645febcc0d610f763c96d27e20523f8dd1": "2026-09-09",
-    "7cf52996abf7f9676ff6bbc240e5f9aaa182dc58": "2026-09-09",
-    "d64169d28dc75d9f93494c7a510d0dce3acd87ba": "2026-09-09",
-    "75cccdd742c50959bf3d66a5617696926691f0ea": "2026-09-09",
     "6c8367d22eb49fc795956f07320aef159211f9e2": "2026-09-10",
     "9ca523ce21659a3dfe15e5cc5c56765d23bdd3ee": "2026-09-10",
     "4d9a0ddac9f8f2719ee9357cc4c5da0c94c4e663": "2026-09-10",
@@ -4088,60 +4075,6 @@
       "description": "Added SharePoint Page Rollup block entry to the blocks documentation index.",
       "sources": [
         "4d9a0ddac9f8f2719ee9357cc4c5da0c94c4e663"
-      ]
-    },
-    {
-      "date": "2026-09-09",
-      "path": "release-notes/7.0/versions.rst",
-      "classification": "Added information",
-      "description": "Added release notes for Omnia 7.11.26 including improvements to Semantic Search, multilingual support, and various bug fixes.",
-      "sources": [
-        "82b6b3b4e94888f0d7b117a0a4882809c6285bb0"
-      ]
-    },
-    {
-      "date": "2026-09-09",
-      "path": "blocks/team-news-rollup/index.rst",
-      "classification": "Added information",
-      "description": "Added information about the block being renamed to SharePoint page rollup in Omnia 7.12 and later.",
-      "sources": [
-        "494bca645febcc0d610f763c96d27e20523f8dd1",
-        "7cf52996abf7f9676ff6bbc240e5f9aaa182dc58",
-        "d64169d28dc75d9f93494c7a510d0dce3acd87ba"
-      ]
-    },
-    {
-      "date": "2026-09-09",
-      "path": "admin-settings/tenant-settings/user-management/targeting-personas/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for targeting personas, a feature for testing targeting settings without using real users, including setup and configuration guidance.",
-      "sources": [
-        "2812f729f8fed539b14ee1e8ad3660884f5ed01a",
-        "3e444cfc85bfcf45a823adc2960f3ab966ee4468",
-        "69d309a14218633ad78cd5da11b3271a992f5705",
-        "78b2babae320ad03c906599d94b306a9204e34d7",
-        "91a74005fcfbaaf892a8529bf93e64cea0c2bc96"
-      ]
-    },
-    {
-      "date": "2026-09-09",
-      "path": "admin-settings/tenant-settings/user-management/index.rst",
-      "classification": "Navigation update",
-      "description": "Added targeting-personas link to user management navigation and updated screenshot to version 7.12.",
-      "sources": [
-        "3b756783fdc557b0e584ed6903b932d8b448c9cd",
-        "3e444cfc85bfcf45a823adc2960f3ab966ee4468"
-      ]
-    },
-    {
-      "date": "2026-09-09",
-      "path": "admin-settings/business-group-settings/search/search-config/index.rst",
-      "classification": "Added information",
-      "description": "Updated screenshot to Omnia 7.12 version and added explanation of when to use SharePoint templates in search results.",
-      "sources": [
-        "6e3ea0ab433fbaf0e4790c82d7b86c977c6d8908",
-        "75cccdd742c50959bf3d66a5617696926691f0ea",
-        "ff55eb1611cf0dd41438462ebd3c84252b61b277"
       ]
     }
   ]
