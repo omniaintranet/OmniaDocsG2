@@ -6,7 +6,6 @@
 
 - Base64 images pasted from new Outlook into the rich text editor are now uploaded to Omnia and replaced in place, keeping the surrounding text. Images that cannot be uploaded are removed with a notification.
 - Page properties item padding can now be configured individually for each side (top, right, bottom, left), giving editors precise control over spacing between items and rows.
-- Fixed 500 errors in the Default rendering blade when it checks Publishing apps that do not have route information.
 - Quick links blocks that hide themselves when empty now become visible again as soon as personal links arrive without a page reload.
 - Scrolling past anchors in the page navigation block no longer adds browser history entries, so the back button correctly leaves the page instead of stepping through each anchor visited while scrolling.
 - Sections with background images now remain visible when their content blocks are hidden or absent, keeping the background image in view.
@@ -19,7 +18,7 @@
 
 **Page Rollup**
 
-- Page and news rollups on anonymous sites with Omnia Search now show results for anonymous visitors without errors.
+- Page rollups on anonymous sites with Omnia Search now show results for anonymous visitors without errors.
 - Page Rollup displayed as Event List and List Rollup in Pick Single List mode now apply bold formatting consistently to the title column when the Accessibility feature is enabled.
 - In People Rollup's pick users mode, property row icons now align to the top like the query builder mode instead of being vertically centered.
 - Page Rollup in navigation view now displays child items across multiple responsive columns on desktop and tablet widths, restoring the layout from earlier releases. (#61442)
@@ -49,12 +48,9 @@
 - The Document library display block now always shows the breadcrumb when the library or root folder contains sub-folders, providing a way to navigate back through the folder structure.
 - Document Rollup filter dialog now returns correct results at narrow widths (≤800 px tablet, ≤600 px phone), and repeated filter selections update the results instead of remaining stuck in a loading state.
 
-**Email and notifications**
-
-- Sign-off request emails are now sent in the recipient's preferred language, falling back to their UI language and then the tenant default language.
-
 **Other**
 
+- Sign-off request emails are now sent in the recipient's preferred language, falling back to their UI language and then the tenant default language.
 - Form blocks are no longer displayed to anonymous visitors on public sites, removing the error message previously shown.
 - On-premises deployments now correctly load localization files for the legacy UI in production mode.
 - General performance and security improvements
