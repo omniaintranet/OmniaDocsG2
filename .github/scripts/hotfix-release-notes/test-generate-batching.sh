@@ -53,6 +53,9 @@ answer=$(jq -n --arg list "$list" --arg drop "$drop" --arg pending "$pending" '
 # FAKE_MODE=garbage: never an answer. garbage-once: no answer to the first request only.
 # cut-off-and-again: a fenced block that stops in the middle, then the whole answer again (7.12.12).
 case "${FAKE_MODE:-}" in
+  reference-period)
+    answer=$(jq '.bullets |= map(.text += " (#\(.sourceIssues[0].number + 59000)).")' <<< "$answer")
+    ;;
   garbage) echo "Sorry, I could not produce the release notes."; exit 0 ;;
   garbage-once)
     if [ ! -e "$FAKE_LOG.garbage" ]; then
@@ -281,6 +284,24 @@ for mode in missing unsourced arbitrary unknown conflict duplicate; do
     grep -Fq "PRIVATE_TEXT_NEVER_LOG" "$run_log" && fail "batch unsourced: diagnostic leaked bullet text" || pass "batch unsourced: diagnostic contains no bullet text"
   fi
 done
+
+# 13. Sentence punctuation after customer references survives batching and strict verification.
+make_release 52 20 "$test_dir/reference-period-source.json"
+jq '.releases[0].issues |= map(.body += " https://support.example/agent/tickets/\(.number + 59000)")' \
+  "$test_dir/reference-period-source.json" > "$test_dir/reference-period.json"
+run_generate reference-period "$test_dir/reference-period.json" MAX_ISSUES_PER_REQUEST=13 FAKE_MODE=reference-period
+[ "$run_status" -eq 0 ] || { fail "reference placement: batched run failed"; tail -15 "$run_log" >&2; }
+[ "$(wc -l < "$run_dir/prompts.log")" -eq 4 ] && pass "reference placement: four batches, no retry" || fail "reference placement: unexpected retry"
+grep -Fq "Normalized customer-reference placement on 52 bullet(s)." "$run_log" &&
+  pass "reference placement: count-only normalization log" || fail "reference placement: missing normalization log"
+jq -e '
+  (.bullets | length) == 52
+  and all(.bullets[]; . as $b | .text == "- Fixed problem \($b.sourceIssues[0].number) in the area. (#\($b.sourceIssues[0].number + 59000))")
+  and ([.bullets[].sourceIssues[].number] | sort) == [range(1; 53)]
+' "$run_dir/release-notes-audit.json" >/dev/null &&
+  pass "reference placement: verified suffixes and all sources retained" || fail "reference placement: audit changed incorrectly"
+grep -Fq "Generated release notes passed" "$run_log" &&
+  pass "reference placement: strict validator passed" || fail "reference placement: validation did not pass"
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures check(s) failed." >&2
