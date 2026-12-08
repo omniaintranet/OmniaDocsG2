@@ -1,3 +1,61 @@
+7.12.16
+========================================
+(Omnia 7.12.16 / Workplace 7.12.16 / WCM 7.12.16 / MS 7.12.16 / Analytics 7.12.5 / Feed 7.11.6)
+
+**Pages and blocks**
+
+- Base64 images pasted from new Outlook into the rich text editor are now uploaded to Omnia and replaced in place, keeping the surrounding text. Images that cannot be uploaded are removed with a notification.
+- Page properties item padding can now be configured individually for each side (top, right, bottom, left), giving editors precise control over spacing between items and rows.
+- Quick links blocks that hide themselves when empty now become visible again as soon as personal links arrive without a page reload.
+- Scrolling past anchors in the page navigation block no longer adds browser history entries, so the back button correctly leaves the page instead of stepping through each anchor visited while scrolling.
+- Sections with background images now remain visible when their content blocks are hidden or absent, keeping the background image in view.
+- FAQ blocks and accordion sections in page-type layouts now expand automatically when users print the page, so all content is included in the printed output.
+- Action button text now breaks onto multiple lines and the button grows taller when the column is not wide enough, keeping text inside the button instead of overflowing.
+- Page pickers in related links, rich-text links, and navigation links now support selecting a specific variation. Explicit variation selections resolve to the chosen page variation, while links without a selection resolve to the user's targeted language variation when opted in.
+- The Microsoft 365 profile button on user profile cards now shows "My Microsoft 365 profile" for the current user and "Microsoft 365 profile" when viewing another user's profile, providing clearer context. (#61471)
+- Media picker Mediaflow now displays the file selector after authentication, instead of showing a loading state indefinitely. (#62279, #62321)
+- In page editor Preview mode, clicking internal links in Page Rollup, Action Button, and rich text now navigates to the target page's published content with an updated breadcrumb, instead of staying on the previewed page. (#60231)
+
+**Page Rollup**
+
+- Page rollups on anonymous sites with Omnia Search now show results for anonymous visitors without errors.
+- Page Rollup displayed as Event List and List Rollup in Pick Single List mode now apply bold formatting consistently to the title column when the Accessibility feature is enabled.
+- In People Rollup's pick users mode, property row icons now align to the top like the query builder mode instead of being vertically centered.
+- Page Rollup in navigation view now displays child items across multiple responsive columns on desktop and tablet widths, restoring the layout from earlier releases. (#61442)
+
+**Search**
+
+- Quick search now returns results for categories with a blank or invalid row limit, falling back to the default of 5 results per category.
+- Quick search no longer intermittently returns empty results when multiple SharePoint search categories run in parallel.
+- Targeting with user profile properties now works correctly when other targeting properties reference deleted SharePoint term sets; deleted properties are skipped instead of blocking all targeting evaluation.
+- Advanced search person refiners now display the user's display name even when the username's casing differs between SharePoint and Omnia. When a user cannot be found in Omnia, the email address from the SharePoint refinement value is shown instead of the raw token.
+- Number filters in list rollups now work correctly with default values and clearing. Clearing a number filter removes the filter and returns all results, and default values are applied as numbers instead of text.
+- Document search in quick and advanced search now respects the "Show parent link" setting in the document, SharePoint list item, and SharePoint page templates, hiding the breadcrumb when the switch is off.
+
+**Documents and processes**
+
+- Durable links for PDF files now keep working after the document is renamed or moved within the same SharePoint site. When an editor picks a PDF in the link picker or Document Rollup, Omnia stores the document's unique ID and resolves the current location each time the link is opened. (#59778)
+- Visio files (.vsdx, .vsdm, .vsd) in document rollups and library display blocks now open in Office for the web when configured to open documents in the browser, matching the behavior of Word and Excel files.
+- The publishing dialogue and document properties panels for controlled documents now load significantly faster by retrieving document fields by item ID instead of file URL lookup.
+- Controlled documents that fail to publish during the finishing stage can now be recovered through a dialog offering retry or cancel, with automatic cleanup of temporary files and restoration of previous editions where applicable.
+- Pages with Process Context blocks now display their configured root process again when returning through links that do not specify a process route.
+- Document rollups in published scope now show only the latest edition of each controlled document, preventing duplicates from appearing temporarily while the search index updates.
+- Variations can now be added to publishing apps with thousands of pages without timeout. Pages remain accessible throughout the setup process, and a worker job completes linking in the background.
+- The location picker's recent sites now use SharePoint search to find sites where the user modified documents, replacing the retired Microsoft Graph `/insights/used` endpoint. Recent sites are shown as sites where the user edited documents within the last 90 days, in search order.
+- Each process step in the process viewer now records its own Matomo page view, with the step's URL and title, so visits per process step appear in page reports and the Analytics widget block. (#60722)
+- Users with only VariationAuthor or UpdateOnlyAuthor role now see the "Request approval" button when a page collection's publishing approval targets authors, allowing them to submit changes for approval.
+- AI page analysis for publishing policies no longer fails when a variation has no supported languages configured.
+- The Document library display block now always shows the breadcrumb when the library or root folder contains sub-folders, providing a way to navigate back through the folder structure.
+- Document Rollup filter dialog now returns correct results at narrow widths (≤800 px tablet, ≤600 px phone), and repeated filter selections update the results instead of remaining stuck in a loading state.
+
+**Other**
+
+- Sign-off request emails are now sent in the recipient's preferred language, falling back to their UI language and then the tenant default language.
+- Form blocks are no longer displayed to anonymous visitors on public sites, removing the error message previously shown.
+- On-premises deployments now correctly load localization files for the legacy UI in production mode.
+- General performance and security improvements
+
+
 7.12.15
 ========================================
 (Omnia 7.12.15 / Workplace 7.12.15 / WCM 7.12.15 / MS 7.12.15 / Analytics 7.12.5 / Feed 7.11.6)
