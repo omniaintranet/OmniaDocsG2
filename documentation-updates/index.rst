@@ -3,6 +3,12 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+8 December 2026
+---------------
+
+* `Omnia 7 release notes <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.0/versions.html>`__ — **Added information**
+  Added release notes for Omnia 7.12.16, documenting improvements to pages, blocks, search, documents, and processes.
+
 25 November 2026
 ----------------
 
@@ -1040,18 +1046,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `SharePoint page rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/sharepoint-page-rollup/index.html>`__ — **Added information**
   Added complete description for Filter by expiration time setting and clarified that the block can rollup any types of SharePoint pages beyond team news.
-
-10 September 2026
------------------
-
-* `In Development <https://omnia-docs-g2.readthedocs.io/en/latest/roadmap/index.html>`__ — **Added information**
-  Restructured roadmap from bullet points to narrative descriptions with expanded details about planned features and improvements.
-
-* `Release 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/omnia-feed/omnia-feed-app/7/versions.html>`__ — **Added information**
-  Added release notes for version 7.11.7 documenting improvements to embedded tab loading time and link handler behavior.
-
-* `SharePoint page rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/sharepoint-page-rollup/index.html>`__ — **New page**
-  Added documentation for the SharePoint page rollup block, a replacement for Team news rollup in Omnia 7.12 and later.
-
-* `Team news rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/team-news-rollup/index.html>`__ — **Updated guidance**
-  Clarified that Team news rollup is replaced by SharePoint page rollup in Omnia 7.12 and added a documentation link to the replacement block.

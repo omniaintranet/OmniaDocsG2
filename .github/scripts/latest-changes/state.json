@@ -318,31 +318,6 @@
     "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
-    "6c8367d22eb49fc795956f07320aef159211f9e2": "2026-09-10",
-    "9ca523ce21659a3dfe15e5cc5c56765d23bdd3ee": "2026-09-10",
-    "4d9a0ddac9f8f2719ee9357cc4c5da0c94c4e663": "2026-09-10",
-    "61a94a096222b654bf1d95685c69cb680a0b2074": "2026-09-10",
-    "0aa29ab6f6f6721c446e9049fe0fe80ab20158ab": "2026-09-10",
-    "481096653f9e3f27a9d22e358b72cbef780c413f": "2026-09-10",
-    "e27af552dcb75b9e6f06cbb2451f19ea401814e4": "2026-09-10",
-    "f83e58c20e3aef6c6244b490c6b8ecb143c6c21f": "2026-09-10",
-    "753fd92016214845bdff0f97c4385fe146063932": "2026-09-10",
-    "f120a3d84ff7e9b0761c7cbead78414a72a083b1": "2026-09-10",
-    "15622ed2b91c2ca7d36bb73ada7dcbde6f615109": "2026-09-10",
-    "fa08c0cc3e2af3d788cdbc90dce1177cba6ee055": "2026-09-10",
-    "99edf8ef099144e28e7cc85c57f20c2928cddbf6": "2026-09-10",
-    "c24b091c15c1a59b963cde9f73d46a67eb90263c": "2026-09-10",
-    "ea45c94751e600167212b3c4f4015267d24bce9d": "2026-09-10",
-    "55badd6bf6152d9b37cbbbef9088455fe639df68": "2026-09-10",
-    "fca4f88577b265c2b220894c35c4020b78ca7717": "2026-09-10",
-    "4407088b40de930bb5c1bb193c1702ef12ddfd39": "2026-09-10",
-    "ad914e1607340c97617907860e1efb42d4b4e7c9": "2026-09-10",
-    "4f332f32fe7ae39930e28701d8db0ec504e9f9f6": "2026-09-10",
-    "f27c3989413edc79a5adf6ba0bc43a28c1340e07": "2026-09-10",
-    "95841a29131385c9d11bb66f74ff9343773070c6": "2026-09-10",
-    "4d9c12ec2101ccf51aa2554691ebdc08729c97d5": "2026-09-10",
-    "894f1a66c3474d04147590e09fcd6ecb0cf95444": "2026-09-10",
-    "bd2b2a02a284451b26e08bd8a7d45536feb60cd0": "2026-09-10",
     "6f89409a3892d4de91de16ee93983f53271e07f1": "2026-09-11",
     "3e724c989252293e84f46ffae3a933c17425d2a8": "2026-09-11",
     "13fd8bbf07ba45d9c90cfd6c974f4e4e6a38b80b": "2026-09-11",
@@ -719,9 +694,19 @@
     "97dd725475a6930900131d062dfd4950d7030483": "2026-11-24",
     "d53c737db56f6f5635706715b1fb37f69c6b0df5": "2026-11-24",
     "fcf3ec3fad7dd83947719ec1ed088a38debdff22": "2026-11-25",
-    "fbc67cf6b506d56059b3d05884542feeb721066e": "2026-11-25"
+    "fbc67cf6b506d56059b3d05884542feeb721066e": "2026-11-25",
+    "35b2bf6463101b6ffeed6dc074b7a097c4be9dc3": "2026-12-08"
   },
   "entries": [
+    {
+      "date": "2026-12-08",
+      "path": "release-notes/7.0/versions.rst",
+      "classification": "Added information",
+      "description": "Added release notes for Omnia 7.12.16, documenting improvements to pages, blocks, search, documents, and processes.",
+      "sources": [
+        "35b2bf6463101b6ffeed6dc074b7a097c4be9dc3"
+      ]
+    },
     {
       "date": "2026-11-25",
       "path": "using-communities/knowledge-articles/edit-knowledge-article/index.rst",
@@ -4010,71 +3995,6 @@
       "description": "Added documentation for Default Rendering settings, explaining fallback settings and configuration options for dialog properties in Omnia 7.12 and later.",
       "sources": [
         "aac7fffc453b113520fcf35d7f00657f4c15a504"
-      ]
-    },
-    {
-      "date": "2026-09-10",
-      "path": "roadmap/index.rst",
-      "classification": "Added information",
-      "description": "Restructured roadmap from bullet points to narrative descriptions with expanded details about planned features and improvements.",
-      "sources": [
-        "55badd6bf6152d9b37cbbbef9088455fe639df68",
-        "95841a29131385c9d11bb66f74ff9343773070c6",
-        "f27c3989413edc79a5adf6ba0bc43a28c1340e07"
-      ]
-    },
-    {
-      "date": "2026-09-10",
-      "path": "release-notes/omnia-feed/omnia-feed-app/7/versions.rst",
-      "classification": "Added information",
-      "description": "Added release notes for version 7.11.7 documenting improvements to embedded tab loading time and link handler behavior.",
-      "sources": [
-        "9ca523ce21659a3dfe15e5cc5c56765d23bdd3ee"
-      ]
-    },
-    {
-      "date": "2026-09-10",
-      "path": "blocks/team-news-rollup/index.rst",
-      "classification": "Updated guidance",
-      "description": "Clarified that Team news rollup is replaced by SharePoint page rollup in Omnia 7.12 and added a documentation link to the replacement block.",
-      "sources": [
-        "6c8367d22eb49fc795956f07320aef159211f9e2",
-        "e27af552dcb75b9e6f06cbb2451f19ea401814e4",
-        "f83e58c20e3aef6c6244b490c6b8ecb143c6c21f"
-      ]
-    },
-    {
-      "date": "2026-09-10",
-      "path": "blocks/sharepoint-page-rollup/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for the SharePoint page rollup block, a replacement for Team news rollup in Omnia 7.12 and later.",
-      "sources": [
-        "0aa29ab6f6f6721c446e9049fe0fe80ab20158ab",
-        "15622ed2b91c2ca7d36bb73ada7dcbde6f615109",
-        "4407088b40de930bb5c1bb193c1702ef12ddfd39",
-        "481096653f9e3f27a9d22e358b72cbef780c413f",
-        "4d9c12ec2101ccf51aa2554691ebdc08729c97d5",
-        "4f332f32fe7ae39930e28701d8db0ec504e9f9f6",
-        "61a94a096222b654bf1d95685c69cb680a0b2074",
-        "753fd92016214845bdff0f97c4385fe146063932",
-        "894f1a66c3474d04147590e09fcd6ecb0cf95444",
-        "99edf8ef099144e28e7cc85c57f20c2928cddbf6",
-        "ad914e1607340c97617907860e1efb42d4b4e7c9",
-        "bd2b2a02a284451b26e08bd8a7d45536feb60cd0",
-        "c24b091c15c1a59b963cde9f73d46a67eb90263c",
-        "ea45c94751e600167212b3c4f4015267d24bce9d",
-        "f120a3d84ff7e9b0761c7cbead78414a72a083b1",
-        "fa08c0cc3e2af3d788cdbc90dce1177cba6ee055",
-        "fca4f88577b265c2b220894c35c4020b78ca7717"
-      ]
-    },
-    {
-      "date": "2026-09-10",
-      "path": "blocks/index.rst",
-      "classification": "Navigation update",
-      "description": "Added SharePoint Page Rollup block entry to the blocks documentation index.",
-      "sources": [
-        "4d9a0ddac9f8f2719ee9357cc4c5da0c94c4e663"
       ]
     }
   ]
