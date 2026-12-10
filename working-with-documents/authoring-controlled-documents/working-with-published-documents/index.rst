@@ -196,7 +196,7 @@ I you decide to go on, add a message and then click OK (which becomes available 
 
 If an archive for documents is set up, the document is placed in the archive. The unpublished document is also placed in the recycle bin for controlled documents on the site. Its history and original files are kept there. 
 
-If needed, a document can be restored from there. When a document is restored, a draft is created in Drafts as a new edition, and can then be edited and published the normal way. Also, if the document was published as a PDF, it's the original document that is restored, so the document can be edited.
+If you can edit documents in the site's Drafts library, you can open Recycle Bin and select a document to restore. When a document is restored, a draft is created in Drafts with the same edition number. You can then edit and publish it in the normal way. If you restore from a stored edition, the draft uses the original file, including when that edition was published as a PDF.
 
 The restored document keeps it's ID and the document history is retrieved as well. It's noted in the history that the document has been unpublished and restored (if that happened).  
 
