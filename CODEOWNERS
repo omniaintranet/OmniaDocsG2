@@ -1,8 +1,12 @@
-# This is a comment.
-# Each line is a file pattern followed by one or more owners.
+# Rules, automation and build configuration are reviewed by both maintainers.
+#
+# Pages have no catch-all owner on purpose: each docs request names one
+# reviewer, who is requested on its pull request
+# (.github/skills/docs-request/SKILL.md, "One owner per request").
 
-# These owners will be the default owners for everything in
-# the repo. Unless a later match takes precedence,
-# @global-owner1 and @global-owner2 will be requested for
-# review when someone opens a pull request.
-*       @BennyEronson
+/.github/               @ChristianHDegn @kolkol
+/AGENTS.md              @ChristianHDegn @kolkol
+/CODEOWNERS             @ChristianHDegn @kolkol
+/conf.py                @ChristianHDegn @kolkol
+/.readthedocs.yaml      @ChristianHDegn @kolkol
+/docs/requirements.txt  @ChristianHDegn @kolkol

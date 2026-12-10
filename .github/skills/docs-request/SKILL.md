@@ -1,0 +1,132 @@
+---
+name: docs-request
+description: Take a documentation request from knowledge check to published page - verify the facts in product knowledge and code, size and split the work, draft the page, take the screenshots, run the review in the chat or on the pull request with the pull request as the record, and do the follow-through after the merge. Use when writing or updating an Omnia documentation page, when hosting a review of a docs pull request, or after a docs pull request has merged.
+---
+
+# Docs request
+
+The steps from a documentation request to a published page. Read `AGENTS.md` first. Templates are in `templates/`.
+
+A request is an issue on the product knowledge board, in the private product-knowledge repository. All evidence lives there: code references, product issues, screenshot recipes. This repository is public and holds none of it.
+
+Every step starts with the owner check below and ends with the request updated: its stage, its links, and what was found.
+
+Stages: Requested, Drafting, Ready for review, In review, Approved, Merged, Follow-through done.
+
+## One owner per request
+
+The request's assignee is its owner. The owner's agents draft; the owner reviews and merges. Two people never work on the same request.
+
+- **Check first.** Before any step, read the request's assignee.
+- **Take it.** If the request names your person, or names "either" and nobody is assigned: assign your person, set the stage, and add one line ("Taken by <name>, <date>"). Then read the request again. If two people are assigned now, the one who came second removes themselves and stops.
+- **Hands off.** If another person is assigned, stop and say so. Go on only when your person tells you to take it over. Then reassign the request and the pull request, and add one line: who took over from whom, and when.
+- **Second look.** Asked for by name on the request; never the default. One approval is enough.
+- **Release.** If the work cannot be finished, remove the assignee, set the stage back and say why in one line.
+
+## 1. Request
+
+- A person files the request (`templates/request-issue.md`). It names one thing: a feature or area, a page, a product issue, or a hotfix version. Plus the release line, the owner or "either", and one line on why.
+- Search the board and the open docs pull requests first. If a request for the same page or feature is open, add to it.
+
+## 2. Knowledge check
+
+1. Find the feature's entries in product knowledge and note the knowledge commit you read.
+2. Read the code on the release line the page will describe, at a pinned commit. Check each fact the page needs: what the feature does, where it is found, its settings and their effect, the roles it needs, its limits.
+3. Compare. For every fact: in the knowledge and right; in the knowledge and wrong; missing from the knowledge.
+4. If anything is wrong or missing, open a pull request in the product-knowledge repository under its own rules. Do not work around a wrong entry in the docs.
+5. Write the result into the request: the facts with their source, the pinned commit, the knowledge pull request, the docs pages affected, and what could not be verified.
+
+The page is drafted from this list and from nothing else.
+
+## 3. Size and split
+
+Group the fact list by page and set the size on the request, before any text is written.
+
+| Size | Content | Review time aimed at |
+| --- | --- | --- |
+| S | A correction on one page: up to about 150 changed words, no new image | 5 minutes |
+| M | An update: up to about 500 changed words, up to 6 images, up to 3 pages | 15 minutes |
+| L | One new page: up to about 800 words and 10 images. Only for a new page | 30 minutes |
+
+Anything bigger is split. Write the proposed pull requests into the request: title, pages, facts and size of each. One pull request: go on. Several: start the first and list the rest, so the owner can change the split.
+
+- One pull request answers one reader question about one feature. It holds the pages that must change together for the docs to agree with themselves.
+- Every pull request is publishable alone: merging it leaves the docs correct, and it links only to pages that exist.
+- One kind of change per pull request (`AGENTS.md`). A pull request that moves a page changes no text in it.
+- A section and its images stay in the same pull request.
+- Split by page first, then by audience, then by reader task, then by section of a long page.
+- A series runs one after the other, each from `master`, never stacked. Each pull request is a line under the request with its own stage.
+- At most two pull requests in review per owner and five open in all. Wait when the queue is full.
+
+## 4. Draft
+
+1. Branch off `master`. One branch and one pull request per line of the split.
+2. Write or change the `.rst` following `.github/instructions/Documentation.instructions.md`, the writing rules, and the structure of the section the page is in.
+3. State only what step 2 verified. Leave out the rest and list it for the pull request.
+4. Take the screenshots (`.github/instructions/screenshots.instructions.md`).
+5. Build. Done means no new warnings compared with a build of `master`.
+6. Run the docs review check locally (`.github/docs-review/README.md`) and fix what it reports.
+7. Open a draft pull request with the public body (`templates/pr-body.md`). The owner is its only requested reviewer and its assignee.
+
+## 5. Fact check
+
+Before the owner is asked: an agent of another model family than the author checks every sentence of the draft against the fact list from step 2. For facts that needed a knowledge pull request, that pull request's review has passed. Then set the stage to "Ready for review".
+
+## 6. Review
+
+The pull request is the one record. A chat can be closed or lost; nothing said there counts until it is in the pull request.
+
+**In the chat.** The session that wrote the draft shows a review packet:
+
+1. what changes for the reader, in two or three lines, and a short table of the fact changes: before, after, where it comes from;
+2. the new or changed text, readable as it will appear;
+3. each image, with what it should show;
+4. what was left out and why, and any question;
+5. links to the pull request and the rendered preview.
+
+The owner answers in plain words. The session makes each change and shows the result. Set the stage to "In review" at the first answer.
+
+**After each round, in the pull request:**
+
+- one commit with the round's changes;
+- one comment (`templates/review-comments.md`): who reviewed, the date, and a table of what was asked, what was done and the commit;
+- neutral words. The comment is public: describe what was asked, never paste the reviewer's sentence;
+- a fact the owner added is marked "to be verified in code" in that comment;
+- build and docs review check again.
+
+**On the pull request.** Comments, suggestions and browser edits from the owner are handled the same way: answered on the pull request and listed in the round comment. Only comments from members of the organisation count.
+
+**Approval.** When the owner approves, write the approval comment naming the owner and the commit, update the status line in the description, and set the stage to "Approved". Any later commit makes the approval stale: say so in a comment and ask again.
+
+## 7. Merge
+
+- A merge into `master` publishes the page.
+- The owner merges, once the approval is recorded on the current commit and the checks are green.
+- An agent merges only when the owner tells it to in its own session, naming the pull request, and only with a recorded approval on the current commit and green checks. It then writes the merge comment.
+- Set the stage to "Merged" and link the merge commit in the request.
+
+## 8. Follow-through
+
+After the merge, compare the last draft before review with the merged text. Classify every difference:
+
+| Kind | What to do |
+| --- | --- |
+| Wording or structure | Nothing in product knowledge. If the same kind of correction has come up before, propose a writing rule in the request. |
+| A fact the reviewer added or changed, confirmed in code | A pull request in the product-knowledge repository, with the reviewer recorded by role and date. |
+| A fact the reviewer added or changed, not confirmed or contradicted by code | Nothing in product knowledge. Tell the owner, with the code reference in the request: the published page may be wrong. |
+| An image added, replaced or removed | Update the recipes in the request. |
+
+Then check that the knowledge pull request from step 2 is merged, or say who it waits for. Set the stage to "Follow-through done" and close the request.
+
+## Rules against loops
+
+1. Facts come from code and product knowledge. Docs text is never copied into product knowledge, and its text is never copied into the docs.
+2. Every knowledge change and every docs pull request names its request. A change whose request is already handled starts nothing new.
+3. Only edits made by people send facts from the docs towards product knowledge.
+4. Wording-only changes never cross.
+5. When docs and code disagree, code wins, and a person is told.
+
+## Not covered
+
+- Hotfix release notes: `.github/skills/hotfix-release-notes/SKILL.md`.
+- Security-related changes: an agent never drafts them. List them for the owner.

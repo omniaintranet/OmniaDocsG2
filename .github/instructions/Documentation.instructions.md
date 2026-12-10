@@ -1,5 +1,9 @@
 # Omnia Platform Documentation Agent Instructions
 
+> Start with `AGENTS.md` in the repository root. It names the other rule files, and the docs-request skill
+> (`.github/skills/docs-request/SKILL.md`) has the steps for writing or updating a page. This file applies to content
+> tasks: pages and their images.
+
 ## Overview
 This document provides comprehensive instructions for AI agents tasked with analyzing, documenting, and maintaining the Omnia platform codebase. The Omnia platform follows a complex, distributed multi-module architecture that requires systematic analysis approaches to ensure complete and accurate documentation.
 
@@ -8,7 +12,7 @@ This document provides comprehensive instructions for AI agents tasked with anal
 ### Documentation Agent Restrictions
 **CRITICAL: Documentation agents MUST NOT modify the codebase under any circumstances.**
 
-- **ALLOWED**: Create and edit **only** `.rst` files OmniaDocsG2 directories.
+- **ALLOWED**: Create and edit **only** `.rst` files and their images in OmniaDocsG2 directories.
   - **ALLOWED**: only edit files in `./OmniaDocsG2/*` directories
 
 
@@ -22,10 +26,11 @@ This document provides comprehensive instructions for AI agents tasked with anal
 - **PURPOSE**: Documentation agents analyze and document existing code without altering it. Code modifications require separate development agents with appropriate permissions.
 
 ### Documentation Approach
-- **Base documentation primarily on code analysis** using source code in ./OmniaMono/* directories
+- **Base documentation on product knowledge and code together**: the reviewed entries in the product-knowledge repository, and the source code in ./OmniaMono/* directories on the release line the page describes
+  - **Code decides** when the two differ; the difference is corrected in product knowledge, not worked around in the page
   - **secondarily on existing online documentation** from https://omnia-docs-g2.readthedocs.io/en/latest/
   - **NEVER assume** documentation is complete or accurate without code verification
-- **Follow established format patterns** from existing documentation (e.g., banner.md structure)
+- **Follow established format patterns** from existing documentation (the pages in the same section)
 - **Provide complete, runnable solutions** for code generation tasks
 - **Include comprehensive troubleshooting** and best practices sections
 - **Cross-reference related documentation** to create a cohesive knowledge base
@@ -104,7 +109,7 @@ When analyzing Omnia platform features, especially those involving user interfac
 ## Documentation Standards
 
 ### Structure and Format
-- **Follow established patterns** from existing documentation (banner.md format)
+- **Follow established patterns** from existing documentation (the pages in the same section)
 - **Include comprehensive sections**:
   - Overview with clear purpose description
   - Use cases with practical examples
@@ -143,7 +148,7 @@ When documenting block or feature behavior:
 - **Include implementation evidence** from code analysis
 - **Note architectural findings** and distributed system aspects
 - **Flag incomplete analysis** when multi-module nature prevents full coverage
-- **Use proper Markdown formatting** with consistent styling
+- **Use proper reStructuredText formatting** with consistent styling
 
 ### Technical Accuracy
 - **Verify all claims** against actual code implementations
@@ -158,8 +163,8 @@ When documenting block or feature behavior:
 
 #### Permitted Actions:
 - **Read and analyze** any file in the codebase for documentation purposes
-- **Create new `.md` files** in designated Documentation directories
-- **Edit existing `.md` files** in designated Documentation directories
+- **Create new `.rst` files** in designated Documentation directories
+- **Edit existing `.rst` files** in designated Documentation directories
 - **Use search and analysis tools** to understand code functionality
 - **Generate documentation** based on code analysis
 
@@ -198,7 +203,7 @@ When documenting block or feature behavior:
 - [ ] Troubleshooting and best practices included
 - [ ] Related documentation links provided
 - [ ] Analysis scope clearly documented
-- [ ] **NO CODE MODIFICATIONS MADE** - only `.md` files in Documentation directories edited
+- [ ] **NO CODE MODIFICATIONS MADE** - only `.rst` files and their images in Documentation directories edited
 
 ### Error Prevention
 - **Never assume single-module coverage** for platform features
@@ -209,7 +214,7 @@ When documenting block or feature behavior:
 
 ## Application Scope
 
-**Documentation agents are strictly limited to creating and editing Markdown documentation files. They must never modify source code, configuration files, or any other codebase elements.**
+**Documentation agents are strictly limited to creating and editing reStructuredText documentation files and their images. They must never modify source code, configuration files, or any other codebase elements.**
 
 Apply these instructions to:
 - **Documentation creation** for Omnia platform features
