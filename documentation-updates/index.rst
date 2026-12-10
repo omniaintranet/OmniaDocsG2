@@ -1031,18 +1031,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Setup MCP client integration <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/setup/index.html>`__ — **Added information**
   Added a step-by-step Microsoft Copilot Studio MCP setup guide with troubleshooting, plus notes on one-time client secret display and the optional Redirect URI.
-
-11 September 2026
------------------
-
-* `Default rendering <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/settings/default-rendering/index.html>`__ — **New page**
-  Added documentation for Default Rendering settings, explaining fallback settings and configuration options for dialog properties in Omnia 7.12 and later.
-
-* `Omnia 7 release notes <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.0/versions.html>`__ — **Added information**
-  Added release notes for Omnia 7.11.27 documenting bug fixes and feature improvements including document search enhancements, bulk update improvements, and security updates.
-
-* `Settings (Web content management) <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/webcontent-managament/settings/index.html>`__ — **Updated guidance**
-  Updated for Omnia 7.12 with clarified image scope, added SharePoint page query and rollup base query settings.
-
-* `SharePoint page rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/sharepoint-page-rollup/index.html>`__ — **Added information**
-  Added complete description for Filter by expiration time setting and clarified that the block can rollup any types of SharePoint pages beyond team news.
