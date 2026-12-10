@@ -93,6 +93,8 @@ The section to the right is not found in the document picker, they are available
 + **Download**: If it should be possible to download the document from the link, select this option. Note that other settings in the system may prevent download.
 + **Icon**: If you would like to add an icon to the link, use these settings.
 
+Links to documents can keep working after the document is renamed or moved, if a durable document link feature is activated in Omnia admin. See :doc:`Durable document links </admin-settings/tenant-settings/features-tenant-7/durable-document-links/index>`.
+
 User
 *****
 In Omnia 7.12 and later it can be possible to link to a colleagues user profile:
