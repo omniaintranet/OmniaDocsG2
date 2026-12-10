@@ -68,4 +68,11 @@ Regarding Teamwork provisioning using application context
 --------------------------------------------------------------
 The purpose of this option is to make sure users are only able to create Microsoft 365 Groups through Omnia templates. Note that additional settings needs to be made, to make sure Microsoft 365 Group can not be created any other way. More information can be found on this Microsoft page: https://docs.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups?view=o365-worldwide
 
+Durable document links
+------------------------
+Three features keep links to documents working after the document is renamed or moved: **Document durable Link**, **Durable document links - Omnia connected sites** and **Durable document links - all SharePoint sites**. They need different permissions, and the intention is to activate only the one that matches your needs. For a comparison, see :doc:`Durable document links <durable-document-links/index>`.
 
+.. toctree::
+   :hidden:
+
+   durable-document-links/index
