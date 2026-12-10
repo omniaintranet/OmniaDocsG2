@@ -194,9 +194,9 @@ If you change your mind, just click CANCEL.
 
 I you decide to go on, add a message and then click OK (which becomes available when you add a message).
 
-If an archive for documents is set up, the document is placed in the archive. The unpublished document is also placed in a local (= for the site) recycle bin. 
+If an archive for documents is set up, the document is placed in the archive. The unpublished document is also placed in the recycle bin for controlled documents on the site. Its history and original files are kept there. 
 
-If needed, an administrator can restore a document from there. When a document is restored, a draft is created in Drafts as a new edition, and can then be edited and published the normal way. Also, if the document was published as a PDF, it's the original document that is restored, so the document can be edited.
+If needed, a document can be restored from there. When a document is restored, a draft is created in Drafts as a new edition, and can then be edited and published the normal way. Also, if the document was published as a PDF, it's the original document that is restored, so the document can be edited.
 
 The restored document keeps it's ID and the document history is retrieved as well. It's noted in the history that the document has been unpublished and restored (if that happened).  
 
@@ -204,7 +204,7 @@ The recycle bin for controlled documents is found here:
 
 .. image:: delete-document-recylcle-77.png
 
-Here, documents can be restored or permanently deleted.
+Here, documents can be restored, or deleted with the option Permanently Delete.
 
 Select the document and select option.
 
@@ -213,6 +213,8 @@ Select the document and select option.
 If you choose to permanently delete a document, you get a chance to change your mind:
 
 .. image:: delete-document-613-recycle-bin-options-delete-77.png
+
+When you confirm, the document is removed from the recycle bin for controlled documents. The document and its history, including the original files, are moved to the SharePoint recycle bin of the site.
 
 If you choose to restore a document, the following is shown:
 
