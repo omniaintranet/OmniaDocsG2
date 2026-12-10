@@ -44,9 +44,13 @@ The agent adds these sections as the work goes on:
 
 ## Images
 - Product version on the screenshot environment: <version>, read <date>
-- <file name> — <path in the product> — <steps> — <element> — <role>
+- Recipe per image (`.github/instructions/screenshots.instructions.md`, "So that it can be taken again"):
+  - file: <path> — shows: <what>
+  - role: <role> — path: <path in the product> — steps: <steps> — element: <role and name>
+  - window: 1440 × 900, English, light — state: <ledger entry | none>
+  - version: <taken on> — comparison with the documented version: <no difference | what may differ>
 - Pending: <images that could not be taken, and why>
-- Content created for images: <list, or "none">
+- Content created for images: <ledger entries, or "none">
 
 ## Follow-through
 - Reviewer edits: <n> wording, <n> facts

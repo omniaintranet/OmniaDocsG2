@@ -86,7 +86,7 @@ The pull request is the one record. A chat can be closed or lost; nothing said t
 
 1. what changes for the reader, in two or three lines, and a short table of the fact changes: before, after, where it comes from;
 2. the new or changed text, readable as it will appear;
-3. each image, with what it should show;
+3. each image, with what it should show, the product version it was taken on, and any flagged risk that the screen differs from the documented version;
 4. what was left out and why, and any question;
 5. links to the pull request and the rendered preview.
 

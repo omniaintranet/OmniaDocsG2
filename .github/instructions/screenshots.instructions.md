@@ -15,33 +15,64 @@ Every image in this repository is published to customers. These rules apply to a
 ## Where it is taken
 
 - On the demo environment set aside for documentation screenshots. Your setup's own instructions name it; its address and accounts are never written in this repository.
+- One screenshot run at a time on that environment.
+
+## What may be changed there
+
+- **Read only by default.** Open pages, panels, dialogs and drop-downs. Leave with Cancel, Close or Esc. Never Save, Publish, Apply or Delete, and never confirm a dialog.
+- **A state that must be shown** (a filled-in setting, a page, an item) is set up only inside the area that environment has set aside for documentation, and only where your setup's instructions allow it.
+- Everything created there is named so that it can be shown, and is listed on a ledger so that it can be retaken or removed.
+- Anything outside that area is changed only with a maintainer's approval, changed back after the image is taken, and recorded on the ledger.
+
+## Product version
+
 - Read the installed product version before each run and record it in the docs request.
-- If the environment does not have the feature yet, take no image. List it as pending in the pull request.
-- Open pages, panels and dialogs; do not save changes. The rules for setting up a state that must be shown are in your setup's instructions for that environment.
+- **The feature or setting is missing** (the environment is older than the page): take no image. List it as pending in the pull request.
+- **The environment runs another version than the page describes:** take the image anyway. Compare the code of the shown screen between the release line the page describes and the environment's build, and record the result in the request. If the shown panel may differ, flag it for the reviewer in the request, in the review packet and in the pull request body. It does not block the image.
+- Name the file with the version the page describes.
 
 ## How it is taken
 
 - The panel or dialog, not the whole window. No browser frame, tabs or address bar.
-- A fixed window size, 100 % zoom, English user interface.
+- Window 1440 × 900, scale 100 %, English user interface, light colour scheme.
+- The image keeps the size the panel has on screen. Scale down only a very wide panel.
 - If the screen does not show what the text says, stop and report it in the docs request. Either the text or the knowledge is wrong.
 
 ## Style
 
-- PNG, with a thin black border.
+- PNG with a 1 px black border, added with the tool:
+  `python -I .github/skills/docs-request/tools/add-border.py <raw.png> <final.png> [max width]`
 - Stored next to the page's `.rst` file.
-- Named `<topic>-<detail>-<version>.png`, for example `workspace-settings-menu-712.png`.
-- No arrows or other marks drawn on the image.
+- Named `<topic>-<detail>-<version>.png`, with the version as digits, for example `workspace-settings-menu-712.png`. Existing files keep their names.
+- No arrows or other marks drawn on the image. No blurring: choose a panel that does not show what must be hidden.
 - Alt text on every image: what the image shows, in one short sentence.
 
 ## Before it is pushed
 
-Check each image for anything that must not be public:
+**People.** Only accounts from the demo environment's own directory may appear: they are fictive people, and their names, pictures and addresses may be shown. Your setup's instructions say how to recognise them. An account from anywhere else, such as a guest or a real work account, stops the image.
 
-- real names, pictures or e-mail addresses of people who are not demo personas;
-- addresses of tenants or internal systems;
+**Also stops the image:**
+
+- the address of the environment or of any internal system;
 - content that is not demo data;
 - notifications, bookmarks or other traces of the person or agent who took it.
 
+**How to check:**
+
+1. Before capture, read the text of the element and look for addresses, host names, ids and names.
+2. After capture, look at the image itself: pictures and text inside images are not in the element's text.
+3. Every image is shown to the reviewer in the review packet.
+
 ## So that it can be taken again
 
-Write a recipe for each image in the docs request: the path in the product, the steps, the element, the role used and the product version. The recipe is how the image is retaken when the screen changes.
+Write a recipe for each image in the docs request, never in this repository:
+
+- the file and what it shows;
+- the role used (never an account name);
+- the path in the product, in the product's words (no address);
+- the steps, and the element by its role and name;
+- the window settings;
+- the state that was set up, by its ledger entry, or "none";
+- the product version it was taken on, and the result of the version comparison.
+
+The recipe is how the image is retaken when the screen changes.

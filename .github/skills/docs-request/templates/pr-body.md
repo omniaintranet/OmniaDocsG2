@@ -20,6 +20,7 @@ This repository is public. No issue or pull request numbers from other repositor
 
 ## Images
 - `<file>` — <what it shows>
+- Taken on product version <version>. May differ from the documented version: <no | which image and what>
 - Pending: <an image that could not be taken yet, and why; or "none">
 
 ## Not included
