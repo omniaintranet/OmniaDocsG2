@@ -29,18 +29,20 @@ Compare the features
      - Office documents and PDF files.
    * - Sites covered
      - The site the document is stored in.
-     - Only sites connected to Omnia (see below).
-     - Any SharePoint site in the tenant.
+     - For PDF browser links: only sites connected to Omnia (see below).
+     - For PDF browser links: any SharePoint site in the tenant.
    * - How the link works
      - Omnia stores SharePoint's own ID-based address for the document.
      - For PDF files, Omnia saves its own link and finds the document's current location each time the link is opened. Office documents use SharePoint's ID-based address.
      - As for connected sites, in any site in the tenant.
    * - Permissions needed (delegated)
      - Microsoft Graph: ``Files.Read``
-     - Microsoft Graph and SharePoint: ``Sites.Selected``. ``Sites.Read.All``, ``Sites.FullControl.All``, ``AllSites.Read`` and ``AllSites.FullControl`` are accepted instead when already granted. Durable links are still limited to connected sites.
+     - Microsoft Graph and SharePoint: ``Sites.Selected``. ``Sites.Read.All``, ``Sites.FullControl.All``, ``AllSites.Read`` and ``AllSites.FullControl`` are accepted instead when already granted. Durable PDF links are still limited to connected sites.
      - Microsoft Graph: ``Sites.Read.All``. SharePoint: ``AllSites.Read``. ``Sites.FullControl.All`` and ``AllSites.FullControl`` are accepted instead when already granted.
 
 The permissions are delegated, which means that Omnia uses them on behalf of the signed-in user. Access never exceeds what that user can open. Readers who have no access to a document are refused by SharePoint as usual.
+
+Office documents keep SharePoint's ID-based address; the PDF site scope checks do not apply to those addresses.
 
 Document durable Link
 **********************
@@ -56,7 +58,7 @@ Permission needed: Microsoft Graph delegated ``Files.Read``. Omnia uses it when 
 Durable document links - Omnia connected sites
 ***********************************************
 
-This feature also covers PDF files, but only for documents stored in SharePoint sites connected to Omnia. These are sites where Omnia has been granted access:
+This feature also covers PDF files, but only for PDF files stored in SharePoint sites connected to Omnia. These are sites where Omnia has been granted access:
 
 + publishing and community sites
 + controlled document and process libraries
@@ -64,14 +66,14 @@ This feature also covers PDF files, but only for documents stored in SharePoint 
 
 For a PDF file, Omnia saves its own link. Each time the link is opened, Omnia finds the document's current location and opens it with the reader's own SharePoint access. The link keeps working if the document is renamed or moved within the site, and if the address of the site changes. A document that has been moved to another site is not found. Office documents keep SharePoint's ID-based address, as for Document durable Link.
 
-Documents stored in other sites are saved as normal links, and these stop working if the document is moved.
+PDF files stored in other sites are saved as normal links, and these stop working if the document is moved.
 
-Permission needed: ``Sites.Selected``, for both Microsoft Graph and SharePoint. Omnia then has access only to the sites it has been granted. If broader permissions (``Sites.Read.All``, ``Sites.FullControl.All``, ``AllSites.Read`` or ``AllSites.FullControl``) are already granted, they are accepted instead, but durable links are still limited to connected sites.
+Permission needed: ``Sites.Selected``, for both Microsoft Graph and SharePoint. Omnia then has access only to the sites it has been granted. If broader permissions (``Sites.Read.All``, ``Sites.FullControl.All``, ``AllSites.Read`` or ``AllSites.FullControl``) are already granted, they are accepted instead, but durable PDF links are still limited to connected sites.
 
 Durable document links - all SharePoint sites
 **********************************************
 
-This feature works as the connected sites feature, but for any SharePoint site in the tenant. Use it instead of the connected sites feature when the documents that editors link to are stored outside connected sites. Documents outside the tenant's SharePoint sites, for example in OneDrive, are saved as normal links.
+This feature works as the connected sites feature, but for any SharePoint site in the tenant. Use it instead of the connected sites feature when the PDF files that editors link to are stored outside connected sites. PDF files outside the tenant's SharePoint sites, for example in OneDrive, are saved as normal links.
 
 Permissions needed: Microsoft Graph delegated ``Sites.Read.All`` and SharePoint delegated ``AllSites.Read``. ``Sites.FullControl.All`` and ``AllSites.FullControl`` are accepted instead when already granted.
 
@@ -82,7 +84,7 @@ If more than one feature is activated
 
 The three features are independent of each other. None of them requires or excludes another. If you activate more than one:
 
-+ Omnia uses the widest site coverage of the activated features. If the all sites feature is activated, it applies, whether or not the connected sites feature is also activated.
++ For PDF browser links, Omnia uses the widest site coverage of the activated features. If the all sites feature is activated, it applies, whether or not the connected sites feature is also activated.
 + PDF files are covered as soon as the connected sites feature or the all sites feature is activated. Document durable Link alone does not cover PDF files.
 + Every activated feature needs its own permissions to be granted. That is why you should activate only the feature that matches your needs.
 
@@ -102,8 +104,8 @@ A link is made durable when an editor picks the document in the link picker, in 
 
 For PDF files, the durable link is used when the document is opened in the browser. If the link is set to download the document, or to open it in the application, no Omnia link is used.
 
-If a link that was saved while a feature was active is opened after the feature is deactivated, Omnia still tries to find the document, but only in sites connected to Omnia.
+For a saved PDF browser link, Omnia uses the widest site coverage of the features that are still active. If neither the connected sites feature nor the all SharePoint sites feature is active, Omnia still tries to find the document in connected sites. Office document links continue to use SharePoint's saved ID-based address.
 
-If Omnia can't find the document, for example because it has been deleted or moved out of its site, the reader sees the message "The document could not be found. It may have been deleted or moved." A reader who is not allowed to open the document sees the message "You don't have permission to open this document."
+If Omnia can't find the document, for example because it has been deleted or moved out of its site, or because the reader cannot open it, the reader sees the message "The document could not be found. It may have been deleted or moved." If the reader is refused access to the site, the message is "You don't have permission to open this document."
 
 For information about picking documents, see :doc:`Add link </general-assets/add-link/index>`.
