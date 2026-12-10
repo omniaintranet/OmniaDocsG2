@@ -1,5 +1,5 @@
 ---
-applyTo: "**/*.png"
+applyTo: "**/*.rst,**/*.png"
 ---
 
 # Screenshots in the Omnia documentation

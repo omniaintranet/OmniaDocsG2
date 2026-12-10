@@ -28,7 +28,7 @@ This document provides comprehensive instructions for AI agents tasked with anal
 ### Documentation Approach
 - **Base documentation on product knowledge and code together**: the reviewed entries in the product-knowledge repository, and the source code in ./OmniaMono/* directories on the release line the page describes
   - **Code decides** when the two differ; the difference is corrected in product knowledge, not worked around in the page
-  - **secondarily on existing online documentation** from https://omnia-docs-g2.readthedocs.io/en/latest/
+  - **use existing online documentation only for section structure, headings and terminology** (https://omnia-docs-g2.readthedocs.io/en/latest/), never as a source of facts
   - **NEVER assume** documentation is complete or accurate without code verification
 - **Follow established format patterns** from existing documentation (the pages in the same section)
 - **Provide complete, runnable solutions** for code generation tasks
@@ -163,8 +163,8 @@ When documenting block or feature behavior:
 
 #### Permitted Actions:
 - **Read and analyze** any file in the codebase for documentation purposes
-- **Create new `.rst` files** in designated Documentation directories
-- **Edit existing `.rst` files** in designated Documentation directories
+- **Create new `.rst` files and their images** in designated Documentation directories
+- **Edit existing `.rst` files and replace their images** in designated Documentation directories
 - **Use search and analysis tools** to understand code functionality
 - **Generate documentation** based on code analysis
 

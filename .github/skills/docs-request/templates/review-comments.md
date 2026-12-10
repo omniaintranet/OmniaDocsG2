@@ -10,7 +10,7 @@ Written by the session that hosts the review. The comments are public: describe 
 | # | Asked | Done | Commit |
 | --- | --- | --- | --- |
 | 1 | Shorten the introduction | Cut to two sentences | `<short sha>` |
-| 2 | Step 2: the setting is found under another menu | Corrected; **to be verified in code** | `<short sha>` |
+| 2 | Step 2: the setting is found under another menu | Verified in code and corrected | `<short sha>` |
 | 3 | Remove the last image | Removed, file deleted | `<short sha>` |
 
 Open after this round: <questions or items not done, or "none">

@@ -4,13 +4,15 @@ Filed as an issue in the private product-knowledge repository, on its board. Nev
 
 Title: `Docs: <feature or page> (<release line>)`
 
+Label: `documentation`.
+
 Assignee: the owner, or nobody when the owner is "either".
 
 ```markdown
 Stage: Requested   <!-- only until the board has a stage field -->
 
 ## What
-<one of: a feature or area · a docs page (path) · a product issue (link) · a hotfix version>
+<one of: a feature or area · a docs page (path) · a product issue (link) · a hotfix version (page updates from a hotfix, not release notes)>
 
 ## Release line
 <main (released) | preview>
