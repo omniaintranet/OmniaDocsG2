@@ -679,9 +679,37 @@
     "d53c737db56f6f5635706715b1fb37f69c6b0df5": "2026-11-24",
     "fcf3ec3fad7dd83947719ec1ed088a38debdff22": "2026-11-25",
     "fbc67cf6b506d56059b3d05884542feeb721066e": "2026-11-25",
-    "35b2bf6463101b6ffeed6dc074b7a097c4be9dc3": "2026-12-08"
+    "35b2bf6463101b6ffeed6dc074b7a097c4be9dc3": "2026-12-08",
+    "890e661b881c2f69b759e3d86cdf9d4a0a84fe66": "2026-12-10"
   },
   "entries": [
+    {
+      "date": "2026-12-10",
+      "path": "general-assets/add-link/index.rst",
+      "classification": "Added information",
+      "description": "Added information explaining that document links continue working after documents are renamed or moved when durable document link feature is enabled.",
+      "sources": [
+        "890e661b881c2f69b759e3d86cdf9d4a0a84fe66"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "path": "admin-settings/tenant-settings/features-tenant-7/index.rst",
+      "classification": "Added information",
+      "description": "Added a section about durable document links explaining three features and their different permissions.",
+      "sources": [
+        "890e661b881c2f69b759e3d86cdf9d4a0a84fe66"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "path": "admin-settings/tenant-settings/features-tenant-7/durable-document-links/index.rst",
+      "classification": "New page",
+      "description": "Added documentation for durable document link features that keep links working when documents are renamed or moved, with guidance on which feature to activate.",
+      "sources": [
+        "890e661b881c2f69b759e3d86cdf9d4a0a84fe66"
+      ]
+    },
     {
       "date": "2026-12-08",
       "path": "release-notes/7.0/versions.rst",

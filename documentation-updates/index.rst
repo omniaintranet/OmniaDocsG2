@@ -3,6 +3,18 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+10 December 2026
+----------------
+
+* `Add link <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/add-link/index.html>`__ — **Added information**
+  Added information explaining that document links continue working after documents are renamed or moved when durable document link feature is enabled.
+
+* `Durable document links <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/features-tenant-7/durable-document-links/index.html>`__ — **New page**
+  Added documentation for durable document link features that keep links working when documents are renamed or moved, with guidance on which feature to activate.
+
+* `Features (Tenant) <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/features-tenant-7/index.html>`__ — **Added information**
+  Added a section about durable document links explaining three features and their different permissions.
+
 8 December 2026
 ---------------
 
