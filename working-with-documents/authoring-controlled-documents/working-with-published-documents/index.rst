@@ -214,7 +214,7 @@ If you choose to permanently delete a document, you get a chance to change your 
 
 .. image:: delete-document-613-recycle-bin-options-delete-77.png
 
-When you confirm, the document is removed from the recycle bin for controlled documents. The document and its history, including the original files, are moved to the SharePoint recycle bin of the site.
+When you confirm, the document is removed from the recycle bin for controlled documents. The document and its history, including the original files, are moved to the SharePoint recycle bin of the site. From there, the usual rules of the SharePoint recycle bin apply, so how long the files can be recovered depends on the SharePoint settings for the site.
 
 If you choose to restore a document, the following is shown:
 
