@@ -21,8 +21,9 @@ Every image in this repository is published to customers. These rules apply to a
 
 - **Read only by default.** Open pages, panels, dialogs and drop-downs. Leave with Cancel, Close or Esc. Never Save, Publish, Apply or Delete, and never confirm a dialog.
 - **A state that must be shown** (a filled-in setting, a page, an item) is set up only inside the area that environment has set aside for documentation, and only where your setup's instructions allow it.
-- Everything created there is named so that it can be shown, and is listed on a ledger so that it can be retaken or removed.
-- Anything outside that area is changed only with a maintainer's approval, changed back after the image is taken, and recorded on the ledger.
+- Everything created is given a realistic name that fits the demo environment, never "test" or an agent label, so that it can be shown. It is listed on a ledger so that it can be retaken or removed.
+- Demo items that exist only for the whole environment, such as targeting personas, may be created where your setup's instructions explicitly allow it. They follow the rule above.
+- Anything else outside that area is changed only with a maintainer's approval, changed back after the image is taken, and recorded on the ledger.
 
 ## Product version
 
