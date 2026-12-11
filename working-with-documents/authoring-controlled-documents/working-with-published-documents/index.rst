@@ -222,6 +222,11 @@ If you choose to restore a document, the following is shown:
 
 These are the same options as when you create a draft from a published document. See above for a decription.
 
+The two recycle bins work differently when you restore:
+
+* In the recycle bin for controlled documents, restoring a document creates a draft in Drafts.
+* In the SharePoint recycle bin, restoring puts the files back in SharePoint only. The document does not come back in Omnia: it is not shown in the recycle bin for controlled documents, in Drafts or as published.
+
 Creating sign-off requests for documents
 *******************************************
 Sign-off requests can be created for controlled documents. To send a request for a single document, use the option on the PUBLISHED tab.
