@@ -1,7 +1,6 @@
 {
   "version": 2,
   "processed_commits": {
-    "57ef4dbfd1a45e9cf69ecd9e259e6a8dbf20ed96": "2026-09-14",
     "fc5043d72877c72e4437de024d6f73f5122f6174": "2026-09-18",
     "3ec1b4698fcdbe1511ff294117fd8f97ce98c99e": "2026-09-18",
     "9b63631a8b96960ac91f6a5f7b318a1cf40eda9f": "2026-09-28",
@@ -17,9 +16,6 @@
     "1c23e52fcf5b9c44be18b7d9c17004f63a629dfd": "2026-10-15",
     "8bdcebc7ddf2f5083d1aeee3a8546cacd5cfe086": "2026-10-15",
     "e76d0087548b3d62ac5c05da9e874a165d6fc677": "2026-10-15",
-    "0d4fcf7663610828726ed985d0bcbae8512bf9d4": "2026-09-14",
-    "33f2c010485d69568751f54082217687d49e65d6": "2026-09-14",
-    "4b6ba6a54f1fac65bbdd8f5e76d0d8d95b793f59": "2026-09-14",
     "f27dee30a36ccc7f7c6f790aa69669261f3c8bf8": "2026-09-15",
     "863b1d195e7cdabc11602513bf65ddaee08c0db7": "2026-09-15",
     "05bdf6c5651a2c4ca62575136c2c53e4820b3133": "2026-09-18",
@@ -306,7 +302,6 @@
     "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
-    "d69b7c21482ca8c148e61017ab895c42472fa913": "2026-09-14",
     "fea4faff593002b922c351f22f0df090bfe7f459": "2026-09-15",
     "eef40c5c3cf555473ebbc00f54e7e3e7b2cb48ae": "2026-09-15",
     "2f749d5ef6ce065d3709ee946d70abaa101dec35": "2026-09-15",
@@ -3911,57 +3906,6 @@
       "sources": [
         "2f749d5ef6ce065d3709ee946d70abaa101dec35"
       ]
-    },
-    {
-      "date": "2026-09-14",
-      "path": "release-notes/mcp/index.rst",
-      "classification": "New page",
-      "description": "New Omnia MCP release notes page documenting extension versions and providing links to MCP client integration setup and hotfixes.",
-      "sources": [
-        "d69b7c21482ca8c148e61017ab895c42472fa913"
-      ]
-    },
-    {
-      "date": "2026-09-14",
-      "path": "release-notes/mcp/7/index.rst",
-      "classification": "New page",
-      "description": "New documentation page for Omnia MCP Release 7, covering compatibility, MCP clients, permissions model, administrator guidance, and supported features.",
-      "sources": [
-        "d69b7c21482ca8c148e61017ab895c42472fa913"
-      ]
-    },
-    {
-      "date": "2026-09-14",
-      "path": "release-notes/mcp/7/hotfix-releases/versions.rst",
-      "classification": "New page",
-      "description": "Added new release notes page documenting the initial Omnia MCP release 7.11.27 with features and integration details.",
-      "sources": [
-        "d69b7c21482ca8c148e61017ab895c42472fa913"
-      ]
-    },
-    {
-      "date": "2026-09-14",
-      "path": "release-notes/mcp/7/hotfix-releases/index.rst",
-      "classification": "New page",
-      "description": "Added new index page for organizing and accessing hotfix releases within release 7.",
-      "sources": [
-        "d69b7c21482ca8c148e61017ab895c42472fa913"
-      ]
-    },
-    {
-      "date": "2026-09-14",
-      "path": "release-notes/index.rst",
-      "classification": "Navigation update",
-      "description": "Added MCP release notes to the main release notes navigation menu.",
-      "sources": [
-        "d69b7c21482ca8c148e61017ab895c42472fa913"
-      ]
-    },
-    {
-      "date": "2026-09-14",
-      "path": "mcp/setup/index.rst",
-      "classification": "Added information",
-      "description": "Added a step-by-step Microsoft Copilot Studio MCP setup guide with troubleshooting, plus notes on one-time client secret display and the optional Redirect URI."
     }
   ]
 }

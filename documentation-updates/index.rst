@@ -1025,21 +1025,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `SharePoint page picker <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/sharepoint-page-picker-picker/index.html>`__ — **New page**
   Added documentation for the SharePoint page picker feature in Omnia 7.12 and later, with instructions for searching and browsing SharePoint pages.
-
-14 September 2026
------------------
-
-* `Hotfix releases for release 7 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/mcp/7/hotfix-releases/index.html>`__ — **New page**
-  Added new index page for organizing and accessing hotfix releases within release 7.
-
-* `Omnia MCP <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/mcp/index.html>`__ — **New page**
-  New Omnia MCP release notes page documenting extension versions and providing links to MCP client integration setup and hotfixes.
-
-* `Release 7 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/mcp/7/index.html>`__ — **New page**
-  New documentation page for Omnia MCP Release 7, covering compatibility, MCP clients, permissions model, administrator guidance, and supported features.
-
-* `Release 7.11 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/mcp/7/hotfix-releases/versions.html>`__ — **New page**
-  Added new release notes page documenting the initial Omnia MCP release 7.11.27 with features and integration details.
-
-* `Setup MCP client integration <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/setup/index.html>`__ — **Added information**
-  Added a step-by-step Microsoft Copilot Studio MCP setup guide with troubleshooting, plus notes on one-time client secret display and the optional Redirect URI.
