@@ -10,6 +10,8 @@ CATEGORIES_FILE="${CATEGORIES_FILE:-.github/skills/hotfix-release-notes/categori
 NEW_CATEGORIES_FILE="/tmp/release-notes-new-categories.txt"
 # Written by generate-release-notes.sh: customer references it removed from public bullets.
 REMOVED_REFERENCES_FILE="/tmp/release-notes-removed-references.txt"
+# Written by generate-release-notes.sh: bullets under Documents and processes that name a page feature.
+CATEGORY_CHECK_FILE="/tmp/release-notes-category-check.txt"
 # Written by review-release-notes.sh in the step before this one.
 REVIEW_DIR="/tmp/docs-review-release-notes"
 REVIEW_MARKER="<!-- release-notes-review -->"
@@ -64,6 +66,11 @@ write_review_section() {
   if [ -s "$NEW_CATEGORIES_FILE" ]; then
     printf '> [!NOTE]\n> New category headers, added to `%s`: %s. Keep them for later releases, or rename them to a listed category in both files.\n\n' \
       "$CATEGORIES_FILE" "$(paste -sd ',' "$NEW_CATEGORIES_FILE" | sed 's/,/, /g')"
+  fi
+  if [ -s "$CATEGORY_CHECK_FILE" ]; then
+    printf '> [!WARNING]\n> These bullets are under **Documents and processes** but name a page feature, such as variations, page collections, page types, publishing apps, page approval or publishing policies. Those exist only for pages: move each bullet to **Pages and blocks**, or to a more specific category, unless it is about documents or processes.\n>\n'
+    sed 's/^/> /' "$CATEGORY_CHECK_FILE"
+    printf '\n'
   fi
   if [ ! -s "$REVIEW_DIR/summary.md" ]; then
     printf '> [!WARNING]\n> The documentation review did not run for these release notes. Check the wording, customer references and confidentiality by hand.\n'

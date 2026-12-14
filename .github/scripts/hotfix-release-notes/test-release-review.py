@@ -67,7 +67,8 @@ class ReleaseReviewTests(unittest.TestCase):
             categories.write_text((ROOT / CATEGORIES).read_text(), newline="\n")
         for filename in ("release-issues.json", "generated-release-notes.rst", "release-notes-audit.json",
                          "copilot-release-notes-response.txt", "docs-review-release-notes",
-                         "release-notes-new-categories.txt", "release-notes-removed-references.txt"):
+                         "release-notes-new-categories.txt", "release-notes-removed-references.txt",
+                         "release-notes-category-check.txt"):
             script = script.replace("/tmp/" + filename, shell_path(self.folder / filename))
         if notification:
             # Exercise notification rendering, stopping before any GitHub mutation.
@@ -467,6 +468,47 @@ class ReleaseReviewTests(unittest.TestCase):
         body = self.check_pr_output()
         self.assertIn("> [!NOTE]\n> Customer references removed from bullets because no source URL on the bullet's own "
                       "issues supports them: #59036. Add one back", body)
+
+    def page_features_under_documents(self):
+        """Two page-feature bullets and one document bullet under Documents and processes, one page bullet elsewhere."""
+        self.bullets("Documents and processes", "documents and processes", "Documents and processes", "Pages and blocks")
+        texts = ["- Variations can now be added to publishing apps with thousands of pages without timeout.",
+                 "- AI page analysis for publishing policies no longer fails when a variation has no supported languages.",
+                 "- Controlled documents now publish correctly after a rename.",
+                 "- Page pickers now support selecting a specific variation."]
+        for bullet, text in zip(self.response["bullets"], texts):
+            bullet["text"] = text
+        return texts
+
+    def test_prompt_defines_each_category(self):
+        result = self.generate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        prompt = (self.folder / "prompt.txt").read_text()
+        self.assertIn("What each category covers", prompt)
+        self.assertIn("never put a bullet about them under Documents and processes", prompt)
+
+    def test_page_features_under_documents_are_listed(self):
+        texts = self.page_features_under_documents()
+        result = self.generate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.folder / "release-notes-category-check.txt").read_text(), texts[0] + "\n" + texts[1] + "\n")
+        self.assertIn("2 bullet(s) under Documents and processes name a page feature", result.stdout)
+        # Listed for people, never moved: the audit keeps the model's categories.
+        audit = json.loads((self.folder / "release-notes-audit.json").read_text())
+        self.assertEqual(audit["bullets"][0]["category"], "Documents and processes")
+
+    def test_page_features_under_documents_are_named_in_the_pr(self):
+        texts = self.page_features_under_documents()
+        body = self.check_pr_output()
+        self.assertIn("> [!WARNING]\n> These bullets are under **Documents and processes** but name a page feature", body)
+        self.assertIn(f"> {texts[0]}\n> {texts[1]}\n", body)
+        self.assertNotIn(texts[2], body)
+        self.assertNotIn(texts[3], body)
+
+    def test_pr_without_page_features_under_documents_has_no_warning(self):
+        body = self.check_pr_output()
+        self.assertNotIn("name a page feature", body)
+        self.assertEqual((self.folder / "release-notes-category-check.txt").read_text(), "")
 
     def validate(self, lines):
         notes = self.folder / "notes.rst"
