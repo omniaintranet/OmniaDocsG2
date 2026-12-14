@@ -12,6 +12,11 @@ RESPONSE_FILE="/tmp/copilot-release-notes-response.txt"
 NEW_CATEGORIES_FILE="/tmp/release-notes-new-categories.txt"
 # Customer references removed from bullets because their own issues do not support them; create-pr.sh names them.
 REMOVED_REFERENCES_FILE="/tmp/release-notes-removed-references.txt"
+# Bullets under Documents and processes that name a page feature; create-pr.sh asks people to check them.
+CATEGORY_CHECK_FILE="/tmp/release-notes-category-check.txt"
+# The page features of SKILL.md, "What each category covers": they exist only for pages, so a bullet
+# that names one is rarely a Documents and processes change. Matched without regard to case.
+PAGE_FEATURES_PATTERN='\b(variations?|page collections?|page types?|publishing apps?|page approval|publishing polic(y|ies)|page analysis|publishing channels?|page bulk update)\b'
 SKILL_FILE=".github/skills/hotfix-release-notes/SKILL.md"
 CATEGORIES_FILE="${CATEGORIES_FILE:-.github/skills/hotfix-release-notes/categories.txt}"
 RENDERER_FILE=".github/scripts/hotfix-release-notes/render-release-notes.jq"
@@ -138,6 +143,7 @@ Requirements:
 - When several issues are consolidated into one bullet, associate every included source issue with that bullet. Consolidated issues are included, not omitted.
 - Put each release-note bullet on one physical line and begin its text with "- ". The script constructs the release heading and component-version line separately.
 - Give every bullet a category, following "Group long releases by category": one of the category names above, spelled exactly as listed, or a new short name only when none of them fits. Do not write category headers yourself; the script groups the bullets when the release has more than 10.
+- Choose each category by the part of Omnia the change affects, following "What each category covers", never by words such as publishing, approval or policy. Variations, page collections, page types, publishing apps, page approval, publishing policies and AI page analysis exist only for pages: never put a bullet about them under Documents and processes. Check every bullet's category against that table before returning.
 - Give every omitted issue a short, reviewer-facing reason that explains why it is not suitable for public release notes. Do not include customer names, private URLs, email addresses, environment details, or implementation secrets in the reason.
 - Use repositoryWithOwner and number exactly as supplied. Do not invent or alter issue identifiers.
 - Use the property names bullets, text, category, sourceIssues, repositoryWithOwner, number, omittedIssues, pendingReviewIssues, and reason exactly as shown. Emit issue numbers as JSON numbers, not strings.
@@ -956,6 +962,19 @@ jq -r '.newCategories[]' "$layout_file" > "$NEW_CATEGORIES_FILE"
 if [ -s "$NEW_CATEGORIES_FILE" ]; then
   echo "New release-note categories, added to $CATEGORIES_FILE: $(paste -sd ',' "$NEW_CATEGORIES_FILE" | sed 's/,/, /g')"
   cat "$NEW_CATEGORIES_FILE" >> "$CATEGORIES_FILE"
+fi
+
+# Variations and the other page features exist only for pages (SKILL.md, "What each category covers").
+# A bullet under Documents and processes that names one is listed for people to check; it is not moved,
+# because a document or process change can mention a page feature too.
+jq -r --arg pattern "$PAGE_FEATURES_PATTERN" '
+  .bullets[]
+  | select((.category // "") | ascii_downcase == "documents and processes")
+  | select(.text | test($pattern; "i"))
+  | .text
+' "$AUDIT_FILE" > "$CATEGORY_CHECK_FILE"
+if [ -s "$CATEGORY_CHECK_FILE" ]; then
+  echo "::warning title=Release-note categories::$(wc -l < "$CATEGORY_CHECK_FILE" | tr -d ' ') bullet(s) under Documents and processes name a page feature; the pull request lists them for checking."
 fi
 
 if [ "$(jq '.bullets | length' "$AUDIT_FILE")" -gt 0 ]; then

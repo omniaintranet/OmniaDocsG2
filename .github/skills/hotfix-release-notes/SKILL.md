@@ -128,6 +128,25 @@ When a release has more than 10 bullets in more than one category, group the bul
 
 Take the category names from `.github/skills/hotfix-release-notes/categories.txt` and spell them exactly as listed there, so the headers read the same in every release. Choose the category a reader would look under for the change: a screen-reader improvement in the Page Rollup goes under Accessibility, a change to what the Page Rollup shows goes under Page Rollup. Name a new category only when none of the listed ones fits; keep it to one to four words in sentence case, with feature names such as Page Rollup capitalized as usual. A bullet that fits nowhere goes under Other.
 
+#### What each category covers
+
+Choose the category by the part of Omnia the change affects, as the source card's implementation and QA evidence show it. Never choose it from words such as *publishing*, *approval*, *policy* or *workflow*: pages, documents and processes each have their own publishing and approval. The card's area labels (for example `Page Approval`, `Page Variations`, `Publishing App`, `Page Collection`, `Page Type` or `WCM Editor`) are good evidence of the area.
+
+| Category | Covers | Examples |
+| --- | --- | --- |
+| Pages and blocks | Pages and what they are built from: publishing apps, page collections, page types, variations, page approval, publishing policies and AI page analysis, publishing channels, the page editor, layouts, sections and blocks, navigation, Page Bulk Update, machine translation of pages | Adding variations to a publishing app with many pages; the Request approval button for variation authors; AI page analysis for publishing policies |
+| Page Rollup | The Page Rollup block (its views, dialogs, filters and query settings) and the rollups built like it for people and lists (People Rollup, List Rollup) | A–Z filtering in the Page Rollup |
+| Search | Quick search, advanced search, Semantic Search, search indexing and refiners | Quick search categories with a blank row limit |
+| Documents and processes | Only documents and processes: controlled documents (ODM), Document Rollup, the Document library display block, document pickers and durable links to documents, Document Bulk Update, and processes (OPM) and their blocks | Publishing a controlled document; process step page views |
+| Email and notifications | Emails, notifications and newsletters | Page review emails sent once to each recipient |
+| Integrations | Connections to other services, such as Microsoft 365, Viva Engage and Mediaflow | Viva Engage article distribution |
+| Accessibility | Screen readers, keyboard use and other accessibility improvements, in any feature | Export progress announced to screen readers |
+| Security | Security improvements described for the public | |
+| Media Rollup | The Media Rollup block | |
+| Other | Changes that fit none of the categories above | |
+
+Variations, page collections, page types, publishing apps, page approval, publishing policies and AI page analysis exist only for pages. A change to them goes under Pages and blocks, or under a more specific listed category such as Page Rollup, Search or Accessibility, and **never under Documents and processes**. **Before finalizing, check every bullet's category against this table.** Automation also lists the bullets under Documents and processes that name one of these page features in the pull request, so that a person checks them.
+
 Groups follow the order of the category list, with Other last; bullets keep their order within a group. In automation, give each bullet its category and let the script write the headers. A new category that heads a group is added to the end of the list in the same pull request.
 
 ## Deliver the draft
