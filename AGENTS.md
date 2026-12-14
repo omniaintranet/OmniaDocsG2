@@ -10,6 +10,7 @@ These instructions are for any AI agent working in this repository, whatever the
   - no issue or pull request numbers from other repositories;
   - no customer names or anything identifying a customer (verified Zendesk or OIM numbers such as `(#59036)` belong only in hotfix release notes, under `.github/skills/hotfix-release-notes/SKILL.md`);
   - no tenant addresses, internal addresses or account names;
+  - no link to an agent session or chat, and no session line in a commit message (for example a `Claude-Session:` trailer). Some tools add these by default: remove them before you commit or open a pull request;
   - no code detail beyond what a reader needs.
 
 ## Read first

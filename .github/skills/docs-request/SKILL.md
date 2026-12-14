@@ -64,7 +64,8 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 - Still the same size: go on.
 - The next size up: say so in the round ("this is now M: about 15 minutes to review") and go on.
 - Over the limit of M, or of L for a new page: stop and propose a split before writing more.
-- The round adds a second reader question, another page or another kind of change: propose a pull request of its own for it. The owner decides whether it stays in this one.
+- The round adds another kind of change: it goes in a pull request of its own (`AGENTS.md`, one kind of change per pull request). It never stays in this one.
+- The round adds another page or a second reader question: propose a split. The owner may keep it in this pull request only when it serves the same reader task, the pages must change together, and the size limits still hold.
 
 ## 4. Draft
 
@@ -149,7 +150,11 @@ Where a fact from the review goes depends on the knowledge pull request from ste
 - already reviewed, or handed over for merge: leave it as it is, so its review stays valid. Open a follow-up knowledge pull request once it has merged, with its own review;
 - merged, or there was none: a new knowledge pull request.
 
-Then check that the knowledge pull request from step 2 is merged, or say who it waits for. Set the stage to "Follow-through done" and close the request.
+Before the request closes, check the knowledge pull request from step 2 and every knowledge update this review requires:
+
+- For each update that is still outstanding, write into the request: its link, or the verified fact still to add; who owns it; and what it waits for.
+- When a follow-up has to wait for the earlier knowledge pull request to merge, keep the stage at "Merged" and the `Waiting for:` line current. After that merge, open the follow-up with its own review and link it in the request.
+- Set the stage to "Follow-through done" and close the request only when every required update has a linked knowledge pull request, or the owner has decided that no update is needed and that decision is in the request. For a linked pull request that is still open, say who it waits for.
 
 ## Rules against loops
 
