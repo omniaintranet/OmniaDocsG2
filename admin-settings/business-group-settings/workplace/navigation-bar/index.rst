@@ -40,14 +40,16 @@ To open the Mega menu settings, click the cog wheel:
 
 Separate settings are available for the default mega menu, and for the mega menu used in MS Teams.
 
-.. image:: workplace-navigation-settings-mega-menu-711.png
+.. image:: workplace-navigation-settings-mega-menu-712.png
+   :alt: The mega menu settings, with Hide text, Width, Height, Layout theming and Block theming.
 
-+ **Show icon**: Select to show/hide navigation icons.
-+ **Show text**: Select to show/hide mavigation texts.
-+ **Max Wwdth**: You can set a maximum width in pixels for the navigation bar, if needed.
-+ **Max height**: You can set a maximum height in pixels for the navigation bar, if needed.
-+ **Layout theming**: If you would like to use custom settings for the layout, open this section and select "Custom theme". 
-+ **Block theming**: If you would like to use custom settings for the layout, open this section and select "Custom theme". 
++ **Hide text**: Select this to show the mega menu objects without their titles, for example to show icons only.
++ **Width**: You can set a maximum width in pixels for the panel that opens from a mega menu layout object. If no width is set, the panel uses the full width of the window.
++ **Height**: You can set a maximum height in pixels for the panel. If no height is set, the panel reaches the bottom of the window.
++ **Layout theming**: If you would like to use custom settings for the layout of the panels, open this section and select "Custom theme". 
++ **Block theming**: If you would like to use custom settings for the blocks in the panels, open this section and select "Custom theme". 
+
+In Omnia 7.12 and later, whether the mega menu objects show icons, are centered or are shown in capital letters is set in the workspace settings, see: :doc:`Settings (workspace) in Omnia 7.12 </admin-settings/business-group-settings/workplace/workspace-settings-settings-712/index>`
 
 Layout theming are the same settings as are described here: :doc:`Layout theming </general-assets/layout-explorer/page-layout/layout-theming/index>`
 

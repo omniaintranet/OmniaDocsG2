@@ -19,6 +19,7 @@ Select section for more information:
    :titlesonly:
 
    settings/index
+   workspace-settings-settings-712/index
    workspace-home/index
    header/index
    navigation-bar/index
