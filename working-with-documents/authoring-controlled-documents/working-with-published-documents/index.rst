@@ -222,9 +222,7 @@ If you choose to restore a document, the following is shown:
 
 These are the same options as when you create a draft from a published document. See above for a decription.
 
-You can restore a document from two places. The result is different in each.
-
-**From the recycle bin for controlled documents**
+You can restore a document from the recycle bin for controlled documents:
 
 1. In the document library of the site, select Recycle Bin.
 2. Select the document, then select Restore. You can restore one document at a time.
@@ -232,14 +230,9 @@ You can restore a document from two places. The result is different in each.
 
 The document is created as a draft in Drafts, with the same edition number.
 
-**From the SharePoint recycle bin**
+A document that has been deleted with Permanently Delete is permanently deleted as a controlled document. It can't be restored in Omnia, even though its files are in the SharePoint recycle bin. Restoring the files in SharePoint puts the files back in SharePoint only: the document is not shown in the recycle bin for controlled documents, in Drafts or as published.
 
-The files of a document are in the SharePoint recycle bin after the document was deleted with Permanently Delete.
-
-1. In SharePoint, open the Recycle bin of the site.
-2. Select the files of the document, then select Restore.
-
-This puts the files back in SharePoint only. The document does not come back in Omnia: it is not shown in the recycle bin for controlled documents, in Drafts or as published.
+To make the document a controlled document again, download the document and create a new controlled document by uploading the file. See *Upload documents* in :doc:`Working with drafts </working-with-documents/authoring-controlled-documents/working-with-drafts/index>`. The result is a new controlled document with a new document ID and a clean history.
 
 Creating sign-off requests for documents
 *******************************************
