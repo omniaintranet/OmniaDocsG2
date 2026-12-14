@@ -16,8 +16,6 @@
     "1c23e52fcf5b9c44be18b7d9c17004f63a629dfd": "2026-10-15",
     "8bdcebc7ddf2f5083d1aeee3a8546cacd5cfe086": "2026-10-15",
     "e76d0087548b3d62ac5c05da9e874a165d6fc677": "2026-10-15",
-    "f27dee30a36ccc7f7c6f790aa69669261f3c8bf8": "2026-09-15",
-    "863b1d195e7cdabc11602513bf65ddaee08c0db7": "2026-09-15",
     "05bdf6c5651a2c4ca62575136c2c53e4820b3133": "2026-09-18",
     "58691f2a536e1792a4ce9ffe5e211464de94e477": "2026-09-18",
     "95c5e8cdb725ca7ed2641a055755774a71bcccc1": "2026-09-18",
@@ -302,11 +300,6 @@
     "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
-    "fea4faff593002b922c351f22f0df090bfe7f459": "2026-09-15",
-    "eef40c5c3cf555473ebbc00f54e7e3e7b2cb48ae": "2026-09-15",
-    "2f749d5ef6ce065d3709ee946d70abaa101dec35": "2026-09-15",
-    "de9f864325b4a7a0a62e4da1d533c7e3607a0b3b": "2026-09-15",
-    "5326b4fac9dbcc7f935d1696a381bd113e15bae8": "2026-09-15",
     "c91d43ca2afb685325e8bd2db1e56d457a1083f1": "2026-09-16",
     "04a40487a9a5aab9095e4f45b77750d482bfd6df": "2026-09-16",
     "131d4f85eef7fbd5317a64adf3952dfa6c7a69ea": "2026-09-16",
@@ -3778,133 +3771,6 @@
       "sources": [
         "9eefa2ac7f9ba6715f97ebd60ae695664d6e964f",
         "aa7a1ab0ba95dafc0926b438d544b7a12513cb5e"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "release-notes/mcp/7/index.rst",
-      "classification": "Added information",
-      "description": "Added promoted search results and Html/Script blocks to the list of supported MCP areas.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "release-notes/mcp/7/hotfix-releases/versions.rst",
-      "classification": "Added information",
-      "description": "Added Release 7.11.29 and 7.11.28 entries documenting new capabilities for Html/Script blocks and promoted search results.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "pages/create-page/index.rst",
-      "classification": "Added information",
-      "description": "Added information about setting scheduled publishing dates in Omnia 7.12 and later when creating new pages with autopublish enabled.",
-      "sources": [
-        "5326b4fac9dbcc7f935d1696a381bd113e15bae8",
-        "de9f864325b4a7a0a62e4da1d533c7e3607a0b3b"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "mcp/examples/search/index.rst",
-      "classification": "Added information",
-      "description": "Added documentation of promoted search results feature, explaining what they are and conditions when they may not appear.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "mcp/examples/promoted-search-result/index.rst",
-      "classification": "New page",
-      "description": "New page documenting how to list, add, modify, and delete promoted search results for business profiles.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "mcp/examples/page/index.rst",
-      "classification": "Added information",
-      "description": "Added documentation for Page.AddHtmlScriptBlock and Page.UpdateHtmlScriptBlock actions to manage HTML and script blocks on pages.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "mcp/examples/page-type/index.rst",
-      "classification": "Added information",
-      "description": "Added documentation for AddHtmlScriptBlock and UpdateHtmlScriptBlock actions on page types.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "mcp/examples/page-collection/index.rst",
-      "classification": "Added information",
-      "description": "Added documentation for PageCollection.AddHtmlScriptBlock and PageCollection.UpdateHtmlScriptBlock actions to add and patch HTML/Script blocks on page collection landing pages.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "mcp/examples/index.rst",
-      "classification": "Navigation update",
-      "description": "Added navigation links for promoted-search-result and html-script-block documentation pages to the examples index.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "mcp/examples/html-script-block/index.rst",
-      "classification": "New page",
-      "description": "Added comprehensive documentation for Html/Script blocks, covering how to add, modify, and script custom content blocks on pages, page collections, and page types.",
-      "sources": [
-        "fea4faff593002b922c351f22f0df090bfe7f459"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "general-assets/sharepoint-page-picker-picker/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for the SharePoint page picker feature in Omnia 7.12 and later, with instructions for searching and browsing SharePoint pages.",
-      "sources": [
-        "eef40c5c3cf555473ebbc00f54e7e3e7b2cb48ae"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "general-assets/page-picker/index.rst",
-      "classification": "Added information",
-      "description": "Added note about SharePoint page picker feature available in Omnia 7.12 and later with cross-reference to related documentation.",
-      "sources": [
-        "eef40c5c3cf555473ebbc00f54e7e3e7b2cb48ae"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "general-assets/index.rst",
-      "classification": "Navigation update",
-      "description": "Added SharePoint page picker documentation entry to the general assets navigation menu.",
-      "sources": [
-        "eef40c5c3cf555473ebbc00f54e7e3e7b2cb48ae"
-      ]
-    },
-    {
-      "date": "2026-09-15",
-      "path": "blocks/page-rollup/index.rst",
-      "classification": "Added information",
-      "description": "Added guidance about accessing Omnia admin to edit default settings for the Show in dialog feature's rendering options.",
-      "sources": [
-        "2f749d5ef6ce065d3709ee946d70abaa101dec35"
       ]
     }
   ]
