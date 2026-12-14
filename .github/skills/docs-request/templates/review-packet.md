@@ -20,11 +20,9 @@ Size <S | M | L>: about <5 | 15 | 30> minutes. Pull request: <link>. Preview: <l
 - The product does: <one line>
 
 ### The changed section
-<the whole section as it will appear, with every change marked [1], [2], ...>
+<the whole section as it will appear. After each changed paragraph, a note in italics:>
 
-What changed, and why:
-1. <what it says now> — <why: what the product does, in plain words>
-2. <...>
+*[Before: <what it said, or "new">. Why: <what the product does, in plain words>.]*
 
 ### Images
 - <file>: <what it should show>. Taken on version <version>. <"Matches the documented version" | what may differ>
@@ -36,6 +34,11 @@ What changed, and why:
 
 ### Left out
 - <statement, and why; or "nothing">
+
+### How sure the facts are
+- Checked in the product's code: <yes, for the released version | what was not>
+- Checked by a second agent of another model family: <yes | pending>
+- Tried in the product: <yes, on version <version> | no>
 
 ### How to review
 Check:
@@ -49,4 +52,4 @@ Then answer with one of:
 - **Second look:** name the person.
 ```
 
-After a round, show the changed section again in the same form, with only that round's changes marked, and the new size when it has changed.
+After a round: first say back in one or two lines what you understood was asked. Then show the changed section again in the same form, with notes only on that round's changes, and the new size when it has changed.

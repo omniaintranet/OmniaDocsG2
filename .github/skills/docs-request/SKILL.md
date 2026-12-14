@@ -97,16 +97,17 @@ The pull request is the one record. A chat can be closed or lost; nothing said t
 
 1. **The feature:** what it is and who uses it, in two or three lines.
 2. **The situation:** what the reader is doing when they reach this part of the page, what the page tells them today, and what the product really does.
-3. **The changed section, whole,** readable as it will appear, with every change marked. Then one plain line per change: what it says now, and why.
+3. **The changed section, whole,** readable as it will appear. After each changed paragraph, one plain note: what it said before, and why it changes.
 4. **Each image,** with what it should show, the product version it was taken on, and any flagged risk that the screen differs from the documented version.
 5. **What a reader may ask next** (step 2): each question, whether the answer is verified, and whether the draft answers it. The owner chooses what goes in.
 6. **Left out,** and why. Any question to the owner.
-7. **How to review:** the three or four things to check, the time it should take, and the options: approve, ask for changes in plain words, or ask for a second look.
-8. Links to the pull request and the rendered preview.
+7. **How sure the facts are:** checked in code, checked by a second agent, tried in the product or not.
+8. **How to review:** the three or four things to check, the time it should take, and the options: approve, ask for changes in plain words, or ask for a second look.
+9. Links to the pull request and the rendered preview.
 
-The owner answers in plain words. The session makes each change and shows the changed section again in the same form, with that round's changes marked. At the first answer, set the stage and the status line in the pull request body to "In review".
+The owner answers in plain words, often as a statement about the product. The session first says back in one or two lines what it understood was asked. Then it makes each change and shows the changed section again in the same form, with notes on that round's changes. At the first answer, set the stage and the status line in the pull request body to "In review".
 
-**Whenever the owner is asked something** (the packet, a question after a round, a new approval): write it into the request at that moment, on the `Waiting for:` line under the stage: who is asked, what, and since when. Clear the line when the answer is in. A chat can end between a question and its answer. A session that starts again reads the request and the pull request first, and shows the owner the open question again.
+**Whenever the owner is asked something** (the packet, a question after a round, a new approval): write it into the request at that moment, on the `Waiting for:` line under the stage: who is asked, what, and since when. Clear the line when the answer is in. A chat can end between a question and its answer. A session that starts again reads the request and the pull request first. It shows the owner the last recorded round (what was asked, what was done) and the open question again, so the owner sees that nothing said was lost.
 
 **After each round, in the pull request:**
 
