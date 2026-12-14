@@ -16,7 +16,7 @@ Add a row when a term has been corrected in review more than once.
 
 1. State only what has been verified in product knowledge and code. Leave the rest out and list it in the pull request.
 2. Write for the audience of the section the page is in.
-3. Name a control as the product shows it, and say where the reader finds it.
+3. Name a control as the product shows it on screen, capitalisation included, and say where the reader finds it. When the text in the source and the screen differ, the screen wins.
 4. Say which role is needed, in the product's words.
 5. When a behaviour does not exist in every supported version, say from which version it applies.
 6. Match the headings, structure and terms of the section the page is in.

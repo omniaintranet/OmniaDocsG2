@@ -11,7 +11,7 @@ Assignee: the owner, or nobody when the owner is "either".
 ```markdown
 Stage: Requested   <!-- only until the board has a stage field -->
 Review: <the exact name of the chat or session that hosts the review | on the pull request>   <!-- added when the draft is ready -->
-Waiting for: <nobody | name: what is asked, since date>   <!-- kept current whenever the owner is asked something -->
+Waiting for: <nobody | name: what is asked, since date>   <!-- kept current whenever the owner is asked something, the merge hand-over included -->
 
 ## What
 <one of: a feature or area · a docs page (path) · a product issue (link) · a hotfix version (page updates from a hotfix, not release notes)>

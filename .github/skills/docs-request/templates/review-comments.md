@@ -24,7 +24,7 @@ Size after this round: <unchanged | now <S | M | L>, about <n> changed words>
 **Approved by <reviewer name>, <date> (in chat | on the pull request), at `<short sha>`.**
 ```
 
-This comment is the approval. GitHub offers no "Approve" to the account that opened the pull request.
+This comment is the approval. GitHub offers no "Approve" to the account that opened the pull request. When the owner approves what was shown and asks for no change, it is also the whole record of that round: no round comment is needed.
 
 A later commit makes it stale. Then add:
 

@@ -5,11 +5,12 @@ Shown to the owner in the chat by the session that wrote the draft, all in one m
 - Write for a person who has not worked with this feature today, and who reviews from this message alone.
 - Use the reader's words. No code names, no file names, no fact list: those are in the request.
 - Keep it to what the owner can read in the time the size aims at (5, 15 or 30 minutes).
+- Several pages in one pull request: repeat "The situation" and "The changed section" for each page, under the page's title.
 
 ```markdown
 ## Review: <page title> — <what changes, in a few words>
 
-Size <S | M | L>: about <5 | 15 | 30> minutes. Pull request: <link>. Preview: <link>.
+Size <S | M | L>: about <5 | 15 | 30> minutes. Pull request: <link>. Preview: <link | none: the text is shown below>.
 
 ### The feature
 <two or three lines: what it is, who uses it>
@@ -25,7 +26,7 @@ Size <S | M | L>: about <5 | 15 | 30> minutes. Pull request: <link>. Preview: <l
 *[Before: <what it said, or "new">. Why: <what the product does, in plain words>.]*
 
 ### Images
-- <file>: <what it should show>. Taken on version <version>. <"Matches the documented version" | what may differ>
+- <the image, described in a few words>: <what it should show>. Taken on version <version>. <"Matches the documented version" | what may differ>
 
 ### What a reader may ask next
 | Question | Verified answer | In this draft |
