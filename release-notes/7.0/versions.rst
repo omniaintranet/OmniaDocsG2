@@ -15,6 +15,9 @@
 - The Microsoft 365 profile button on user profile cards now shows "My Microsoft 365 profile" for the current user and "Microsoft 365 profile" when viewing another user's profile, providing clearer context. (#61471)
 - Media picker Mediaflow now displays the file selector after authentication, instead of showing a loading state indefinitely. (#62279, #62321)
 - In page editor Preview mode, clicking internal links in Page Rollup, Action Button, and rich text now navigates to the target page's published content with an updated breadcrumb, instead of staying on the previewed page. (#60231)
+- Variations can now be added to publishing apps with thousands of pages without timeout. Pages remain accessible throughout the setup process, and a worker job completes linking in the background.
+- Users with only VariationAuthor or UpdateOnlyAuthor role now see the "Request approval" button when a page collection's publishing approval targets authors, allowing them to submit changes for approval.
+- AI page analysis for publishing policies no longer fails when a variation has no supported languages configured.
 
 **Page Rollup**
 
@@ -40,11 +43,8 @@
 - Controlled documents that fail to publish during the finishing stage can now be recovered through a dialog offering retry or cancel, with automatic cleanup of temporary files and restoration of previous editions where applicable.
 - Pages with Process Context blocks now display their configured root process again when returning through links that do not specify a process route.
 - Document rollups in published scope now show only the latest edition of each controlled document, preventing duplicates from appearing temporarily while the search index updates.
-- Variations can now be added to publishing apps with thousands of pages without timeout. Pages remain accessible throughout the setup process, and a worker job completes linking in the background.
 - The location picker's recent sites now use SharePoint search to find sites where the user modified documents, replacing the retired Microsoft Graph `/insights/used` endpoint. Recent sites are shown as sites where the user edited documents within the last 90 days, in search order.
 - Each process step in the process viewer now records its own Matomo page view, with the step's URL and title, so visits per process step appear in page reports and the Analytics widget block. (#60722)
-- Users with only VariationAuthor or UpdateOnlyAuthor role now see the "Request approval" button when a page collection's publishing approval targets authors, allowing them to submit changes for approval.
-- AI page analysis for publishing policies no longer fails when a variation has no supported languages configured.
 - The Document library display block now always shows the breadcrumb when the library or root folder contains sub-folders, providing a way to navigate back through the folder structure.
 - Document Rollup filter dialog now returns correct results at narrow widths (≤800 px tablet, ≤600 px phone), and repeated filter selections update the results instead of remaining stuck in a loading state.
 
@@ -66,6 +66,8 @@
 - Profile card Properties block horizontal layout now correctly applies row spacing (#61380)
 - Page links in navigation and breadcrumb now open correctly on tenants with WCM service path prefixes
 - Copying a page no longer causes the original page to appear blank for first-time viewers
+- Closing the publishing channel Edit blade without saving now discards unsaved subscriber targeting changes
+- App provisioning no longer displays an overlapping 404 layout and prevents edit mode while creation is in progress
 
 **Search**
 
@@ -74,18 +76,19 @@
 
 **Documents and processes**
 
-- Event Management is now supported on on-premises deployments, with shared mailbox calendar mapping
 - Process Step Status block now renders in MS Team apps and allows users to view and change step status
 - Controlled Documents approval publishing with PDF conversion succeeds on sites without manual Microsoft Graph permission grants
+
+**Integrations**
+
 - Saving edits to Viva Engage Teamwork apps no longer fails with a null SharePoint URL error
-- Closing the publishing channel Edit blade without saving now discards unsaved subscriber targeting changes
-- App provisioning no longer displays an overlapping 404 layout and prevents edit mode while creation is in progress
 
 **Other**
 
 - Sign-off request blocks in the Notification panel now respect the "Open in new tab" setting (#61317)
 - Rollup row headers in multi-column views render bold only when accessibility features are enabled; single-column views remain unchanged
 - Media rollup block now includes WebP images in the default image query on 7.12 and later
+- Event Management is now supported on on-premises deployments, with shared mailbox calendar mapping
 - General performance and security improvements
 
 
@@ -104,6 +107,8 @@
 - WCM editor left navigation displays guide lines connecting the current page to its parent, with the path highlighted in the theme color (#59512)
 - Block gallery Add Content dialog now displays consistent background color when opened from blocks
 - Design mode now updates background color preview immediately even when the initial value is empty
+- Page bulk update now processes all matching pages when more than 2000 are selected for replace or recalculate
+- Sign-off Request pages correctly resolve all SharePoint page names when some pages are archived
 
 **Rollups**
 
@@ -128,9 +133,7 @@
 - Creating a controlled document from an Omnia page or another ODM site now imports site-assigned default values for document properties
 - Changing the document location in the Create new document dialog now updates unedited property defaults and prompts the user to confirm when edited values would be overwritten
 - Template merge settings in the document metadata dialog no longer preselect a merge choice; users must pick an option before saving
-- Page bulk update now processes all matching pages when more than 2000 are selected for replace or recalculate
 - Controlled documents Drafts view handles users without library access gracefully instead of showing an error (#60663)
-- Sign-off Request pages correctly resolve all SharePoint page names when some pages are archived
 - Controlled document drafts with deleted document types can now be published by selecting a type that shares the same template
 - Controlled documents: Approved Date and Approved By are now preserved when a document is auto-published on its scheduled date
 - Controlled documents now preserve hyperlinks when converted to PDF and support PDF/A formats (PDF/A-1b, PDF/A-2b, and PDF/A-3b)
@@ -169,6 +172,7 @@
 - The WCM Editor remains accessible after using Page Rollup's quick edit dialog; users no longer need to reload the page to see the editor buttons
 - The Compare icon on variation pages no longer appears for text blocks when the content cannot be edited or when comparing inherited content (#60696)
 - Page collection titles are now required and cannot be empty or contain only whitespace, preventing broken left navigation (#57639)
+- Machine translation now correctly translates every FAQ section title in a page variation, including the first section, and applies shared text translations to all blocks that use it (#59595)
 
 **Page Rollup**
 
@@ -178,7 +182,6 @@
 **Search**
 
 - The Omnia search card in User Management > Synchronization now shows the actual start time of the most recent automatic synchronization, instead of only the end time of full-sync logs
-- Machine translation now correctly translates every FAQ section title in a page variation, including the first section, and applies shared text translations to all blocks that use it (#59595)
 - Omnia search now indexes block titles added or edited on pages and image captions in media blocks and rich text, making them searchable; page-type-owned titles remain page-type content and are not indexed (#60697)
 
 **Documents and processes**
