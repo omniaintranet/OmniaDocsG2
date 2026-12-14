@@ -67,6 +67,7 @@
 - Page links in navigation and breadcrumb now open correctly on tenants with WCM service path prefixes
 - Copying a page no longer causes the original page to appear blank for first-time viewers
 - Closing the publishing channel Edit blade without saving now discards unsaved subscriber targeting changes
+- App provisioning no longer displays an overlapping 404 layout and prevents edit mode while creation is in progress
 
 **Search**
 
@@ -78,14 +79,16 @@
 - Process Step Status block now renders in MS Team apps and allows users to view and change step status
 - Controlled Documents approval publishing with PDF conversion succeeds on sites without manual Microsoft Graph permission grants
 
+**Integrations**
+
+- Saving edits to Viva Engage Teamwork apps no longer fails with a null SharePoint URL error
+
 **Other**
 
 - Sign-off request blocks in the Notification panel now respect the "Open in new tab" setting (#61317)
 - Rollup row headers in multi-column views render bold only when accessibility features are enabled; single-column views remain unchanged
 - Media rollup block now includes WebP images in the default image query on 7.12 and later
 - Event Management is now supported on on-premises deployments, with shared mailbox calendar mapping
-- Saving edits to Viva Engage Teamwork apps no longer fails with a null SharePoint URL error
-- App provisioning no longer displays an overlapping 404 layout and prevents edit mode while creation is in progress
 - General performance and security improvements
 
 
@@ -105,6 +108,7 @@
 - Block gallery Add Content dialog now displays consistent background color when opened from blocks
 - Design mode now updates background color preview immediately even when the initial value is empty
 - Page bulk update now processes all matching pages when more than 2000 are selected for replace or recalculate
+- Sign-off Request pages correctly resolve all SharePoint page names when some pages are archived
 
 **Rollups**
 
@@ -130,7 +134,6 @@
 - Changing the document location in the Create new document dialog now updates unedited property defaults and prompts the user to confirm when edited values would be overwritten
 - Template merge settings in the document metadata dialog no longer preselect a merge choice; users must pick an option before saving
 - Controlled documents Drafts view handles users without library access gracefully instead of showing an error (#60663)
-- Sign-off Request pages correctly resolve all SharePoint page names when some pages are archived
 - Controlled document drafts with deleted document types can now be published by selecting a type that shares the same template
 - Controlled documents: Approved Date and Approved By are now preserved when a document is auto-published on its scheduled date
 - Controlled documents now preserve hyperlinks when converted to PDF and support PDF/A formats (PDF/A-1b, PDF/A-2b, and PDF/A-3b)
