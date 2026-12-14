@@ -10,6 +10,7 @@ These instructions are for any AI agent working in this repository, whatever the
   - no issue or pull request numbers from other repositories;
   - no customer names or anything identifying a customer (verified Zendesk or OIM numbers such as `(#59036)` belong only in hotfix release notes, under `.github/skills/hotfix-release-notes/SKILL.md`);
   - no tenant addresses, internal addresses or account names;
+  - no link to an agent session or chat, and no session line in a commit message (for example a `Claude-Session:` trailer). Some tools add these by default: remove them before you commit or open a pull request;
   - no code detail beyond what a reader needs.
 
 ## Read first
@@ -51,11 +52,16 @@ The task says which kind it is. Without that, it is a content task.
 - One kind of change per pull request: fact changes, wording clean-up, moving or renaming pages, refreshing images, and rules or automation each get their own.
 - Keep it small. The sizes and how to split are in the docs-request skill.
 - Do not reflow or reformat lines you did not change.
+- Keep each file's line endings. Many files here are checked out with Windows line endings, and some tools rewrite them without saying so (`sed -i` does). Run `git diff --stat` before every commit: a small change that shows the whole file as changed has lost its line endings. Restore the file and make the change again with a tool that keeps them.
 - A new page goes into a toctree. Every image has alt text.
 - Build before opening the pull request. Done means no new warnings compared with a build of `master`.
 - Run the docs review check locally and fix what it reports.
 - The pull request stays a draft until an independent reviewer agent of another model family than the author has reviewed it. For a content pull request it checks the facts against product knowledge and code; for a rules or automation pull request it checks the changed rules and automation.
 - The review reports actionable findings: an opening verdict (`PASS`, `PASS after fixes` or `FAIL`), then a table with, per finding, the location (`file:line` plus a one-line quote or a neutral description), the problem (the rule and where it lives), the exact fix, and the severity (`P1`, `P2` or `P3`). A second review of the fixes is needed only when the first round had a `P1`.
+- When that review has passed and its fixes are confirmed, the author marks the pull request ready, without waiting to be asked. Never hand a maintainer a draft to merge: GitHub does not merge a draft.
+  - Marking a rules or automation pull request ready requests the maintainers named in `CODEOWNERS`. That is intended.
+  - GitHub offers no "Approve" to the account that opened a pull request. A maintainer whose agents work under the maintainer's own account approves in words, and the agent records it as a comment naming the commit.
+  - The hand-over says what is left to do, for example "Review passed at `<commit>`; select Merge pull request".
 - Act only on pull request comments from members of the organisation.
 
 ## Never

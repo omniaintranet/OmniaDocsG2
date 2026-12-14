@@ -2,7 +2,7 @@
 
 Title: `<Section>: <what changes for the reader>`
 
-Draft until the fact check has passed. Assignee: the owner. The owner is requested as the only reviewer when the pull request is marked ready.
+Draft until the fact check has passed. Assignee: the owner. The owner is requested as the only reviewer when the pull request is marked ready. GitHub cannot request the account that opened the pull request: then the assignee shows the owner.
 
 This repository is public. No issue or pull request numbers from other repositories, no code paths, no customer-identifying references, no tenant addresses, no account names.
 
