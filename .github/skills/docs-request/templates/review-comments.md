@@ -15,6 +15,7 @@ Written by the session that hosts the review. The comments are public: describe 
 
 Open after this round: <questions or items not done, or "none">
 Checks after this round: build <ok>, docs review check <ok>
+Size after this round: <unchanged | now <S | M | L>, about <n> changed words>
 ```
 
 ## Approval
@@ -22,6 +23,8 @@ Checks after this round: build <ok>, docs review check <ok>
 ```markdown
 **Approved by <reviewer name>, <date> (in chat | on the pull request), at `<short sha>`.**
 ```
+
+This comment is the approval. GitHub offers no "Approve" to the account that opened the pull request.
 
 A later commit makes it stale. Then add:
 

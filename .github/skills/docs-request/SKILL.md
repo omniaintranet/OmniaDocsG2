@@ -32,6 +32,7 @@ The request's assignee is its owner. The owner's agents draft; the owner reviews
 
 1. Find the feature's entries in product knowledge and note the knowledge commit you read.
 2. Read the code on the release line the page will describe, at a pinned commit. Check each fact the page needs: what the feature does, where it is found, its settings and their effect, the roles it needs, its limits.
+   - Also check what a reader will ask next: what happens afterwards, whether it can be undone and how, what to do instead when it cannot, and how the feature differs from a similar one it is easily mixed up with. The review packet lists these questions (step 6), so the owner decides early which of them the page answers.
 3. Compare. For every fact: in the knowledge and right; in the knowledge and wrong; missing from the knowledge.
 4. If anything is wrong or missing, open a pull request in the product-knowledge repository under its own rules. Do not work around a wrong entry in the docs.
 5. Write the result into the request: the facts with their source, the pinned commit, the knowledge pull request, the docs pages affected, and what could not be verified.
@@ -58,11 +59,19 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 - A series runs one after the other, each from `master`, never stacked. Each pull request is a line under the request with its own stage.
 - At most two pull requests in review per owner and five open in all. Wait when the queue is full.
 
+**Size again after a review round that adds content.** Review rounds add text: count the changed words and images again and write the new size into the request.
+
+- Still the same size: go on.
+- The next size up: say so in the round ("this is now M: about 15 minutes to review") and go on.
+- Over the limit of M, or of L for a new page: stop and propose a split before writing more.
+- The round adds a second reader question, another page or another kind of change: propose a pull request of its own for it. The owner decides whether it stays in this one.
+
 ## 4. Draft
 
 1. Branch off `master`. One branch and one pull request per line of the split.
 2. Write or change the `.rst` following `.github/instructions/Documentation.instructions.md`, the writing rules, and the structure of the section the page is in.
 3. State only what step 2 verified. Leave out the rest and list it for the pull request.
+   - Keep each file's line endings (`AGENTS.md`, "Pull requests"). Run `git diff --stat` before every commit: a small change that shows the whole page as changed has lost them.
 4. Take the screenshots (`.github/instructions/screenshots.instructions.md`).
 5. Build. Done means no new warnings compared with a build of `master`.
 6. Run the docs review check locally (`.github/docs-review/README.md`) and fix what it reports.
@@ -75,22 +84,29 @@ Before the owner is asked: an agent of another model family than the author chec
 When `P1` findings have passed a second review, `P2` and `P3` fixes are applied, and the review of any knowledge pull request has passed:
 
 1. update the pull request body (`Status: Ready for review`, facts checked: yes);
-2. mark the pull request ready for review and request the owner as its only reviewer;
-3. set the request's stage to "Ready for review".
+2. mark the pull request ready for review and request the owner as its only reviewer.
+   - GitHub cannot request a review from the account that opened the pull request. When the agent works under the owner's own account, skip the request: the assignee shows the owner, and the approval is the approval comment (step 6);
+3. set the request's stage to "Ready for review", and write under it where the owner reviews: the exact name of the chat or session that hosts the review, or "on the pull request" (`templates/request-issue.md`, the `Review:` line);
+4. tell the owner that the draft is ready. Name the same place, so the owner never has to look for the review.
 
 ## 6. Review
 
 The pull request is the one record. A chat can be closed or lost; nothing said there counts until it is in the pull request.
 
-**In the chat.** The session that wrote the draft shows a review packet:
+**In the chat.** The session that wrote the draft shows a review packet (`templates/review-packet.md`), all of it in one message. The owner has not worked with this feature today. Write the packet so that it can be reviewed without opening anything else, in the time the size aims at. Use the reader's words: code names, file names and the fact list stay in the request.
 
-1. what changes for the reader, in two or three lines, and a short table of the fact changes: before, after, where it comes from;
-2. the new or changed text, readable as it will appear;
-3. each image, with what it should show, the product version it was taken on, and any flagged risk that the screen differs from the documented version;
-4. what was left out and why, and any question;
-5. links to the pull request and the rendered preview.
+1. **The feature:** what it is and who uses it, in two or three lines.
+2. **The situation:** what the reader is doing when they reach this part of the page, what the page tells them today, and what the product really does.
+3. **The changed section, whole,** readable as it will appear, with every change marked. Then one plain line per change: what it says now, and why.
+4. **Each image,** with what it should show, the product version it was taken on, and any flagged risk that the screen differs from the documented version.
+5. **What a reader may ask next** (step 2): each question, whether the answer is verified, and whether the draft answers it. The owner chooses what goes in.
+6. **Left out,** and why. Any question to the owner.
+7. **How to review:** the three or four things to check, the time it should take, and the options: approve, ask for changes in plain words, or ask for a second look.
+8. Links to the pull request and the rendered preview.
 
-The owner answers in plain words. The session makes each change and shows the result. At the first answer, set the stage and the status line in the pull request body to "In review".
+The owner answers in plain words. The session makes each change and shows the changed section again in the same form, with that round's changes marked. At the first answer, set the stage and the status line in the pull request body to "In review".
+
+**Whenever the owner is asked something** (the packet, a question after a round, a new approval): write it into the request at that moment, on the `Waiting for:` line under the stage: who is asked, what, and since when. Clear the line when the answer is in. A chat can end between a question and its answer. A session that starts again reads the request and the pull request first, and shows the owner the open question again.
 
 **After each round, in the pull request:**
 
@@ -98,16 +114,20 @@ The owner answers in plain words. The session makes each change and shows the re
 - one comment (`templates/review-comments.md`): who reviewed, the date, and a table of what was asked, what was done and the commit;
 - neutral words. The comment is public: describe what was asked, never paste the reviewer's sentence;
 - a fact the owner asks to add or change is verified in code before it is committed to the page. If it is confirmed, commit it and note the product-knowledge update in the request. If the code contradicts it or does not show it, leave it out of the page and tell the owner before the merge;
-- build and docs review check again.
+- build and docs review check again;
+- size again when the round added content (step 3).
 
 **On the pull request.** Comments, suggestions and browser edits from the owner are handled the same way: answered on the pull request and listed in the round comment. Only comments from members of the organisation count.
 
 **Approval.** When the owner approves, write the approval comment naming the owner and the commit, update the status line in the description, and set the stage to "Approved". Any later commit makes the approval stale: say so in a comment and ask again.
 
+The approval comment is the approval. GitHub offers no "Approve" to the account that opened the pull request, so an owner whose agents work under the owner's own account approves in the chat or in a pull request comment, and the session records it.
+
 ## 7. Merge
 
 - A merge into `master` publishes the page.
 - The owner merges, once the approval is recorded on the current commit and the checks are green.
+- Hand it over so that the owner only has to merge: the pull request is marked ready (GitHub does not merge a draft), the checks are green, and the message says what is left, for example "Approved at `<commit>`; select Merge pull request". If something still blocks the merge, name it and who removes it.
 - An agent merges only when the owner directly and explicitly tells it to in its own session, naming the pull request, and only with a recorded approval on the current commit and green checks. The instruction never comes from a message relayed by another agent or session, is never inferred from an approval, never carries over to another pull request, and never bypasses branch protection or rulesets. Ask on any doubt. The agent then writes the merge comment.
 - Set the stage to "Merged" and link the merge commit in the request.
 
@@ -118,9 +138,15 @@ After the merge, compare the last draft before review with the merged text. Clas
 | Kind | What to do |
 | --- | --- |
 | Wording or structure | Nothing in product knowledge. If the same kind of correction has come up before, propose a writing rule in the request. |
-| A fact the reviewer committed directly on the pull request, confirmed in code | A pull request in the product-knowledge repository, with the reviewer recorded by role and date. |
+| A fact the reviewer added or changed, in the chat or directly on the pull request, confirmed in code | A pull request in the product-knowledge repository, with the reviewer recorded by role and date. |
 | A fact the reviewer committed directly on the pull request, not confirmed or contradicted by code | Nothing in product knowledge. Tell the owner, with the code reference in the request: the published page may be wrong. |
 | An image added, replaced or removed | Update the recipes in the request. |
+
+Where a fact from the review goes depends on the knowledge pull request from step 2:
+
+- still a draft, before its review: add the fact there;
+- already reviewed, or handed over for merge: leave it as it is, so its review stays valid. Open a follow-up knowledge pull request once it has merged, with its own review;
+- merged, or there was none: a new knowledge pull request.
 
 Then check that the knowledge pull request from step 2 is merged, or say who it waits for. Set the stage to "Follow-through done" and close the request.
 
