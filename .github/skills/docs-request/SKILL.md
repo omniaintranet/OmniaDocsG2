@@ -102,7 +102,7 @@ The pull request is the one record. A chat can be closed or lost; nothing said t
 
 1. **The feature:** what it is and who uses it, in two or three lines.
 2. **The situation:** what the reader is doing when they reach this part of the page, what the page tells them today, and what the product really does.
-3. **The changes,** each on its own and numbered, in the order of the page: what the page says today, the complete new text as it will appear, and in one plain line why it changes. Text that does not change is not shown.
+3. **The changes,** each on its own and numbered, in the order of the page: what the page says today, the complete new text as it will appear, and in one plain line why it changes. Text that does not change is not shown, except a line the owner needs to place a change.
 4. **Each image,** with what it should show, the product version it was taken on, and any flagged risk that the screen differs from the documented version.
 5. **What a reader may ask next** (step 2): each question, whether the answer is verified, and whether the draft answers it. The owner chooses what goes in.
 6. **Left out,** and why. Any question to the owner.
