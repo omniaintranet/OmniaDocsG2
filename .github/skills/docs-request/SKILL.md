@@ -31,12 +31,13 @@ The request's assignee is its owner. The owner's agents draft; the owner reviews
 ## 2. Knowledge check
 
 1. Find the feature's entries in product knowledge and note the knowledge commit you read.
+   - Note every line in an entry that says the docs lack something or say it wrongly. When this request puts that right, the line is out of date once the page is merged: list it in the result (point 5), so the update after the merge is planned from the start (step 8).
 2. Read the code on the release line the page will describe, at a pinned commit. Check each fact the page needs: what the feature does, where it is found, its settings and their effect, the roles it needs, its limits.
    - Also check what a reader will ask next: what happens afterwards, whether it can be undone and how, what to do instead when it cannot, and how the feature differs from a similar one it is easily mixed up with. The review packet lists these questions (step 6), so the owner decides early which of them the page answers.
    - For each label the page will name, record it as the product shows it on screen, where that can be seen. The text in the source can be capitalised differently; the screen wins (`.github/docs-review/writing-rules.md`, rule 3).
 3. Compare. For every fact: in the knowledge and right; in the knowledge and wrong; missing from the knowledge.
-4. If anything is wrong or missing, open a pull request in the product-knowledge repository under its own rules. Read that repository's agent rules before the first commit there: they also say what a change must record about who wrote it. Do not work around a wrong entry in the docs.
-5. Write the result into the request: the facts with their source, the pinned commit, the knowledge pull request, the docs pages affected, and what could not be verified.
+4. If anything is wrong or missing, open a pull request in the product-knowledge repository under its own rules. Read that repository's agent rules before the first commit there: they also say what a change must record about who wrote it, and they fix the wording of anything that touches security, in the entry and in the pull request description. Do not work around a wrong entry in the docs.
+5. Write the result into the request: the facts with their source, the pinned commit, the knowledge pull request, the docs pages affected, the knowledge lines about the docs that this request makes out of date, and what could not be verified.
 
 The page is drafted from this list and from nothing else.
 
@@ -97,11 +98,11 @@ When `P1` findings have passed a second review, `P2` and `P3` fixes are applied,
 
 The pull request is the one record. A chat can be closed or lost; nothing said there counts until it is in the pull request.
 
-**In the chat.** The session that wrote the draft shows a review packet (`templates/review-packet.md`), all of it in one message. The owner has not worked with this feature today. Write the packet so that it can be reviewed without opening anything else, in the time the size aims at. Use the reader's words: code names, file names and the fact list stay in the request.
+**In the chat.** The session that wrote the draft shows a review packet (`templates/review-packet.md`), all of it in one message that holds nothing else. The owner has not worked with this feature today. Write the packet so that it can be reviewed without opening anything else, in the time the size aims at. Use the reader's words: code names, file names and the fact list stay in the request.
 
 1. **The feature:** what it is and who uses it, in two or three lines.
 2. **The situation:** what the reader is doing when they reach this part of the page, what the page tells them today, and what the product really does.
-3. **The changed section, whole,** readable as it will appear. After each changed paragraph, one plain note: what it said before, and why it changes.
+3. **The changes,** each on its own and numbered, in the order of the page: what the page says today, the complete new text as it will appear, and in one plain line why it changes. Text that does not change is not shown.
 4. **Each image,** with what it should show, the product version it was taken on, and any flagged risk that the screen differs from the documented version.
 5. **What a reader may ask next** (step 2): each question, whether the answer is verified, and whether the draft answers it. The owner chooses what goes in.
 6. **Left out,** and why. Any question to the owner.
@@ -111,7 +112,9 @@ The pull request is the one record. A chat can be closed or lost; nothing said t
 
 A pull request that changes several pages repeats points 2 and 3 for each page, under the page's title.
 
-The owner answers in plain words, often as a statement about the product. The session first says back in one or two lines what it understood was asked. Then it makes each change and shows the changed section again in the same form, with notes on that round's changes. At the first answer, set the stage and the status line in the pull request body to "In review". When the first answer is an approval, go straight to "Approved".
+**The packet is what the owner reviews from, so it must be the last thing they see.** Messages that follow it (a hand-over, a merge elsewhere, cleanup) bury it. When the owner comes back to the review, or asks whether it is ready or what the changes are, show the whole packet again. Never point back to an earlier message.
+
+The owner answers in plain words, often as a statement about the product. The session first says back in one or two lines what it understood was asked. Then it makes each change and shows that round's changes again in the same form. At the first answer, set the stage and the status line in the pull request body to "In review". When the first answer is an approval, go straight to "Approved".
 
 **Whenever the owner is asked something** (the packet, a question after a round, a new approval, the merge hand-over in step 7): write it into the request at that moment, on the `Waiting for:` line under the stage: who is asked, what, and since when. Clear the line when the answer is in. A chat can end between a question and its answer. A session that starts again reads the request and the pull request first. It shows the owner the last recorded round (what was asked, what was done) and the open question again, so the owner sees that nothing said was lost.
 
@@ -150,6 +153,8 @@ After the merge, compare the last draft before review with the merged text. Clas
 | A fact the reviewer added or changed, in the chat or directly on the pull request, confirmed in code | A pull request in the product-knowledge repository, with the reviewer recorded by role and date. |
 | A fact the reviewer committed directly on the pull request, not confirmed or contradicted by code | Nothing in product knowledge. Tell the owner, with the code reference in the request: the published page may be wrong. |
 | An image added, replaced or removed | Update the recipes in the request. |
+
+One update does not depend on the review: a knowledge line about the docs that the merged page has made out of date (noted in step 2). Update that line in a pull request in the product-knowledge repository. It changes only what the entry says about the docs, and copies no docs text (rule 1 below).
 
 Where a fact from the review goes depends on the knowledge pull request from step 2:
 
