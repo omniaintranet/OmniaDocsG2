@@ -300,12 +300,6 @@
     "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
-    "c91d43ca2afb685325e8bd2db1e56d457a1083f1": "2026-09-16",
-    "04a40487a9a5aab9095e4f45b77750d482bfd6df": "2026-09-16",
-    "131d4f85eef7fbd5317a64adf3952dfa6c7a69ea": "2026-09-16",
-    "1d5a9b35536c8f4b1bdecc49835153df27652abb": "2026-09-16",
-    "aa7a1ab0ba95dafc0926b438d544b7a12513cb5e": "2026-09-16",
-    "9eefa2ac7f9ba6715f97ebd60ae695664d6e964f": "2026-09-16",
     "0bb42c86dc247b8556cd3a762653cd491ef7a6d6": "2026-09-18",
     "7b86f5bb73b93342bdb6aa682c7b12d87976f4f4": "2026-09-18",
     "e5bdc2ec174f7cba698d5c149b304f456243485e": "2026-09-18",
@@ -668,9 +662,57 @@
     "fcf3ec3fad7dd83947719ec1ed088a38debdff22": "2026-11-25",
     "fbc67cf6b506d56059b3d05884542feeb721066e": "2026-11-25",
     "35b2bf6463101b6ffeed6dc074b7a097c4be9dc3": "2026-12-08",
-    "890e661b881c2f69b759e3d86cdf9d4a0a84fe66": "2026-12-10"
+    "890e661b881c2f69b759e3d86cdf9d4a0a84fe66": "2026-12-10",
+    "7f8b03908e2bd1ef3e9f90a81d42e947e80101d1": "2026-12-14",
+    "81389050dcc84b0403f005576dfb618a07ec3c97": "2026-12-14",
+    "0e78ce90d6dea73c74ec26f741f6e2fb726b372e": "2026-12-14"
   },
   "entries": [
+    {
+      "date": "2026-12-14",
+      "path": "working-with-documents/authoring-controlled-documents/working-with-published-documents/index.rst",
+      "classification": "Updated guidance",
+      "description": "Updated instructions for restoring and permanently deleting documents, including clearer guidance on permissions, edition numbers, and recovery options.",
+      "sources": [
+        "7f8b03908e2bd1ef3e9f90a81d42e947e80101d1"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "path": "release-notes/7.0/versions.rst",
+      "classification": "Added information",
+      "description": "Release notes for Omnia 7.12.16 and 7.12.15 now include additional product fixes and improvements, with entries reorganized into appropriate feature sections.",
+      "sources": [
+        "0e78ce90d6dea73c74ec26f741f6e2fb726b372e"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "path": "admin-settings/business-group-settings/workplace/workspace-settings-settings-712/index.rst",
+      "classification": "Updated guidance",
+      "description": "Added detailed guidance for configuring the navigation bar and left panel with options for positioning, colors, fonts, and icons.",
+      "sources": [
+        "81389050dcc84b0403f005576dfb618a07ec3c97"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "path": "admin-settings/business-group-settings/workplace/navigation-bar/index.rst",
+      "classification": "Updated guidance",
+      "description": "Clarified Width and Height settings, replaced Show text with Hide text, and noted icon display settings moved to workspace settings in Omnia 7.12.",
+      "sources": [
+        "81389050dcc84b0403f005576dfb618a07ec3c97"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "path": "admin-settings/business-group-settings/workplace/index.rst",
+      "classification": "Navigation update",
+      "description": "Added workspace settings section link to the Workspace navigation menu.",
+      "sources": [
+        "81389050dcc84b0403f005576dfb618a07ec3c97"
+      ]
+    },
     {
       "date": "2026-12-10",
       "path": "general-assets/add-link/index.rst",
@@ -3734,44 +3776,6 @@
       "path": "admin-settings/business-group-settings/search/index.rst",
       "classification": "Navigation update",
       "description": "Added a Microsoft Search connectors section to the Search page's list of linked sections, placed after Search configuration."
-    },
-    {
-      "date": "2026-09-16",
-      "path": "working-with-documents/authoring-controlled-documents/publish-approval-workflow/index.rst",
-      "classification": "Updated guidance",
-      "description": "Removed version restriction from semantic search availability and added a reference link to semantic search documentation.",
-      "sources": [
-        "04a40487a9a5aab9095e4f45b77750d482bfd6df",
-        "1d5a9b35536c8f4b1bdecc49835153df27652abb"
-      ]
-    },
-    {
-      "date": "2026-09-16",
-      "path": "pages/page-types/page-type-settings/index.rst",
-      "classification": "Added information",
-      "description": "Added clarification that when an email rule first executes, it sends emails for all pages meeting the rule criteria that have not previously received emails.",
-      "sources": [
-        "c91d43ca2afb685325e8bd2db1e56d457a1083f1"
-      ]
-    },
-    {
-      "date": "2026-09-16",
-      "path": "general-assets/about-semantic-search/index.rst",
-      "classification": "Added information",
-      "description": "Added documentation of supported file formats for semantic search and updated version compatibility from 7.11 to 7.12.",
-      "sources": [
-        "131d4f85eef7fbd5317a64adf3952dfa6c7a69ea"
-      ]
-    },
-    {
-      "date": "2026-09-16",
-      "path": "admin-settings/business-group-settings/settings/event-management/index.rst",
-      "classification": "Added information",
-      "description": "Added information about searching for publishing apps and documented the new 'Remove declined participants from the participant list' setting.",
-      "sources": [
-        "9eefa2ac7f9ba6715f97ebd60ae695664d6e964f",
-        "aa7a1ab0ba95dafc0926b438d544b7a12513cb5e"
-      ]
     }
   ]
 }

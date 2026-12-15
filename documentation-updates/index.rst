@@ -3,6 +3,21 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+14 December 2026
+----------------
+
+* `Navigation bar <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/navigation-bar/index.html>`__ — **Updated guidance**
+  Clarified Width and Height settings, replaced Show text with Hide text, and noted icon display settings moved to workspace settings in Omnia 7.12.
+
+* `Omnia 7 release notes <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.0/versions.html>`__ — **Added information**
+  Release notes for Omnia 7.12.16 and 7.12.15 now include additional product fixes and improvements, with entries reorganized into appropriate feature sections.
+
+* `Settings (workspace) in Omnia 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/workspace-settings-settings-712/index.html>`__ — **Updated guidance**
+  Added detailed guidance for configuring the navigation bar and left panel with options for positioning, colors, fonts, and icons.
+
+* `Working with published documents <https://omnia-docs-g2.readthedocs.io/en/latest/working-with-documents/authoring-controlled-documents/working-with-published-documents/index.html>`__ — **Updated guidance**
+  Updated instructions for restoring and permanently deleting documents, including clearer guidance on permissions, edition numbers, and recovery options.
+
 10 December 2026
 ----------------
 
@@ -971,18 +986,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Webparts <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/system/microsoft-365/system-webparts/index.html>`__ — **Updated guidance**
   Clarified that only many of the Omnia blocks are available as webparts, not all of them.
-
-16 September 2026
------------------
-
-* `About semantic search <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/about-semantic-search/index.html>`__ — **Added information**
-  Added documentation of supported file formats for semantic search and updated version compatibility from 7.11 to 7.12.
-
-* `Event management <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/settings/event-management/index.html>`__ — **Added information**
-  Added information about searching for publishing apps and documented the new 'Remove declined participants from the participant list' setting.
-
-* `Page type settings <https://omnia-docs-g2.readthedocs.io/en/latest/pages/page-types/page-type-settings/index.html>`__ — **Added information**
-  Added clarification that when an email rule first executes, it sends emails for all pages meeting the rule criteria that have not previously received emails.
-
-* `Publish - the approval workflow <https://omnia-docs-g2.readthedocs.io/en/latest/working-with-documents/authoring-controlled-documents/publish-approval-workflow/index.html>`__ — **Updated guidance**
-  Removed version restriction from semantic search availability and added a reference link to semantic search documentation.
