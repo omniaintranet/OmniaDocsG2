@@ -11,17 +11,13 @@ If you're on an existing implementation of Omnia, you can switch to site selecte
 
 2. Reconsent "Web content management core" (if update is not needed).
 
-3. Activate the feature "Sites selected permissions" as a site collection admin, on all sites that have specific Omnia functionality:
+3. Give Omnia access to every site that has specific Omnia functionality:
 
-+ Publishing apps.
-+ Communities.
-+ Sites with controlled document libraries.
-+ Sites with process management authoring.
-+ The document management archive site.
-+ The default context site.
+   + **Apps:** activate the feature **Site Selected Permissions** on each app whose site has Omnia functionality: publishing apps, communities, sites with controlled document libraries, sites with process management authoring, and the document management archive site. The feature is on the app's Features page, in the category **System**. See :doc:`App settings </admin-settings/app-settings/index>`. You need to be an app administrator of the app. Omnia sets up its access in SharePoint with your own account, so you must also be a site collection administrator of the app's site. If Omnia cannot get access to the site, the feature is not activated and an error is shown.
+   + **The default context site:** in Omnia admin, under **System**, **Default SharePoint Context Url**, Omnia sets up its access to the site when the address is changed. You must be a site collection administrator of that site. If the address stays the same, use **Site access setup script**, under **System**, **Microsoft 365**, to get a script that gives Omnia access to the site.
 
 4. Confirm key Omnia functionality works on all affected sites before disabling legacy permissions.
-5. Deactivate the feature "Legacy app permissions".
+5. Deactivate the feature **Legacy app permissions**. It is on the tenant's Features page, in the category **System**, and you need to be a tenant administrator. See :doc:`Features (Tenant) </admin-settings/tenant-settings/features-tenant-7/index>`. If the tenant feature **App-only read access to SharePoint termstore for Omnia users** is not active, the user synchronization then stops filling user properties that use a term set, and no longer offers them in its property mappings. Activate that feature first if you use such properties.
 6. In Omnia Admin, open the Azure AD permissions page and copy the consent link.
 7. Open the link and complete admin consent.
 
