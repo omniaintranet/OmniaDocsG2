@@ -3,6 +3,15 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+15 December 2026
+----------------
+
+* `Targeting personas <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/user-management/targeting-personas/index.html>`__ — **Updated guidance**
+  Expanded setup instructions for targeting personas with clearer procedures for creating, editing, and managing personas, plus new permissions information.
+
+* `Using targeting personas <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/user-management/targeting-personas/using-targeting-personas/index.html>`__ — **Updated guidance**
+  Clarified that personas change targeting only, not permissions, and expanded the procedures for using and stopping them.
+
 14 December 2026
 ----------------
 
