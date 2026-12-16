@@ -7,9 +7,11 @@ The recommended standard is to grant Omnia app access only to selected site coll
 
 If you're on an existing implementation of Omnia, you can switch to site selected this way:
 
-1. Make sure "Web content management core" is updated to latest version. 
+1. On the tenant's Features page, in the category **System**, find the feature **Web Content Management core (full control)**. You need to be a tenant administrator. From version 1.0.2, this feature lets Omnia set up its own access to each site in step 3. If the feature shows that a new version exists, select **Upgrade**.
 
-2. Reconsent "Web content management core" (if update is not needed).
+2. Give consent to the feature's permissions when Omnia asks for it. While consent is missing, the feature shows **Waiting for consent...**: select **View**, then **Consent**. When the feature shows **Activated version: 1.0.2** or later, steps 1 and 2 are done.
+
+   The feature **Web Content Management core (Sites.Selected)** is a different feature: it does not let Omnia set up its own access to sites. These steps use the full control feature.
 
 3. Give Omnia access to every site that has specific Omnia functionality. For the access that Omnia sets up itself, use an account that is a SharePoint Administrator or higher and also a member of each site:
 
