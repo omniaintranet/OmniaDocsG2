@@ -5,7 +5,9 @@ Shown to the owner in the chat by the session that wrote the draft, all in one m
 - Write for a person who has not worked with this feature today, and who reviews from this message alone.
 - Use the reader's words. No code names, no file names, no fact list: those are in the request.
 - Keep it to what the owner can read in the time the size aims at (5, 15 or 30 minutes).
-- Several pages in one pull request: repeat "The situation" and "The changed section" for each page, under the page's title.
+- The message holds the packet and nothing else. Progress news goes in a message before it.
+- Several pages in one pull request: repeat "The situation" and "The changes" for each page, under the page's title. Number the changes through, so the owner can answer "change 5".
+- When the owner comes back to the review, or asks what the changes are: show the whole packet again. Never point back to an earlier message.
 
 ```markdown
 ## Review: <page title> — <what changes, in a few words>
@@ -20,10 +22,15 @@ Size <S | M | L>: about <5 | 15 | 30> minutes. Pull request: <link>. Preview: <l
 - The page says today: <one line>
 - The product does: <one line>
 
-### The changed section
-<the whole section as it will appear. After each changed paragraph, a note in italics:>
+### The changes
+<each change on its own, in the order of the page. Text that does not change is not shown, except a line the owner needs to place a change.>
 
-*[Before: <what it said, or "new">. Why: <what the product does, in plain words>.]*
+**1. <the change, in a few words>**
+- Before: "<the text on the page today>" <or: nothing, this is new>
+- New: "<the complete new text, as it will appear; an image is named where it sits>"
+- Why: <what the product does, in one plain line>
+
+**2. <...>**
 
 ### Images
 - <the image, described in a few words>: <what it should show>. Taken on version <version>. <"Matches the documented version" | what may differ>
@@ -49,8 +56,8 @@ Check:
 
 Then answer with one of:
 - **Approve.**
-- **Change:** say what, in your own words. I make the change and show the section again.
+- **Change:** say what, in your own words. I make the change and show it again.
 - **Second look:** name the person.
 ```
 
-After a round: first say back in one or two lines what you understood was asked. Then show the changed section again in the same form, with notes only on that round's changes, and the new size when it has changed.
+After a round: first say back in one or two lines what you understood was asked. Then show that round's changes in the same form (Before is the text of the last round), and the new size when it has changed.

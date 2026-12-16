@@ -665,9 +665,28 @@
     "890e661b881c2f69b759e3d86cdf9d4a0a84fe66": "2026-12-10",
     "7f8b03908e2bd1ef3e9f90a81d42e947e80101d1": "2026-12-14",
     "81389050dcc84b0403f005576dfb618a07ec3c97": "2026-12-14",
-    "0e78ce90d6dea73c74ec26f741f6e2fb726b372e": "2026-12-14"
+    "0e78ce90d6dea73c74ec26f741f6e2fb726b372e": "2026-12-14",
+    "df5fa26dd14c1985eb8cbb1d88dbb244a2172dcb": "2026-12-15"
   },
   "entries": [
+    {
+      "date": "2026-12-15",
+      "path": "admin-settings/tenant-settings/user-management/targeting-personas/using-targeting-personas/index.rst",
+      "classification": "Updated guidance",
+      "description": "Clarified that personas change targeting only, not permissions, and expanded the procedures for using and stopping them.",
+      "sources": [
+        "df5fa26dd14c1985eb8cbb1d88dbb244a2172dcb"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "path": "admin-settings/tenant-settings/user-management/targeting-personas/index.rst",
+      "classification": "Updated guidance",
+      "description": "Expanded setup instructions for targeting personas with clearer procedures for creating, editing, and managing personas, plus new permissions information.",
+      "sources": [
+        "df5fa26dd14c1985eb8cbb1d88dbb244a2172dcb"
+      ]
+    },
     {
       "date": "2026-12-14",
       "path": "working-with-documents/authoring-controlled-documents/working-with-published-documents/index.rst",

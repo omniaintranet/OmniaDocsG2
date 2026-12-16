@@ -57,6 +57,7 @@ Every image in this repository is published to customers. These rules apply to a
 
 - the address of the environment or of any internal system;
 - content that is not demo data;
+- demo content named after a real company or a real person from outside the demo environment, for example a persona or a group carrying a company's name. Frame the image without it, or show a state you set up yourself in the area set aside for documentation. Never rename or change existing content to make it fit. Names that are part of the product's own screens, such as a connected service, are fine;
 - notifications, bookmarks or other traces of the person or agent who took it.
 
 **How to check:**
@@ -71,7 +72,7 @@ Write a recipe for each image in the docs request, never in this repository:
 
 - the file and what it shows;
 - the role used (never an account name);
-- the path in the product, in the product's words (no address);
+- the path in the product, in the product's words. Where it saves a search, add the address of the screen from after the host name: never the host name itself;
 - the steps, and the element by its role and name;
 - the window settings;
 - the state that was set up, by its ledger entry, or "none";
