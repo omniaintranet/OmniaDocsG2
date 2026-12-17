@@ -1,7 +1,7 @@
 Approve pages
 ===========================================
 
-Omnia can be set up so that someone must approve a page before it's published: a new page, or changes to a page. Approval is set up per page collection, by a page collection administrator. This page describes approval in a single step, by one approver. For approval in several steps, see :doc:`Using multi-step approval </pages/page-approval/using-multi-step-approval/index>`.
+Omnia can be set up so that someone must approve a page before it's published: a new page, or changes to a page. Approval is set up per page collection, by a page collection administrator or a publishing app administrator. This page describes approval in a single step, by one approver. For approval in several steps, see :doc:`Using multi-step approval </pages/page-approval/using-multi-step-approval/index>`.
 
 What the settings mean, for example who must send pages for approval and who can approve, is described here: :doc:`Page collection settings </pages/page-collections/page-collection-settings/index>`.
 
@@ -21,7 +21,7 @@ Do the following to set up approval:
 
 1. Go to the page collection settings in question (see :doc:`Page collection settings </pages/page-collections/page-collection-settings/index>`).
 2. Select SETTINGS.
-3. Under "Approval", select "Enable Approval" and choose how approval will be executed.
+3. Under "Publishing approval", select "Enable approval" and choose how approval will be executed.
 
 In Omnia 7.12 and later, some users or groups can be allowed to bypass approval. See "Publishing without approval" below.
 
@@ -50,16 +50,12 @@ Approve or reject
 An approver finds the pages that wait for their approval in the "Pending Approval" report, under "Reports" in the navigation tree:
 
 .. image:: pending-approval-list-new.png
-   :alt: The Pending Approval report with one page waiting for approval.
+   :alt: The Pending Approval report listing pages waiting for approval.
 
 To approve or reject a page, do the following:
 
-1. Click the link in the "Title" column to go to the page. The approver can read the draft, but not edit it.
-2. Click "Approval" and check the changes.
-
-.. image:: approva-approve-reject-new2.png
-   :alt: The approval dialog with the Comment field and the Reject and Approve buttons.
-
+1. Click the link in the "Title" column to open the page, then open the page editor to read the draft and check the changes. While the page waits for approval, it cannot be edited.
+2. Click "Approval" to open the approval dialog.
 3. Add a comment. A comment is required for both Approve and Reject.
 4. Click APPROVE or REJECT.
 
@@ -69,7 +65,7 @@ If you reject, the page is not published, and the colleague who sent it for appr
 
 Cancel an approval
 *******************
-"Cancel Approval" stops the approval and removes the page from the "Pending Approval" report. The page stays a draft, and it can be edited and sent for approval again.
+In the page editor, "Cancel Approval" stops the approval and removes the page from the "Pending Approval" report. The page stays a draft, and it can be edited and sent for approval again.
 
 These colleagues can cancel an approval: the colleague who sent the page for approval, page collection administrators and publishing app administrators. An administrator can use it when the approver is away, so that the page does not have to wait.
 
@@ -78,7 +74,7 @@ Publishing without approval
 In Omnia 7.12 and later, a page collection can allow some users or groups to bypass approval. For them, the button reads "Publish" (or "Schedule"). When they click it, Omnia asks "What do you want to do?":
 
 + **Approval**: send the page to an approver as usual.
-+ **Bypass Approval**: publish the page without approval.
++ **Bypass Approval**: publish (or schedule) the page without approval.
 
 Notifications
 **************
@@ -86,7 +82,7 @@ Approval notifications are sent by email only. There are no reminders: if the ap
 
 Approval history
 *****************
-The approval history shows each action, who did it, the comment and the date.
+The approval history shows who sent the page for approval and who approved or rejected it, with their comments and the dates.
 
 + While a page waits for approval, the approver clicks HISTORY in the approval dialog.
-+ After a page is published, open the version history and click the history icon next to the published version. It shows the approval of that version, including rejected and cancelled approvals since the previous published version. For more information, see :doc:`Version history </pages/version-history/index>`.
++ After a page is published, open the version history and click the history icon next to the published version to see how that version was approved. For more information, see :doc:`Version history </pages/version-history/index>`.
