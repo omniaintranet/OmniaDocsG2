@@ -1,3 +1,30 @@
+Release 7.12
+============
+
+Release 7.12.9
+--------------------------------------
+
+- Fixed missing notifications in Multiple Query tabs when an item has no value for a filtered user property.
+- Fixed notifications targeting where "Current user" was used.
+
+Release 7.12.8
+--------------------------------------
+
+- Fixed notifications for multiple likes or reactions showing "{1}" instead of the number of other people who reacted.
+- Fixed tabs migrated to Multiple Query tabs sending notifications and showing pages in the wrong language when filtered by Variation = [Current user]. The sign-off "Hide finished requests" filter also works again on these tabs.
+
+Release 7.12.5
+--------------------------------------
+
+- Fixed top comment likes in My Feed not showing when a commenter was removed. Removed users are now also deleted from the notification targeting index.
+
+Release 7.12.4
+--------------------------------------
+
+- Compatibility fixes
+- Notification updates for Community apps
+- Improvements to the image rendering in the details view
+
 Release 7.11
 ============
 
