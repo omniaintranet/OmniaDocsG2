@@ -1,122 +1,48 @@
 Setup Omnia in Microsoft Teams
 ===============================
 
-Here's how to setup Omnia in Microsoft Teams.
+To use Omnia in Microsoft Teams, you add Omnia to Teams as an app. Omnia builds the app package for you in the Teams App Generator. You then upload the package to Teams and, if you want to, install it for all users.
 
-**Note!** App Studio, used in this instruction is being deprecated. You should now use Developer Portal instead. There are some smaller differences but you should still be able to use this instruction as a guideline.
+The app package that Omnia builds contains:
 
-**Also Note!** There's now a much simpler way for a basic setup in Teams. See this page for more information: :doc:`Teams App Generator </admin-settings/tenant-settings/system/microsoft-365/teams-appgenerator-612/index>`
++ A personal tab that opens your Omnia home page in Teams. Users are signed in to Omnia with their Teams account, and the tenant header is hidden.
++ The Omnia teamwork tab, which can be added to channels in teams.
++ Omnia's icons and Omnia as the developer of the app.
 
-1. Add the App Studio (Developer Portal) app to Microsoft Teams.
+The Teams App Generator is available when Omnia runs on Microsoft 365, not on-premises.
 
-.. image:: app-studio-new2.jpg
+Build the app package
+**********************
+You need to be a Tenant Administrator in Omnia.
 
-2. Open App Studio (Developer Portal) and select "Manifest editor", and then "Create a new app", or "Apps" and "Create new app". In Developer portal, select "Apps" and "Create new app".
+1. In Omnia Admin, select **System**, then **Microsoft 365**, then **Teams App Generator**.
+2. On the **Generate Omnia app** tab, check or fill in these fields. All four are required.
 
-.. image:: create-new-app-new.jpg
+   + **Name**: the app's name in Teams, up to 30 characters. Omnia fills in the tenant's title.
+   + **Short description**: up to 80 characters. Omnia fills in "Brings your Omnia intranet to Microsoft Teams".
+   + **Full description**: up to 4000 characters.
+   + **Home Url**: the Omnia page that the app opens. Omnia fills in the tenant's home URL from the tenant's general settings: its **Teams Url** when one is set, otherwise its **Default Url**.
 
-3. Enter Short name and Full name for the app (can not be the same).
+3. Select **Generate**.
 
-.. image:: app-name-new2.jpg
+The app package is downloaded as a zip file named after the app.
 
-4. Click "Generate" to generate an App ID (GUID) for the app, if needed. In App Studio, most likely the App ID will be generated automatically.
+To use your own icons or change other app details, import the zip file in Microsoft's Teams Developer Portal, make the changes there and download the app again. See `Teams Developer Portal <https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/teams-developer-portal>`_ in Microsoft's documentation.
 
-.. image:: generate-new2.jpg
+Update an app you already have
+*******************************
+If you already have a Teams app for Omnia, for example one that was made by hand, the Teams App Generator can add what Omnia needs to it.
 
-5. Add Package Name and Version.
+1. In **Teams App Generator**, select the **Update existing app** tab.
+2. Drop the app's zip file in the upload area, or select **Browse** and choose it.
+3. Select **Generate**.
 
-Package Name can be anything, but best practice is to use the reverse URL for Omnia. Version number should follow a logic – possibly let it follow Omnia version number.
+Omnia adds its single sign-on settings, its domains and the Omnia teamwork tab, sets the app's personal tabs that open Omnia to sign users in with their Teams account, and raises the app's version number. The updated zip file is downloaded.
 
-6. Enter both a Short description and a Full description. 
+Upload the app to Teams
+************************
+These steps are done in Microsoft Teams and the Teams admin center. Follow Microsoft's documentation for them:
 
-.. image:: descriptions-new2.jpg
-
-7. Add Developer information and Partner Information.
-
-Developer information - here it may be up to the customer what they want. The information is displayed under About information app. 
-
-Partner Information is optional, but here Precio Fishbone's Microsoft Partner ID can be inserted.
-
-.. image:: partner-info-new2.jpg
-
-8. If necessary, insert the Privacy statement url and Terms of use.
-
-.. image:: privacy-new2.jpg
-
-9. Two different icons are needed. 192x192 appears in the information about the app, and 32x32 is used as an app icon on the left side of Teams. 
-
-.. image:: branding-new2-frame.jpg
-
-10. Select "Full Screen Mode" for display without a header bar. 
-
-.. image:: screen-mode-new2.jpg
-
-11. Under Capabilities, click "Tabs", and then "Add" under Add a personal tab. 
-
-.. image:: capabilites-new2.jpg
-
-12. Add the following information:
-
-.. image:: personal-tab-new2.jpg
-
-+ **Name**: Tab name.
-+ **Entity ID**: unique ID without spaces.
-+ **Content URL**: Omnia URL including any parameters for displaying top navigation and mega menu. Example: https://preciodemo.omniacloud.net/en-us/home?inTeamsSSO=true&tenantheader=false&bpheader=true
-+ **Website URL**: Parameter home page URL. Example: https://preciodemo.omniacloud.net/en-us/home (Might leave out the language code depending on your needs).
-
-13. Save when you're done.
-
-14. Select "Domains and permissions". 
-
-.. image:: domains-new2.jpg
-
-15. To find Omnia's Application ID in Azure AD/Entra ID, sign in to https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview
-16. Click "Enterprise applications".
-17. Search for Omnia and find the right app that points to https://auth.omniacloud.net.
-
-.. image:: points-new2.jpg
-
-18. Copy Application ID from properties. 
-
-.. image:: application-id-new2.jpg
-
-19. Go back to Domains and permissions and insert the copied Azure AD/Entra ID App ID and Single-Sign-On URL, format: api://<tenant>.omniacloud.net/<AAD App ID>.
-
-.. image:: app-id-new2.jpg
-
-20. Click "Download" to download the manifest. 
-21. In MS Teams, click "Apps" and then "Manage your apps".
-22. Upload the custom app to test the app.
-23. Select the downloaded manifest file.
-
-Now the app is installed in the user's personal Teams and is displayed in the Teams navigation to the left. 
-
-**Note!** If you receive a sign-in error you should contact support. Then some manual settings probably needs to be done in the Azure AD app.
- 
-Installing for all users in Teams
-***********************************
-1. In "Test and distribute", select "Download" and save the zip file which contains all resource files for the app.
-2. Open https://admin.teams.microsoft.com/dashboard. Here you have to have Micorosoft 365 admin permissions.
-3. In the navigation, click "Manage apps", and then select "Upload".
-
-.. image:: navigation2.jpg
-
-4. Now upload the file you downloaded in step 1.
-
-All users can now add the app to Teams themselves, but if you want to install it automatically and pin it for all users, complete the steps below.
-
-5. Click "Setup policies".
-
-.. image:: setup-policies-new.jpg
-
-6. Click "Global (Org-wide default)" or an alternative policy if you only want to install for selected users. 
-7. Under Pinned apps, click "Add apps" to install the app for all users and pin it to the left side of Teams. 
-8. In the app permission policy, select "Global" and search for the app. Click "Add" to add it.
-
-.. image:: add-pinned-apps-new.jpg
-
-The app is now under Pinned apps and can be moved up and down in the order.
-
-.. image:: add-pinned-apps-example.jpg
-
-It may take some time before it's available for users. If it doesn't work, check that users are members of the right Permission policy in Teams admin.
++ To try the app yourself first, upload it in Teams as a custom app: `Upload your custom app <https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload>`_.
++ To make the app available to users in your organization, a Teams administrator uploads it in the Teams admin center: `Manage custom app policies and settings <https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings>`_.
++ To install the app for all users, or for a group of users, and pin it in the Teams app bar, add it to an app setup policy: `App setup policies in Microsoft Teams <https://learn.microsoft.com/en-us/microsoftteams/teams-app-setup-policies>`_.
