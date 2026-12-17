@@ -26,14 +26,14 @@ In this example, three page collections has been added in the publishing app, be
 + **Create page dialog**: You can set the title for the dialog displayed when an editor has selected to create a new page. If you leave this field blank, the dialog title will be "Create new page".
 + **Show URL**: If the URL for the new page should be shown for the editor when creating a page, select this option. The URL can then be edited.
 + **Show properties**: If available page properties should be shown for the editor when creating a page, select this option. The properties can then be edited in that stage. Page properties can always be edited after the page has been created.
-+ **Auto publish**: This is a setting probably most relevant for communities, but can of course be used for any types of pages. If this option is selected a new page is always published automatically. It's only applicable when a new page is created, not when it's updated. Note: Auto publish can not be used if publishing approval is used.
++ **Auto publish**: This is a setting probably most relevant for communities, but can of course be used for any types of pages. If this option is selected a new page is always published automatically. It's only applicable when a new page is created, not when it's updated. Note: When publishing approval is turned on, auto publish is turned off and can't be selected.
 + **Page types**: Select which of the page types that should be available for an editor to select when creating a page in this page collection. It can be local page types or tenant page types. Tenant page types are indicated by the text "(Tenant)". For more information, see this page: :doc:`Tenant page types </admin-settings/tenant-settings/webcontent-managament/page-types/index>`. 
 + **Publishing policies**: Prompts set up under "AI features" in Omnia admin can be available for page authors to use, to let AI review a page before publishing. 
 + **Automatic page creation**: A copy of a page can be published automatically to another page collection or another tenant, when certain rules are met. For more information, see this page: :doc:`Automatic page creation </pages/automatic-page-creation/index>`
 + **Promotion channels**: You can configure promotion channels to send teasers to Microsoft Teams, Viva Engage, and via Email - for example to use in a publishing campaign. For details, see below.
 + **Viva Engage integration**: A Viva integration can be set up here. See below for details.
 + **Taxonomy connection**: When this option is activated, it's possible to connect the page collection to a taxonomy. Whenever a page is created in the page collection, a term will be created in the connected taxonomy and the page will automatically be tagged with the newly created term. This can, for example, be useful in different rollups. For more information, see below.
-+ **Publishing approval**: (Called juast Approval in in Omnia 7.10 and earlier). If approval should be needed for publication of pages (new pages and updates), enable this. If not enabled, editors can publish directly. In Omnia 7.12 and later, several more options for approval are available. See more info about approval settings below.
++ **Publishing approval**: (Called just Approval in Omnia 7.10 and earlier). If approval should be needed for publication of pages (new pages and updates), enable this. If not enabled, editors can publish directly. In Omnia 7.12 and later, several more options for approval are available. See more info about approval settings below. For how approval works for authors and approvers, see :doc:`Approve pages </pages/page-approval/index>`.
 + **Deletion approval**: Works the same and has almost the same settings as publishing approval, but for page deletion. An important difference is that multistep approval is not availble for deletion approval for a page. For more information, see below.
 + **Activities**: For a community, activity tracking can be activated. See the heading *Settings for activity points* on this page, for more information: :doc:`Setting up a community </using-communities/settings/index>` 
 + **Notifications**: (Available in Omnia versions before 7.11). This setting defines when a notification that a page is new should be shown for users, for example in the notification panel.Per default it's only when the page is created, not when it's updated. If this option is activated the page is considered to be new every time it's updated and a new version is published. 
@@ -127,19 +127,21 @@ When approval is activated, the following settings are available (image from Omn
 
 .. image:: page-collection-approval-settings-v712.png
 
-+ **Apply to authors only**: If you select this, editors never need approval, they can always publish directly. When an author publishes, approval is needed.
-+ **Apply to new pages only**: When this option is selected, only creating new pages needs approval, not when updating an existing page.
-+ **Allow approval bypass**: Available in Omnia 7.12 and later. Use this option if certain users or groups shouldn't need approval when publishing. 
-+ **Multi step approval**: Normally, when this option is not used, only one colleague can approve a page. When this option is used, a number of steps for approval can be set up, meaning several colleagues can need to approve a page. For more information, see below.
++ **Apply to authors only**: Only authors, variation authors and update-only authors must send pages for approval. Editors and administrators publish directly.
++ **Apply to new pages only**: Only a page that has never been published needs approval. Once a page has been published, changes to it are published without approval.
++ **Allow approval bypass**: Available in Omnia 7.12 and later. Select the users or groups who may publish without approval; at least one is required. When they publish, Omnia asks whether to send the page for approval or bypass approval.
++ **Multi-step approval**: Normally, when this option is not used, only one colleague can approve a page. When this option is used, a number of steps for approval can be set up, meaning several colleagues can need to approve a page. For more information, see below.
+
+When both "Apply to authors only" and "Apply to new pages only" are selected, approval is needed only when an author publishes a page that has never been published.
 
 When approval is activated, you can select who can approve the creation of a page this way:
 
-+ **Anyone**: The author can select any colleague as approver when a page is published. See below for more information.
-+ **Limited list of people**: You define the approvers using the field shown (see below). You can define one or more approvers but only one approval is needed each time, from any of the approvers.
-+ **Based on person property**: You select property from the list shown (see below).
-+ **Term driven**: Authors can select approvers from a defined list only. Available approvers depend on the properties selected for the pages. You select the term(s) here. When you have selected one or more terms you can use the cogwheel to set approvers for individual terms in the set.
++ **Anyone**: The author selects any colleague as approver when sending the page for approval. Only colleagues with an email-enabled account can be selected. See below for more information.
++ **Limited list of people**: You define the approvers using the field shown (see below). The author chooses one of them when sending the page for approval, and only that colleague can approve it. If the list has one person, that person is the approver.
++ **Based on person property**: You select a person property from the list shown (see below). The approver is the person in that property on the page. If the property holds several people, the author chooses one of them.
++ **Term driven**: You select a taxonomy property, then use the cogwheel to set approvers for individual terms. The terms the page is tagged with decide who can approve; if several approvers are found, the author chooses one. If none of the page's terms has its own approvers, the approvers set for their parent terms are used.
 
-**Note!** When "Multi step approval" is activated, the list of who can approve is not available here, instead, it's available when setting up multi step approval, see below.
+**Note!** When "Multi-step approval" is activated, the list of who can approve is not available here, instead, it's available when setting up multi step approval, see below.
 
 When "Anyone" is selected the following is shown when an editor sends the page for approval:
 
@@ -223,7 +225,7 @@ Publish notifications
 Two options are available here:
 
 + **Update notification panel on re-publish**: Default setting: a notification is shown in the notification panel when a new page is created, but not when it's updated. If you activate this option, a notification is shown when publishing changes as well. This is the same option that was just called "Notifications" in earlier Omnia versions.
-+ **Enable silent publish**: Available in Omnia 7.10 and later. Select this option if it should be possible to publish small changes to a page without any notifications created, not even for variations. If publishing approval is activated, publishing still has to be approved. 
++ **Enable silent publish**: Available in Omnia 7.10 and later. Select this option if it should be possible to publish small changes to a page without any notifications created, not even for variations. This option can't be combined with publishing approval: when approval is turned on, silent publish is turned off and can't be selected. 
 
 **Note!** Silent publishing is available when the page is updated, not when it's published the first time. Also note that the combination of disabling the setting “Update notification panel on re-publish” and enabling the setting “Enable silent publish” only makes sense if variations are used within the publishing app.
 
