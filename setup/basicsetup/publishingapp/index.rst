@@ -21,8 +21,16 @@
 11. Click on "Publishing" on the business profile in the left-hand navigation and open the "Templates" tab.
 12. Click "Add template", select the type "Omnia publishing app", give the template a title and save it.
 13. On the "Features" tab of the template, turn on "Navigation bar" and "Publishing app infrastructure", and click "Save".
+
+.. image:: publishingapp-template-features-712.png
+   :alt: The Features tab of a publishing app template, with "Publishing app infrastructure" and "Navigation bar" turned on.
+
 14. Open the "Directory" tab.
 15. Click "Create new" and create a publishing app from the new template.
+
+.. image:: publishingapp-create-app-712.png
+   :alt: The Information step of the wizard that creates a publishing app, after the template is selected.
+
 16. Browse to the newly created publishing app.
 17. Open the editor and create a page collection named "Start" with the "+" button in the "Page collections" panel.
 
