@@ -1,9 +1,9 @@
 Switch to site selected
 ==================================
 
-This guidance is for existing Omnia implementations. New implementations already use Sites Selected mode by default.
+This guidance is for existing Omnia implementations. To see whether a tenant still needs the switch, open the tenant's Features page: if the feature **Legacy app permissions**, in the category **System**, is activated, Omnia still has full control of all SharePoint sites. New implementations do not have this feature activated: they already give Omnia access only to selected sites.
 
-The recommended standard is to grant Omnia app access only to selected site collections. 
+The recommended standard is to grant Omnia app access only to selected site collections.
 
 If you're on an existing implementation of Omnia, you can switch to site selected this way:
 
@@ -24,8 +24,10 @@ If you're on an existing implementation of Omnia, you can switch to site selecte
    + **Apps:** activate the feature **Site Selected Permissions** on each app whose site has Omnia functionality: publishing apps, communities, sites with controlled document libraries, sites with process management authoring, and the document management archive site. The feature is on the app's Features page, in the category **System**. See :doc:`App settings </admin-settings/app-settings/index>`. You also need to be an app administrator of the app. If Omnia cannot get access to the site, the feature is not activated and an error is shown.
    + **The default context site:** in Omnia admin, under **System**, **Default SharePoint Context Url**, Omnia sets up its access to the site when the address is changed. You must be a site collection administrator of that site. If the address stays the same, use **Site access setup script**, under **System**, **Microsoft 365**, to get a script that gives Omnia access to the site.
 
-4. Confirm key Omnia functionality works on all affected sites before disabling legacy permissions.
+4. Confirm key Omnia functionality works on all affected sites before you deactivate **Legacy app permissions** in step 5. When you activate **Site Selected Permissions** on an app after steps 1 and 2, the feature is activated only once Omnia has set up its access to the app's site. If the feature was already activated on an app before steps 1 and 2, select **Reactivate** on it, so that Omnia sets up its access to that site too.
 5. Deactivate the feature **Legacy app permissions**. It is on the tenant's Features page, in the category **System**, and you need to be a tenant administrator. See :doc:`Features (Tenant) </admin-settings/tenant-settings/features-tenant-7/index>`. If the tenant feature **App-only read access to SharePoint termstore for Omnia users** is not active, the user synchronization then stops filling user properties that use a term set, and no longer offers them in its property mappings. Activate that feature first if you use such properties.
-6. In Omnia Admin, open the Azure AD permissions page and copy the consent link.
-7. Open the link and complete admin consent.
+6. Deactivating the feature removes the permissions that no other active feature needs from the permissions Omnia requests. If Omnia then asks you to consent once more to completely remove the requested permission, in Omnia admin, under **System**, open **Azure AD Permissions** and select **Consent link**. See :doc:`Entra ID permissions </admin-settings/tenant-settings/system/azure-ad-permissions/index>`.
+7. Select **Consent**, or **Copy to clipboard** to copy the link, and complete the admin consent.
+
+To go back to the earlier setup, open the tenant's Features page and find **Legacy app permissions**, in the category **System**. If it shows **Request consent**, select it, then select **View** and **Consent** and complete the admin consent; then select **Activate**. Otherwise, select **Activate**. The access that Omnia has set up to each site stays in place.
 
