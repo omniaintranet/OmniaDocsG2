@@ -1,67 +1,92 @@
 Approve pages
 ===========================================
 
-This page describes approval of pages in a single step, by one approver, that has been available to set up in Omnia for quite a while. It's still available the same way as before, but a multi-step aporoval functionality is also availble, that can be configured in many different ways.
+Omnia can be set up so that someone must approve a page before it's published: a new page, or changes to a page. Approval is set up per page collection, by a page collection administrator. This page describes approval in a single step, by one approver. For approval in several steps, see :doc:`Using multi-step approval </pages/page-approval/using-multi-step-approval/index>`.
 
-The multi-step option is described on this page: :doc:`Using multi-step approval </pages/page-approval/using-multi-step-approval/index>`
+What the settings mean, for example who must send pages for approval and who can approve, is described here: :doc:`Page collection settings </pages/page-collections/page-collection-settings/index>`.
 
-Omnia can be set up for approval of pages, meaning someone must approve publication of a new page or edits to a page. Approval is set up on page collection level (meaning you have to be page collection administrator to do that).
-
-The label for the publish button will indicate if approval is required or not. If approval is not set up, the label will simply be PUBLISH:
+The label for the publish button shows whether approval is required. If approval is not required, the label is "Publish":
 
 .. image:: publish-button-publish.png
+   :alt: The Publish button in the page editor.
 
-If approval is required the label for the button is instead "Send for approval":
+If approval is required, the label is "Send for Approval":
 
 .. image:: send-for-approval-button-send.png
+   :alt: The Send for Approval button in the page editor.
 
 Setting up approval
 *********************
 Do the following to set up approval:
 
-1. Go to the page collection settings in question (see the sections about settings for approval on this page: :doc:`Page collection settings </pages/page-collections/page-collection-settings/index>`. 
+1. Go to the page collection settings in question (see :doc:`Page collection settings </pages/page-collections/page-collection-settings/index>`).
 2. Select SETTINGS.
-3. Select "Enable approval" and choose how approval will be executed.
+3. Under "Approval", select "Enable Approval" and choose how approval will be executed.
 
-**Important note**: In 7.12 and later, there's more options when settings up approval. For example: some users or groups may be allowed to bypass approval, even if approval generally is actiavted. See link above.
+In Omnia 7.12 and later, some users or groups can be allowed to bypass approval. See "Publishing without approval" below.
 
 Sending for approval
 *********************
-When an editor has created a new page or edited a page, these are the simple steps to send for approval:
+When an author has created a new page or edited a page, these are the steps to send it for approval:
 
-1. Click "Send for approval".
-2. Add a comment about what has been done, if needed.
+1. Click "Send for Approval".
+2. Select the approver, if Omnia does not already show one. Depending on the settings, you can select any colleague, choose from a list, or the approver is set for you.
+3. Add a comment about what has been done. A comment is required.
 
 .. image:: send-approval-comments-new2.png
+   :alt: The Send for Approval dialog with the Approver and Comment fields.
 
-3. Click ¨SEND.
+4. Click SEND.
 
-An Email is now sent to the approver(s) and the request is also placed in the Pending approval list.
+The approver now gets an email, and the page is added to the approver's "Pending Approval" report. For a user to be able to receive emails, the account must be email enabled.
 
-**General note**: For a user to be able to receive Emails, the acccount must be email enabled.
+While the page waits for approval:
+
++ Nobody can edit the page. To make more changes, cancel the approval first (see below).
++ If the page collection uses scheduling and the page has a publishing date in the future, the page is published at that date once it's approved. If you must send pages for approval, "Schedule" is not offered: set the date and send the page for approval.
 
 Approve or reject
 *******************
-An approver uses this list, found under "Reports" in the navigation tree, when editing pages to approve or reject a page approval:
+An approver finds the pages that wait for their approval in the "Pending Approval" report, under "Reports" in the navigation tree:
 
 .. image:: pending-approval-list-new.png
+   :alt: The Pending Approval report with one page waiting for approval.
 
-To approve or reject publication of a page, do the following:
+To approve or reject a page, do the following:
 
-1. Click the link in the "Title" column, to go to the page.
-2. Check the new page for edits and decide what to do:
+1. Click the link in the "Title" column to go to the page. The approver can read the draft, but not edit it.
+2. Click "Approval" and check the changes.
 
 .. image:: approva-approve-reject-new2.png
+   :alt: The approval dialog with the Comment field and the Reject and Approve buttons.
 
-3. If you click APPROVE the page is published. 
+3. Add a comment. A comment is required for both Approve and Reject.
+4. Click APPROVE or REJECT.
 
-If you click REJECT the page is not published and you add a message to the editor:
+If you approve, the page is published, or at its scheduled date if it has one. The colleague who sent the page for approval gets an email.
 
-.. image:: aproval-reject-new.png
+If you reject, the page is not published, and the colleague who sent it for approval gets an email with your comment. The page stays a draft. The author can make the changes you asked for and send the page for approval again.
 
-4. Click SEND to send the message to the editor.
+Cancel an approval
+*******************
+"Cancel Approval" stops the approval and removes the page from the "Pending Approval" report. The page stays a draft, and it can be edited and sent for approval again.
 
-When the editor has done the changes you have pointed out, the editor sends the page for approval once more the same way.
+These colleagues can cancel an approval: the colleague who sent the page for approval, page collection administrators and publishing app administrators. An administrator can use it when the approver is away, so that the page does not have to wait.
 
-The option CANCEL APPROVAL cancels the approval process and removes the page from the Pending approval list.
+Publishing without approval
+****************************
+In Omnia 7.12 and later, a page collection can allow some users or groups to bypass approval. For them, the button reads "Publish" (or "Schedule"). When they click it, Omnia asks "What do you want to do?":
 
++ **Approval**: send the page to an approver as usual.
++ **Bypass Approval**: publish the page without approval.
+
+Notifications
+**************
+Approval notifications are sent by email only. There are no reminders: if the approver does not act, the page waits until it's approved, rejected or cancelled.
+
+Approval history
+*****************
+The approval history shows each action, who did it, the comment and the date.
+
++ While a page waits for approval, the approver clicks HISTORY in the approval dialog.
++ After a page is published, open the version history and click the history icon next to the published version. It shows the approval of that version, including rejected and cancelled approvals since the previous published version. For more information, see :doc:`Version history </pages/version-history/index>`.
