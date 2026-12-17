@@ -3,6 +3,12 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+16 December 2026
+----------------
+
+* `Switch to site selected <https://omnia-docs-g2.readthedocs.io/en/latest/switch-site-selected/index.html>`__ — **Updated guidance**
+  Expanded steps for switching to site selected with detailed guidance on feature versions, consent requirements, and access setup for apps and the default context site.
+
 15 December 2026
 ----------------
 
@@ -944,54 +950,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Settings (workspace) in Omnia 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/workspace-settings-settings-712/index.html>`__ — **New page**
   New page documenting workspace settings for Omnia 7.12 and later, covering Chrome, Header, and Navigation bar configuration options with references to earlier versions.
-
-18 September 2026
------------------
-
-* `About Matomo event tracking <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/about-matomo-event-tracking/index.html>`__ — **Added information**
-  Added prerequisite information specifying that the Analytics for SPFx feature must be activated to track SharePoint pages.
-
-* `Block gallery <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/block-gallery/index.html>`__ — **Correction**
-  Removed outdated version constraint from block gallery introduction, indicating feature availability is no longer limited to Omnia 7.9 and later.
-
-* `Editing text with the RTF editor <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/rtf-editor/index.html>`__ — **Updated guidance**
-  Added instructions for marking words and phrases to exclude from machine translation in Omnia 7.12 and later.
-
-* `Enterprise properties <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/properties/enterprise-properties/index.html>`__ — **Added information**
-  Added a pointer to the Microsoft Search connectors page for the search paths and template mappings needed for external items.
-
-* `Event participant counter <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/blocks-event-management/event-participant-counter/index.html>`__ — **Added information**
-  Added version-specific guidance and new setting option to hide registered participant counts from readers.
-
-* `Event participant counter in Omnia 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/blocks-event-management/participant-counter-712/index.html>`__ — **New page**
-  Added documentation for the Event participant counter block settings in Omnia 7.12.
-
-* `Event participant list <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/blocks-event-management/event-participant-list/index.html>`__ — **Updated screenshots**
-  Updated settings screenshot for Omnia 7.12 and removed an outdated user example image.
-
-* `Features (Tenant) <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/features-tenant-7/index.html>`__ — **Added information**
-  Added a pointer in the Integration section to the Microsoft Search connectors page for setup instructions for that feature.
-
-* `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **Added information**
-  Added activation instructions for SharePoint font feature and new documentation section for Matomo activity tracking with configuration examples.
-
-* `Microsoft Search connectors <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/search/microsoft-search-connectors/index.html>`__ — **New page**
-  Added a guide for showing Microsoft 365 Copilot connector items in Omnia Search, covering Graph checks, setup, a template limitation and troubleshooting.
-
-* `Omnia 7 release notes <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.0/versions.html>`__ — **Added information**
-  Added release notes for version 7.11.28, listing fixes and improvements to Rich Text Editor, rollups, Properties block, Digital Signage and approval workflow emails.
-
-* `Page collection settings <https://omnia-docs-g2.readthedocs.io/en/latest/pages/page-collections/page-collection-settings/index.html>`__ — **Added information**
-  Added clarification that Auto publish cannot be used with publishing approval and specified the two settings contained in Publish notifications.
-
-* `Page rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/page-rollup/index.html>`__ — **Updated guidance**
-  Added security guidance warning that AI insights cached with non-Every load refresh schedules are not security trimmed.
-
-* `RTF editor settings <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/settings/rtf-editor/index.html>`__ — **Added information**
-  Added information about the new "No translation" option in Omnia 7.12 and later for selecting words to exclude from machine translation.
-
-* `Settings <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/settings/index.html>`__ — **Updated screenshots**
-  Updated the screenshot image displaying Omnia 7.12 tenant settings options.
-
-* `Webparts <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/system/microsoft-365/system-webparts/index.html>`__ — **Updated guidance**
-  Clarified that only many of the Omnia blocks are available as webparts, not all of them.
