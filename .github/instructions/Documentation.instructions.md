@@ -74,6 +74,7 @@ When analyzing Omnia platform features, especially those involving user interfac
   - `src/managementsystem/*/app/fx/constants.ts`
   - `src/workplace/*/app/fx/models/Constants.ts`
   - `src/*/Omnia.*.Web.Client*/app/fx/constants.ts`
+- Of the client projects, only the `*.Web.Client.Legacy` ones are in use. Take what the user interface shows (labels, settings panels, behaviour) from them, not from a `*.Web.Client` project without `.Legacy`.
 - Look for `BuiltInActionButtonHandlers`, `BuiltInHandlers`, or similar collections
 - Compare server-side vs client-side definitions for completeness
 

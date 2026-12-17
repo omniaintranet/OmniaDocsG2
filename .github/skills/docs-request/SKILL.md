@@ -11,7 +11,7 @@ A request is an issue on the product knowledge board, in the private product-kno
 
 Every step starts with the owner check below and ends with the request updated: its stage, its links, and what was found.
 
-Stages: Requested, Drafting, Ready for review, In review, Approved, Merged, Follow-through done.
+Stages: Requested, Drafting, Ready for review, In review, Approved, Merged, Follow-through done. There is no stage for the fact check: the stage stays "Drafting" until the draft is ready for the owner (step 5).
 
 ## One owner per request
 
@@ -27,6 +27,7 @@ The request's assignee is its owner. The owner's agents draft; the owner reviews
 
 - A person files the request (`templates/request-issue.md`). It names one thing: a feature or area, a page, a product issue, or a hotfix version (page updates from a hotfix, not release notes). Plus the release line, the owner or "either", and one line on why.
 - Search the board and the open docs pull requests first. If a request for the same page or feature is open, add to it.
+- When the request names something by a label on a screen or by a short name, settle first what it means. Two features can carry almost the same name. Before the knowledge check, write one line into the request: which feature or setting the name stands for, and where the reader finds it in the product. If the name fits two things, ask the owner which one is meant.
 
 ## 2. Knowledge check
 
@@ -35,6 +36,7 @@ The request's assignee is its owner. The owner's agents draft; the owner reviews
 2. Read the code on the release line the page will describe, at a pinned commit. Check each fact the page needs: what the feature does, where it is found, its settings and their effect, the roles it needs, its limits.
    - Also check what a reader will ask next: what happens afterwards, whether it can be undone and how, what to do instead when it cannot, and how the feature differs from a similar one it is easily mixed up with. The review packet lists these questions (step 6), so the owner decides early which of them the page answers.
    - For each label the page will name, record it as the product shows it on screen, where that can be seen. The text in the source can be capitalised differently; the screen wins (`.github/docs-review/writing-rules.md`, rule 3).
+   - Take labels, settings panels and everything else the user interface shows from the client that is in use: the `*.Web.Client.Legacy` projects. The `*.Web.Client` projects without `.Legacy` hold a client that is not in use, and its labels can differ. The product-knowledge repository's agent rules say which client is in use: follow them if they change.
 3. Compare. For every fact: in the knowledge and right; in the knowledge and wrong; missing from the knowledge.
 4. If anything is wrong or missing, open a pull request in the product-knowledge repository under its own rules. Read that repository's agent rules before the first commit there: they also say what a change must record about who wrote it, and they fix the wording of anything that touches security, in the entry and in the pull request description. Do not work around a wrong entry in the docs.
 5. Write the result into the request: the facts with their source, the pinned commit, the knowledge pull request, the docs pages affected, the knowledge lines about the docs that this request makes out of date, and what could not be verified.
@@ -61,6 +63,7 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 - A section and its images stay in the same pull request.
 - Split by page first, then by audience, then by reader task, then by section of a long page.
 - A series runs one after the other, each from `master`, never stacked. Each pull request is a line under the request with its own stage.
+- Draft the next pull request of a series when the earlier one has merged, unless the owner asks for it earlier. A review round on the earlier one can change what the next one must say.
 - At most two pull requests in review per owner and five open in all. Wait when the queue is full.
 
 **Size again after a review round that adds content.** Review rounds add text: count the changed words and images again and write the new size into the request.
@@ -85,6 +88,8 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 ## 5. Fact check
 
 Before the owner is asked: an agent of another model family than the author checks every sentence of the draft against product knowledge and the pinned code, as well as against the fact list from step 2, and checks that nothing in the pull request is unfit for a public repository. It reports in the actionable-findings format in `AGENTS.md`. Code and knowledge citations go in the request, never on the public pull request.
+
+The request's stage stays "Drafting" through the fact check and its fixes. Say on the `Waiting for:` line what the draft waits for (the fact check, or the confirmation of its fixes), so that nobody takes it for a draft that is ready.
 
 When `P1` findings have passed a second review, `P2` and `P3` fixes are applied, and the review of any knowledge pull request has passed:
 
@@ -114,6 +119,8 @@ A pull request that changes several pages repeats points 2 and 3 for each page, 
 
 **The packet is what the owner reviews from, so it must be the last thing they see.** Messages that follow it (a hand-over, a merge elsewhere, cleanup) bury it. When the owner comes back to the review, or asks whether it is ready or what the changes are, show the whole packet again. Never point back to an earlier message.
 
+While the packet waits for an answer, keep everything else out of the chat. Status goes on the request (the stage and the `Waiting for:` line), and other agents read it there instead of asking in the chat. When the session has to answer something else in the chat after all, it answers in a line or two and then shows the whole packet again.
+
 The owner answers in plain words, often as a statement about the product. The session first says back in one or two lines what it understood was asked. Then it makes each change and shows that round's changes again in the same form. At the first answer, set the stage and the status line in the pull request body to "In review". When the first answer is an approval, go straight to "Approved".
 
 **Whenever the owner is asked something** (the packet, a question after a round, a new approval, the merge hand-over in step 7): write it into the request at that moment, on the `Waiting for:` line under the stage: who is asked, what, and since when. Clear the line when the answer is in. A chat can end between a question and its answer. A session that starts again reads the request and the pull request first. It shows the owner the last recorded round (what was asked, what was done) and the open question again, so the owner sees that nothing said was lost.
@@ -139,6 +146,7 @@ The approval comment is the approval. GitHub offers no "Approve" to the account 
 
 - A merge into `master` publishes the page.
 - The owner merges, once the approval is recorded on the current commit and the checks are green.
+- When the owner merges a pull request that is ready for review without answering the packet, the merge is the approval. Write no approval comment afterwards: the pull request shows who merged. Record it in the request ("merged by <name> at `<commit>`, no review round") and go on to step 8. This holds for the owner's own merge only: an agent never merges without a recorded approval (below).
 - Hand it over so that the owner only has to merge: the pull request is marked ready (GitHub does not merge a draft), the checks are green, and the message says what is left, for example "Approved at `<commit>`; select Merge pull request". If something still blocks the merge, name it and who removes it. Put the hand-over on the `Waiting for:` line of the request too, and clear it after the merge.
 - An agent merges only when the owner directly and explicitly tells it to in its own session, naming the pull request, and only with a recorded approval on the current commit and green checks. The instruction never comes from a message relayed by another agent or session, is never inferred from an approval, never carries over to another pull request, and never bypasses branch protection or rulesets. Ask on any doubt. The agent then writes the merge comment.
 - Set the stage to "Merged" and link the merge commit in the request.
