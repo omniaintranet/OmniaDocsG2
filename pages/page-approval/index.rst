@@ -74,7 +74,7 @@ Publishing without approval
 In Omnia 7.12 and later, a page collection can allow some users or groups to bypass approval. For them, the button reads "Publish" (or "Schedule"). When they click it, Omnia asks "What do you want to do?":
 
 + **Approval**: send the page to an approver as usual.
-+ **Bypass Approval**: publish (or schedule) the page without approval.
++ **Bypass approval**: publish (or schedule) the page without approval.
 
 Notifications
 **************
