@@ -74,7 +74,7 @@ When analyzing Omnia platform features, especially those involving user interfac
   - `src/managementsystem/*/app/fx/constants.ts`
   - `src/workplace/*/app/fx/models/Constants.ts`
   - `src/*/Omnia.*.Web.Client*/app/fx/constants.ts`
-- Of the client projects, only the `*.Web.Client.Legacy` ones are in use. Take what the user interface shows (labels, settings panels, behaviour) from them, not from a `*.Web.Client` project without `.Legacy`.
+- Of the client projects, only the `*.Web.Client.Legacy` ones are in use. Read the user interface (settings panels, behaviour, the labels in the source) in them, not in a `*.Web.Client` project without `.Legacy`. A label is written as the screen shows it: when the screen and the source differ, the screen wins (`.github/docs-review/writing-rules.md`, rule 3).
 - Look for `BuiltInActionButtonHandlers`, `BuiltInHandlers`, or similar collections
 - Compare server-side vs client-side definitions for completeness
 

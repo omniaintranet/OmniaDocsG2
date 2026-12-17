@@ -38,6 +38,7 @@ The agent adds these sections as the work goes on:
 - The request is about: <the feature or setting it names, and where the reader finds it in the product>   <!-- written first, when the request names something by a screen label or a short name -->
 - Knowledge at <commit>; code at <release line> <commit>.
 - Facts: <fact> — <knowledge entry | code reference> — <in the knowledge and right | wrong | missing>
+- Docs pages that already cover it: <paths, sub-pages included, or "none">   <!-- found by searching the docs repository, before the size is set -->
 - Knowledge pull request: <link, or "not needed">
 - Not verified: <list, or "none">
 

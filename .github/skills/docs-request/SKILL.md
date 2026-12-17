@@ -35,11 +35,12 @@ The request's assignee is its owner. The owner's agents draft; the owner reviews
    - Note every line in an entry that says the docs lack something or say it wrongly. When this request puts that right, the line is out of date once the page is merged: list it in the result (point 5), so the update after the merge is planned from the start (step 8).
 2. Read the code on the release line the page will describe, at a pinned commit. Check each fact the page needs: what the feature does, where it is found, its settings and their effect, the roles it needs, its limits.
    - Also check what a reader will ask next: what happens afterwards, whether it can be undone and how, what to do instead when it cannot, and how the feature differs from a similar one it is easily mixed up with. The review packet lists these questions (step 6), so the owner decides early which of them the page answers.
-   - For each label the page will name, record it as the product shows it on screen, where that can be seen. The text in the source can be capitalised differently; the screen wins (`.github/docs-review/writing-rules.md`, rule 3).
-   - Take labels, settings panels and everything else the user interface shows from the client that is in use: the `*.Web.Client.Legacy` projects. The `*.Web.Client` projects without `.Legacy` hold a client that is not in use, and its labels can differ. The product-knowledge repository's agent rules say which client is in use: follow them if they change.
+   - For each label the page will name, record it as the product shows it on screen, where that can be seen. The screen decides (`.github/docs-review/writing-rules.md`, rule 3): it can show other words than the source, not only another capitalisation. The text in the source is the check. When the two differ, write what the screen shows and put both wordings in the review packet, so that the owner confirms the label (step 6). A label that could not be seen on screen is taken from the source and listed in the packet as not seen.
+   - Read the user interface in the code of the client that is in use: the `*.Web.Client.Legacy` projects. That holds for settings panels, behaviour and the labels in the source. The `*.Web.Client` projects without `.Legacy` hold a client that is not in use, and its labels can differ. The product-knowledge repository's agent rules say which client is in use: follow them if they change.
 3. Compare. For every fact: in the knowledge and right; in the knowledge and wrong; missing from the knowledge.
 4. If anything is wrong or missing, open a pull request in the product-knowledge repository under its own rules. Read that repository's agent rules before the first commit there: they also say what a change must record about who wrote it, and they fix the wording of anything that touches security, in the entry and in the pull request description. Do not work around a wrong entry in the docs.
 5. Write the result into the request: the facts with their source, the pinned commit, the knowledge pull request, the docs pages affected, the knowledge lines about the docs that this request makes out of date, and what could not be verified.
+   - Find the docs pages affected by searching this repository for the feature's name, its labels and its settings. Do not rely on the page the request names: a page and its sub-pages may already cover part of the feature. Read them before the size is set (step 3).
 
 The page is drafted from this list and from nothing else.
 
@@ -111,7 +112,7 @@ The pull request is the one record. A chat can be closed or lost; nothing said t
 4. **Each image,** with what it should show, the product version it was taken on, and any flagged risk that the screen differs from the documented version.
 5. **What a reader may ask next** (step 2): each question, whether the answer is verified, and whether the draft answers it. The owner chooses what goes in.
 6. **Left out,** and why. Any question to the owner.
-7. **How sure the facts are:** checked in code, checked by a second agent, tried in the product or not.
+7. **How sure the facts are:** checked in code, checked by a second agent, tried in the product or not. And the labels: seen on screen, not seen, or different from the source (step 2).
 8. **How to review:** the three or four things to check, the time it should take, and the options: approve, ask for changes in plain words, or ask for a second look.
 9. Links to the pull request, and to the rendered preview when the pull request has one. When it has none, say so: the packet shows the text.
 
