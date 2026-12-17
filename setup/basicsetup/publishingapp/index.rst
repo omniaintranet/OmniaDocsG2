@@ -18,39 +18,31 @@
 9. Repeat step 5 - 7, but select the template "News Page - Grey".
 
 10. Click on "Business Profiles" in the left-hand navigation and select the newly created Business Profile from the previous step.
-11. Click on "Provisioning Templates" on the business profile in the left-hand navigation.
-12. Create a new template based on Publishing.
-
-.. image:: publishingapptemplate.png
-
-13. Add the features "Show Business Profile Header" & "Publishing App Infrastructure" to the template.
-14. Click on "Publishing" in the left-hand navigation.
-15. Create a new Publishing App based on the newly created template.
-
-.. image:: publishingapps-addnew.png
-
+11. Click on "Publishing" on the business profile in the left-hand navigation and open the "Templates" tab.
+12. Click "Add template", select the type "Omnia publishing app", give the template a title and save it.
+13. On the "Features" tab of the template, turn on "Navigation bar" and "Publishing app infrastructure", and click "Save".
+14. Open the "Directory" tab.
+15. Click "Create new" and create a publishing app from the new template.
 16. Browse to the newly created publishing app.
-17. Open the Editor and create a new Page Collection.
+17. Open the editor and create a page collection named "Start" with the "+" button in the "Page collections" panel.
 
 .. image:: createpagecollection.png
 
 18. Select the template "Intranet - Grey" under the category "Start Pages".
-19. Go to settings and select "Web Page (Tenant)" as an available page type.
+19. Open the "Settings" tab, and under "Page types" select "Web Page (Tenant)" in "Add page type" and click "+".
 20. Publish the page collection.
 21. Create a new flat page collection for news articles.
 
 .. image:: newflatpagecollection.png
 
 22. Select the template "News Center - Grey" under the category "News Centers".
-23. Go to settings and select "News Article (Tenant)" as an available page type.
+23. Open the "Settings" tab, and under "Page types" select "News Article (Tenant)" in "Add page type" and click "+".
 24. Publish the page collection.
 
-25. Go to settings of the publishing app and set "Start" as the default page collection.
-26. Add "Page Contact" as the Contact Property and "Review Date" as the Review Date Property.
-27. Save the settings. 
+25. Click "Settings" at the bottom of the editor's navigation, open the "Advanced" tab and select "Start" as "Default page collection".
+26. Under "Reports", select "Page contact" as "Contact property" and "Review date" as "Review date property".
+27. Click "Save".
 
-28. Go to Settings > Header for the current Business Profile.
-29. Save the Start page collection as the mega menu.
-
-.. image:: bp-megamenu-setting.png
+28. Set up the mega menu of the Business Profile under "Workspace" > "Navigation bar", see :doc:`Navigation bar </admin-settings/business-group-settings/workplace/navigation-bar/index>`. To show the pages of the publishing app in the mega menu, add a "Mega menu" block to a mega menu layout, see :doc:`Mega menu </blocks/mega-menu/index>`.
+29. If the Business Profile uses the classic mega menu ("Classic action menu & mega menu" is turned on for it), go to "Workspace" > "Header" instead and open "Classic mega menu". Under "Query", click "Add filter", pick the "Start" page collection of the publishing app, and click "Save". This needs the Business Profile Administrator role.
 
