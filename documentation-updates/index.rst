@@ -3,6 +3,24 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+17 December 2026
+----------------
+
+* `4. Publishing <https://omnia-docs-g2.readthedocs.io/en/latest/setup/basicsetup/publishingapp/index.html>`__ — **Updated guidance**
+  Rewrote publishing app setup steps 11-29 with more specific UI navigation, feature configuration details, and clearer procedures for configuring page collections and mega menu.
+
+* `Approve pages <https://omnia-docs-g2.readthedocs.io/en/latest/pages/page-approval/index.html>`__ — **Updated guidance**
+  Rewrote approval procedures with clearer steps and added guidance for canceling approval, bypassing approval for authorized users, and accessing approval history.
+
+* `Page collection settings <https://omnia-docs-g2.readthedocs.io/en/latest/pages/page-collections/page-collection-settings/index.html>`__ — **Updated guidance**
+  Clarified approval settings, including which roles require approval, how to use approval bypass, and how approval interacts with other options.
+
+* `Release 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/omnia-feed/7/hotfix-releases/versions.html>`__ — **Added information**
+  Added release notes for Omnia Feed 7.12 hotfix versions addressing notifications and user targeting issues.
+
+* `Switch to site selected <https://omnia-docs-g2.readthedocs.io/en/latest/switch-site-selected/index.html>`__ — **Updated guidance**
+  Expanded instructions for switching to site selected mode with clearer procedures for checking feature status, activating permissions, and completing consent.
+
 16 December 2026
 ----------------
 

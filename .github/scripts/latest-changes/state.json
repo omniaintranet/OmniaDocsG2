@@ -651,9 +651,59 @@
     "81389050dcc84b0403f005576dfb618a07ec3c97": "2026-12-14",
     "0e78ce90d6dea73c74ec26f741f6e2fb726b372e": "2026-12-14",
     "df5fa26dd14c1985eb8cbb1d88dbb244a2172dcb": "2026-12-15",
-    "38eb368a2d9ee3d309be8cafadc87e52f712cea0": "2026-12-16"
+    "38eb368a2d9ee3d309be8cafadc87e52f712cea0": "2026-12-16",
+    "8de610dcdd38d389209efc7eddabe6d0ba90f892": "2026-12-17",
+    "27b23367cbcd4ec41d4540ee61e3949e129a9045": "2026-12-17",
+    "814c9bf45e15fd68988257718716ee0471e7c100": "2026-12-17",
+    "527da1301da8c0fde533615c860daff60daefa53": "2026-12-17",
+    "301f7e45dc485cc74ce21cbaa651745c4cf4cb16": "2026-12-17"
   },
   "entries": [
+    {
+      "date": "2026-12-17",
+      "path": "switch-site-selected/index.rst",
+      "classification": "Updated guidance",
+      "description": "Expanded instructions for switching to site selected mode with clearer procedures for checking feature status, activating permissions, and completing consent.",
+      "sources": [
+        "8de610dcdd38d389209efc7eddabe6d0ba90f892"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "path": "setup/basicsetup/publishingapp/index.rst",
+      "classification": "Updated guidance",
+      "description": "Rewrote publishing app setup steps 11-29 with more specific UI navigation, feature configuration details, and clearer procedures for configuring page collections and mega menu.",
+      "sources": [
+        "527da1301da8c0fde533615c860daff60daefa53"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "path": "release-notes/omnia-feed/7/hotfix-releases/versions.rst",
+      "classification": "Added information",
+      "description": "Added release notes for Omnia Feed 7.12 hotfix versions addressing notifications and user targeting issues.",
+      "sources": [
+        "301f7e45dc485cc74ce21cbaa651745c4cf4cb16"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "path": "pages/page-collections/page-collection-settings/index.rst",
+      "classification": "Updated guidance",
+      "description": "Clarified approval settings, including which roles require approval, how to use approval bypass, and how approval interacts with other options.",
+      "sources": [
+        "814c9bf45e15fd68988257718716ee0471e7c100"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "path": "pages/page-approval/index.rst",
+      "classification": "Updated guidance",
+      "description": "Rewrote approval procedures with clearer steps and added guidance for canceling approval, bypassing approval for authorized users, and accessing approval history.",
+      "sources": [
+        "27b23367cbcd4ec41d4540ee61e3949e129a9045"
+      ]
+    },
     {
       "date": "2026-12-16",
       "path": "switch-site-selected/index.rst",
