@@ -11,7 +11,7 @@ Assignee: the owner, or nobody when the owner is "either".
 ```markdown
 Stage: Requested   <!-- only until the board has a stage field -->
 Review: <the exact name of the chat or session that hosts the review | on the pull request>   <!-- added when the draft is ready -->
-Waiting for: <nobody | name: what is asked, since date>   <!-- kept current whenever the owner is asked something, the merge hand-over included -->
+Waiting for: <nobody | name: what is asked, since date | the fact check, or the confirmation of its fixes, since date>   <!-- kept current whenever the owner is asked something, the merge hand-over included, and while the draft is in its fact check -->
 
 ## What
 <one of: a feature or area · a docs page (path) · a product issue (link) · a hotfix version (page updates from a hotfix, not release notes)>
@@ -35,8 +35,10 @@ The agent adds these sections as the work goes on:
 
 ```markdown
 ## Knowledge check
+- The request is about: <the feature or setting it names, and where the reader finds it in the product>   <!-- written first, when the request names something by a screen label or a short name -->
 - Knowledge at <commit>; code at <release line> <commit>.
 - Facts: <fact> — <knowledge entry | code reference> — <in the knowledge and right | wrong | missing>
+- Docs pages that already cover it: <paths, sub-pages included, or "none">   <!-- found by searching the docs repository, before the size is set -->
 - Knowledge pull request: <link, or "not needed">
 - Not verified: <list, or "none">
 

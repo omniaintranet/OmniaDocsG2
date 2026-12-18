@@ -20,6 +20,7 @@ Every image in this repository is published to customers. These rules apply to a
 ## What may be changed there
 
 - **Read only by default.** Open pages, panels, dialogs and drop-downs. Leave with Cancel, Close or Esc. Never Save, Publish, Apply or Delete, and never confirm a dialog.
+- **Opening an editor is not reading.** A control that opens something for editing, such as "Open editor", can check the item out to your account and save a draft at once, before anything is typed: the item is then changed and locked for other people. Use such a control only inside the area set aside for documentation (below). When the image must show an editor, show it on a page in that area. If an editor was opened anywhere else, record it on the ledger and tell a maintainer; undo it only with their approval.
 - **A state that must be shown** (a filled-in setting, a page, an item) is set up only inside the area that environment has set aside for documentation, and only where your setup's instructions allow it.
 - Everything created is given a realistic name that fits the demo environment, never "test" or an agent label, so that it can be shown. It is listed on a ledger so that it can be retaken or removed.
 - Demo items that exist only for the whole environment, such as targeting personas, may be created where your setup's instructions explicitly allow it. They follow the rule above.
