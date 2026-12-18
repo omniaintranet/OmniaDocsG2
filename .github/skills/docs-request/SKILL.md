@@ -21,7 +21,7 @@ The documentation project is the organisation's project board for documentation 
 
 | Status | When |
 | --- | --- |
-| Backlog or Ready | The request is filed and nobody has started. A new card starts in "Backlog"; a card that is already on the project stays in its column. |
+| Backlog or Ready | The request is filed and nobody has started. Set a new card to "Backlog"; a card that is already on the project stays in its column. |
 | In progress | From the moment the request is taken: knowledge check, drafting, the fact check and its fixes. Also while the next pull request of a series is drafted. |
 | In review | A pull request of the request is ready for the owner, until it is merged. |
 | Done | The last pull request of the request has merged. |
@@ -39,7 +39,7 @@ The request's assignee is its owner. The owner's agents draft; the owner reviews
 - **Take it.** If the request names your person, or names "either" and nobody is assigned: assign your person, move the card to "In progress" (and assign it, when it is a product issue), and add one line ("Taken by <name>, <date>"). Then read the request again. If two people are assigned now, the one who came second removes themselves and stops.
 - **Hands off.** If another person is assigned, stop and say so. Go on only when your person tells you to take it over. Then reassign the request and the pull request, and add one line: who took over from whom, and when.
 - **Second look.** Asked for by name on the request; never the default. One approval is enough.
-- **Release.** If the work cannot be finished, remove the assignee, move the card back to the column it came from and say why in one line.
+- **Release.** If the work cannot be finished, remove the assignee (and, on a card that is a product issue, the assignment made when the work was taken), move the card back to the column it came from and say why in one line.
 
 ## 1. Request
 
