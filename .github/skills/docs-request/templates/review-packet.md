@@ -8,7 +8,7 @@ Shown to the owner in the chat by the session that wrote the draft, all in one m
 - The message holds the packet and nothing else. Progress news goes in a message before it.
 - Several pages in one pull request: repeat "The situation" and "The changes" for each page, under the page's title. Number the changes through, so the owner can answer "change 5".
 - When the owner comes back to the review, or asks what the changes are: show the whole packet again. Never point back to an earlier message.
-- While the packet waits for an answer, nothing else goes in the chat: status goes on the request. If the session has to answer another agent in the chat after all, it shows the whole packet again afterwards.
+- While the packet waits for an answer, nothing else goes in the chat: status goes on the request. If the session has to answer something else in the chat after all, it answers in a line or two and then shows the whole packet again.
 
 ```markdown
 ## Review: <page title> — <what changes, in a few words>
