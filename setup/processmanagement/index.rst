@@ -1,83 +1,87 @@
-Setup Process Management
+Setup Process management
 ===========================================
 
-**Note!** This instruction has not been updated for a while. You can still see it as general guidelines, but not fully as a step-by-step instruction.
+Below you will find the steps needed in order to create a basic setup of Process management. The tenant-level steps in Omnia admin need a tenant administrator.
 
-.. note:: In order for Process management features to appear in the UI, the Process management feature needs to be activated. Please consult with your local partner to set up these prerequisites.
+Process management feature
+-------------------------------------------
 
-Below you will find the steps needed in order to create a basic setup of Process management.
+1. Go to Omnia admin > Features.
+2. Under Add-ons, expand Process Management. If the button says Request consent, click it and give the consent. Then click Activate.
 
-Process Types
+Process types
 --------------------------------------------
 
-1. Go to the SharePoint admin center.
-2. Click on Content Services > Term store in the left-hand navigation.
-3. Make sure to add the Working Languages that you would like to support in the Document Management System. Note! This is a global setting. It will affect all services dependent on the term store.
+3. Go to the SharePoint admin center.
+4. Click on Content services > Term store in the left-hand navigation.
+5. Make sure to add the Working Languages that you would like to support in Process management. Note! This is a global setting. It will affect all services dependent on the term store. Process type names in a language that the term store does not have are not written to the term set.
 
 .. image:: termstore-workinglanguages.png
 
-4. Create a new term set for Process Types.
+6. Create a new term set for Process Types. Use it for process types only: Omnia keeps the term set in sync with the process types and removes terms that are not process types.
 
 .. image:: processtypes.png
 
-5. Go to Omnia Admin > Properties > Enterprise Properties.
-6. Find the property Process Type and click on the edit icon.
-7. Connect the property to the terms set Process Types and save.
+7. Go to Omnia admin > Properties > Enterprise Properties.
+8. Find the property Process Type, under Processes, and click on the edit icon.
+9. Select the term set Process Types under Term Set and save.
 
 .. image:: processtypes2.png
 
-Title property
----------------
-In order for the Process Picker to be able to work as expected, the property "Title" must be present in the queryable properties for Process.
+.. note:: Once the term set is saved, it can't be changed in the UI.
 
-.. image:: title-quey-1.png
-.. image:: title-quey-2.png
-
-Process Archive
+Process archive
 -------------------------------------------
 
-.. note:: If you have Document Management setup, you can ignore step 16 - 17.
+10. Go to the business profile in which you want to host the process archive.
 
-16. Go to the Business Profile in which you want to host the process archive.
-17. Go to Teamwork > Templates and create a new template that can be used for system sites.
+.. note:: If this business profile already has a SharePoint Team Site template for system sites, for example from the Document management setup, use it and skip step 11.
 
-(A Publishing Template can be used as well, but using a Teamwork Template is the more common solution).
+11. Go to Teamwork > Templates, click Add Template and create a template of the type SharePoint Team Site that can be used for system sites.
 
 .. image:: provisioningtemplate-system-613.png
 
-18. Click on Teamwork > Apps and create a new site for the process archive based on the System Site template.
+12. Go to Teamwork > Directory, click Create new and create a new site for the process archive based on the system site template.
 
 .. image:: create-process-archive-613.png
 
-19. Activate the feature Process Archive on the newly created site.
+13. Open the menu of the new site, click Features and activate the feature Process archive. The feature is listed only for sites created from a template of the type SharePoint Team Site.
 
 .. image:: process-archive-613-feature.png
 
-20. Click on Process Management in Omnia Admin and click on Settings.
-21. Add the full URL to the newly created site in the Archive Site URL and save.
+14. Go to Omnia admin > Process Management > Settings.
+15. On the General tab, add the full URL of the new site in Archive Site Url and save.
 
 .. image:: process-archive-613-url.png
 
-Process Type Templates
+A process type can use another archive site, set on its Archive tab. When that field is empty, the site set here is used.
+
+Basic process template
 ---------------------------------------------
 
-22. Go to Omnia Admin > Process Management > Process Templates.
-23. Create a new Process Template and add a number of shapes to the template. Make sure to include Media and Freeform if you want the process author to be able to create their own shapes when designing the process.
+16. Go to Omnia admin > Process Management > Process Templates.
+17. Click + to create a new process template, and add shapes to it with Add Shape. Include the shapes Freeform and Media if process authors should be able to draw their own shapes and add images as shapes.
 
-.. image:: setup-process-templates.png
+For more information, see :doc:`Process templates </admin-settings/tenant-settings/process-management/process-templates-omnia-7/index>`.
 
-24. Go to Omnia Admin > Properties > Enterprise Properties. Create a new Person property for Process Owner. An example:
+Basic property set
+---------------------------------------------
+
+18. Go to Omnia admin > Properties > Enterprise Properties. Create a new Person property for Process Owner. An example:
 
 .. image:: setup-processowner-new.png
+   :alt: A new enterprise property Process Owner of the type Person, in the category Processes
 
-25. Go to Omnia Admin > Properties > Queryable Properties. Add the new Person property for Process Owner as a queryable property under Processes.
-
-26. Go to Omnia Admin > Properties > Property Sets. Create a new Property Set that can be used for your processes. Include the new Process Owner property.
+19. Go to Omnia admin > Properties > Queryable Properties > Processes. Add the Process Owner property, so that it can be used to filter and query processes in a Process Rollup.
+20. Go to Omnia admin > Properties > Property Sets. Create a new property set for your processes and include the Process Owner property.
 
 .. image:: setup-process-propertyset.png
 
-27. Go to Omnia Admin > Process Management > Process Types.
-28. Create a new Process Type.
+Basic process type
+---------------------------------------------
+
+21. Go to Omnia admin > Process Management > Process Types.
+22. Select the top folder and click + to create a new process type. On the General tab, select the property set and the process template. Then set the Publish, Review and Archive tabs.
 
 .. image:: setup-processtype-general.png
 
@@ -87,10 +91,15 @@ Process Type Templates
 
 .. image:: setup-processtype-archive.png
 
+For more information, see :doc:`Process types </admin-settings/tenant-settings/process-management/process-types/index>`.
+
+First process site
+---------------------------------------------
+
+Process authors need a site with a process library, and readers need a page that shows the processes. Set them up with these instructions:
 
 .. toctree::
    :titlesonly:
 
    processlibrary/index
    processdirectory/index
-
