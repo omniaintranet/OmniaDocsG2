@@ -2,6 +2,8 @@
 
 Filed as an issue in the private product-knowledge repository, on its board. Never in this repository.
 
+The request has a card on the documentation project, and the card's Status says how far it is (`../SKILL.md`, "The documentation project"). The request carries no stage line.
+
 Title: `Docs: <feature or page> (<release line>)`
 
 Label: `documentation`.
@@ -9,7 +11,7 @@ Label: `documentation`.
 Assignee: the owner, or nobody when the owner is "either".
 
 ```markdown
-Stage: Requested   <!-- only until the board has a stage field -->
+Card: <link to the product issue on the documentation project that this request comes from | this issue, added to the documentation project>
 Review: <the exact name of the chat or session that hosts the review | on the pull request>   <!-- added when the draft is ready -->
 Waiting for: <nobody | name: what is asked, since date | the fact check, or the confirmation of its fixes, since date>   <!-- kept current whenever the owner is asked something, the merge hand-over included, and while the draft is in its fact check -->
 
@@ -28,7 +30,7 @@ Waiting for: <nobody | name: what is asked, since date | the fact check, or the 
 ## Known sources
 <knowledge entries, product issues, test cases; "none" if unknown>
 
-Duplicate check: <what was searched on the board and in open docs pull requests>
+Duplicate check: <what was searched on the documentation project, among the open requests and in open docs pull requests>
 ```
 
 The agent adds these sections as the work goes on:
@@ -45,7 +47,7 @@ The agent adds these sections as the work goes on:
 ## Size and proposed pull requests
 - Size: <S | M | L | split>
 - Size after review round <n>: <S | M | L>, about <n> changed words   <!-- one line per round that added content -->
-- [ ] <title> — <pages> — <facts> — <S | M | L> — stage: <stage> — <link>
+- [ ] <title> — <pages> — <facts> — <S | M | L> — <not started | drafting | in review | merged> — <link>
 
 ## Images
 - Product version on the screenshot environment: <version>, read <date>

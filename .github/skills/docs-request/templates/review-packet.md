@@ -46,7 +46,7 @@ Size <S | M | L>: about <5 | 15 | 30> minutes. Pull request: <link>. Preview: <l
 
 ### How sure the facts are
 - Checked in the product's code: <yes, for the released version | what was not>
-- Checked by a second agent of another model family: <yes | pending>
+- Checked by a second agent of another model family: <yes | by another model of the author's family, because <reason> | pending>
 - Tried in the product: <yes, on version <version> | no>
 - Labels: <all seen on screen | not seen on screen, taken from the source: which | the screen and the source differ: both wordings, and a question to confirm the screen's>
 
