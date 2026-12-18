@@ -7,7 +7,7 @@ Process management feature
 -------------------------------------------
 
 1. Go to Omnia admin > Features.
-2. Under Add-ons, find Process Management and click Activate. Give the consent it asks for.
+2. Under Add-ons, expand Process Management. If the button says Request consent, click it and give the consent. Then click Activate.
 
 Process types
 --------------------------------------------
@@ -33,9 +33,10 @@ Process types
 Process archive
 -------------------------------------------
 
-.. note:: If Document management already has a SharePoint Team Site template for system sites, use it and skip steps 10 - 11.
-
 10. Go to the business profile in which you want to host the process archive.
+
+.. note:: If this business profile already has a SharePoint Team Site template for system sites, for example from the Document management setup, use it and skip step 11.
+
 11. Go to Teamwork > Templates, click Add Template and create a template of the type SharePoint Team Site that can be used for system sites.
 
 .. image:: provisioningtemplate-system-613.png
@@ -44,7 +45,7 @@ Process archive
 
 .. image:: create-process-archive-613.png
 
-13. Open the menu of the new site, click Features and activate the feature Process archive. It can only be activated on a SharePoint team site.
+13. Open the menu of the new site, click Features and activate the feature Process archive. The feature is listed only for sites created from a template of the type SharePoint Team Site.
 
 .. image:: process-archive-613-feature.png
 
@@ -66,13 +67,13 @@ For more information, see :doc:`Process templates </admin-settings/tenant-settin
 Basic property set
 ---------------------------------------------
 
-18. Go to Omnia admin > Properties > Enterprise Properties. Create a new Person property for Process owner. An example:
+18. Go to Omnia admin > Properties > Enterprise Properties. Create a new Person property for Process Owner. An example:
 
 .. image:: setup-processowner-new.png
    :alt: A new enterprise property Process Owner of the type Person, in the category Processes
 
-19. Go to Omnia admin > Properties > Queryable Properties > Processes. Add the Process owner property, so that it can be used to filter and query processes in a Process Rollup.
-20. Go to Omnia admin > Properties > Property Sets. Create a new property set for your processes and include the Process owner property.
+19. Go to Omnia admin > Properties > Queryable Properties > Processes. Add the Process Owner property, so that it can be used to filter and query processes in a Process Rollup.
+20. Go to Omnia admin > Properties > Property Sets. Create a new property set for your processes and include the Process Owner property.
 
 .. image:: setup-process-propertyset.png
 
