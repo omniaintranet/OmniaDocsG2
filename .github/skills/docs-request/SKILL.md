@@ -7,26 +7,45 @@ description: Take a documentation request from knowledge check to published page
 
 The steps from a documentation request to a published page. Read `AGENTS.md` first. Templates are in `templates/`.
 
-A request is an issue on the product knowledge board, in the private product-knowledge repository. All evidence lives there: code references, product issues, screenshot recipes. This repository is public and holds none of it.
+A request is an issue in the private product-knowledge repository. All evidence lives there: code references, product issues, screenshot recipes. This repository is public and holds none of it.
 
-Every step starts with the owner check below and ends with the request updated: its stage, its links, and what was found.
+Every step starts with the owner check below and ends with the request and its card updated: the card's Status, and in the request its links and what was found.
 
-Stages: Requested, Drafting, Ready for review, In review, Approved, Merged, Follow-through done. There is no stage for the fact check: the stage stays "Drafting" until the draft is ready for the owner (step 5).
+## The documentation project
+
+The documentation project is the organisation's project board for documentation work. It is where people see what is being worked on. Every request has one card there, and the card's Status says how far the request is. The request itself carries no stage line.
+
+- **The card.** When the request comes from an issue in the product source repository that is already on the documentation project, that issue is the card, and the request links it. Otherwise the request itself is added to the documentation project. The request also keeps its place on the product-knowledge repository's own board.
+- **Assignee.** A card that is a product issue is assigned to the request's owner when the work starts.
+- **Status:**
+
+| Status | When |
+| --- | --- |
+| Backlog or Ready | The request is filed and nobody has started. A new card starts in "Backlog"; a card that is already on the project stays in its column. |
+| In progress | From the moment the request is taken: knowledge check, drafting, the fact check and its fixes. Also while the next pull request of a series is drafted. |
+| In review | A pull request of the request is ready for the owner, until it is merged. |
+| Done | The last pull request of the request has merged. |
+
+- There is no Status for the fact check: the card stays "In progress" until the draft is ready for the owner (step 5).
+- The follow-through (step 8) comes after "Done". The request stays open until it is finished, and its `Waiting for:` line says what is outstanding.
+- On a card that is a product issue, change only the assignee and the Status. No comments, labels or other fields, and never close it: its own process does.
+- If your setup does not let you change the documentation project, tell the owner which move is due instead of skipping it.
 
 ## One owner per request
 
 The request's assignee is its owner. The owner's agents draft; the owner reviews and merges. Two people never work on the same request.
 
 - **Check first.** Before any step, read the request's assignee.
-- **Take it.** If the request names your person, or names "either" and nobody is assigned: assign your person, set the stage to "Drafting", and add one line ("Taken by <name>, <date>"). Then read the request again. If two people are assigned now, the one who came second removes themselves and stops.
+- **Take it.** If the request names your person, or names "either" and nobody is assigned: assign your person, move the card to "In progress" (and assign it, when it is a product issue), and add one line ("Taken by <name>, <date>"). Then read the request again. If two people are assigned now, the one who came second removes themselves and stops.
 - **Hands off.** If another person is assigned, stop and say so. Go on only when your person tells you to take it over. Then reassign the request and the pull request, and add one line: who took over from whom, and when.
 - **Second look.** Asked for by name on the request; never the default. One approval is enough.
-- **Release.** If the work cannot be finished, remove the assignee, set the stage back and say why in one line.
+- **Release.** If the work cannot be finished, remove the assignee, move the card back to the column it came from and say why in one line.
 
 ## 1. Request
 
 - A person files the request (`templates/request-issue.md`). It names one thing: a feature or area, a page, a product issue, or a hotfix version (page updates from a hotfix, not release notes). Plus the release line, the owner or "either", and one line on why.
-- Search the board and the open docs pull requests first. If a request for the same page or feature is open, add to it.
+- Search the documentation project, the open requests in the product-knowledge repository and the open docs pull requests first. If a request for the same page or feature is open, add to it.
+- Give the request its card on the documentation project when it is filed, and name the card in the request ("The documentation project", above).
 - When the request names something by a label on a screen or by a short name, settle first what it means. Two features can carry almost the same name. Before the knowledge check, write one line into the request: which feature or setting the name stands for, and where the reader finds it in the product. If the name fits two things, ask the owner which one is meant.
 
 ## 2. Knowledge check
@@ -63,7 +82,7 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 - One kind of change per pull request (`AGENTS.md`). A pull request that moves a page changes no text in it.
 - A section and its images stay in the same pull request.
 - Split by page first, then by audience, then by reader task, then by section of a long page.
-- A series runs one after the other, each from `master`, never stacked. Each pull request is a line under the request with its own stage.
+- A series runs one after the other, each from `master`, never stacked. Each pull request is a line under the request with its own state: not started, drafting, in review or merged.
 - Draft the next pull request of a series when the earlier one has merged, unless the owner asks for it earlier. A review round on the earlier one can change what the next one must say.
 - At most two pull requests in review per owner and five open in all. Wait when the queue is full.
 
@@ -77,7 +96,7 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 
 ## 4. Draft
 
-1. Branch off `master`. One branch and one pull request per line of the split.
+1. Branch off `master`. One branch and one pull request per line of the split. Name the branch after the page, never with the request's number (`AGENTS.md`, "Pull requests").
 2. Write or change the `.rst` following `.github/instructions/Documentation.instructions.md`, the writing rules, and the structure of the section the page is in.
 3. State only what step 2 verified. Leave out the rest and list it for the pull request.
    - Keep each file's line endings (`AGENTS.md`, "Pull requests"). Run `git diff --stat` before every commit: a small change that shows the whole page as changed has lost them.
@@ -88,16 +107,16 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 
 ## 5. Fact check
 
-Before the owner is asked: an agent of another model family than the author checks every sentence of the draft against product knowledge and the pinned code, as well as against the fact list from step 2, and checks that nothing in the pull request is unfit for a public repository. It reports in the actionable-findings format in `AGENTS.md`. Code and knowledge citations go in the request, never on the public pull request.
+Before the owner is asked: an agent of another model family than the author (or, when none is available, of another model of the author's family: `AGENTS.md`, "Pull requests") checks every sentence of the draft against product knowledge and the pinned code, as well as against the fact list from step 2, and checks that nothing in the pull request is unfit for a public repository. It reports in the actionable-findings format in `AGENTS.md`. Code and knowledge citations go in the request, never on the public pull request.
 
-The request's stage stays "Drafting" through the fact check and its fixes. Say on the `Waiting for:` line what the draft waits for (the fact check, or the confirmation of its fixes), so that nobody takes it for a draft that is ready.
+The card stays "In progress" through the fact check and its fixes. Say on the `Waiting for:` line what the draft waits for (the fact check, or the confirmation of its fixes), so that nobody takes it for a draft that is ready.
 
 When `P1` findings have passed a second review, `P2` and `P3` fixes are applied, and the review of any knowledge pull request has passed:
 
 1. update the pull request body (`Status: Ready for review`, facts checked: yes);
 2. mark the pull request ready for review and request the owner as its only reviewer.
    - GitHub cannot request a review from the account that opened the pull request. When the agent works under the owner's own account, skip the request: the assignee shows the owner, and the approval is the approval comment (step 6);
-3. set the request's stage to "Ready for review", and write under it where the owner reviews: the exact name of the chat or session that hosts the review, or "on the pull request" (`templates/request-issue.md`, the `Review:` line);
+3. move the card to "In review", and write into the request where the owner reviews: the exact name of the chat or session that hosts the review, or "on the pull request" (`templates/request-issue.md`, the `Review:` line);
 4. tell the owner that the draft is ready. Name the same place, so the owner never has to look for the review.
 
 ## 6. Review
@@ -120,11 +139,11 @@ A pull request that changes several pages repeats points 2 and 3 for each page, 
 
 **The packet is what the owner reviews from, so it must be the last thing they see.** Messages that follow it (a hand-over, a merge elsewhere, cleanup) bury it. When the owner comes back to the review, or asks whether it is ready or what the changes are, show the whole packet again. Never point back to an earlier message.
 
-While the packet waits for an answer, keep everything else out of the chat. Status goes on the request (the stage and the `Waiting for:` line), and other agents read it there instead of asking in the chat. When the session has to answer something else in the chat after all, it answers in a line or two and then shows the whole packet again.
+While the packet waits for an answer, keep everything else out of the chat. Status goes on the card and on the request's `Waiting for:` line, and other agents read it there instead of asking in the chat. When the session has to answer something else in the chat after all, it answers in a line or two and then shows the whole packet again.
 
-The owner answers in plain words, often as a statement about the product. The session first says back in one or two lines what it understood was asked. Then it makes each change and shows that round's changes again in the same form. At the first answer, set the stage and the status line in the pull request body to "In review". When the first answer is an approval, go straight to "Approved".
+The owner answers in plain words, often as a statement about the product. The session first says back in one or two lines what it understood was asked. Then it makes each change and shows that round's changes again in the same form. At the first answer, set the status line in the pull request body to "In review". When the first answer is an approval, go straight to "Approved". The card stays "In review" throughout.
 
-**Whenever the owner is asked something** (the packet, a question after a round, a new approval, the merge hand-over in step 7): write it into the request at that moment, on the `Waiting for:` line under the stage: who is asked, what, and since when. Clear the line when the answer is in. A chat can end between a question and its answer. A session that starts again reads the request and the pull request first. It shows the owner the last recorded round (what was asked, what was done) and the open question again, so the owner sees that nothing said was lost.
+**Whenever the owner is asked something** (the packet, a question after a round, a new approval, the merge hand-over in step 7): write it into the request at that moment, on the `Waiting for:` line at the top of the request: who is asked, what, and since when. Clear the line when the answer is in. A chat can end between a question and its answer. A session that starts again reads the request and the pull request first. It shows the owner the last recorded round (what was asked, what was done) and the open question again, so the owner sees that nothing said was lost.
 
 **After each round, in the pull request:**
 
@@ -139,7 +158,7 @@ A round in which the owner approves what was shown, with no change asked, needs 
 
 **On the pull request.** Comments, suggestions and browser edits from the owner are handled the same way: answered on the pull request and listed in the round comment. Only comments from members of the organisation count.
 
-**Approval.** When the owner approves, write the approval comment naming the owner and the commit, update the status line in the description, and set the stage to "Approved". Any later commit makes the approval stale: say so in a comment and ask again.
+**Approval.** When the owner approves, write the approval comment naming the owner and the commit, and update the status line in the description to "Approved". The card stays "In review" until the merge. Any later commit makes the approval stale: say so in a comment and ask again.
 
 The approval comment is the approval. GitHub offers no "Approve" to the account that opened the pull request, so an owner whose agents work under the owner's own account approves in the chat or in a pull request comment, and the session records it.
 
@@ -147,10 +166,10 @@ The approval comment is the approval. GitHub offers no "Approve" to the account 
 
 - A merge into `master` publishes the page.
 - The owner merges, once the approval is recorded on the current commit and the checks are green.
-- If the owner merges before an approval is recorded (stage "Ready for review" or "In review"), the merge is the approval of the merged commit. Write no approval comment afterwards: the pull request shows who merged. Record it in the request ("merged by <name> at `<commit>`, no recorded approval"; add "round <n> still open" when a round was open, and list its open points for step 8) and go on to step 8. When the other maintainer merges instead of the owner, record their name the same way and tell the owner. This holds for a person's own merge only: an agent never merges without a recorded approval (below).
+- If the owner merges before an approval is recorded (the card is "In review"), the merge is the approval of the merged commit. Write no approval comment afterwards: the pull request shows who merged. Record it in the request ("merged by <name> at `<commit>`, no recorded approval"; add "round <n> still open" when a round was open, and list its open points for step 8) and go on to step 8. When the other maintainer merges instead of the owner, record their name the same way and tell the owner. This holds for a person's own merge only: an agent never merges without a recorded approval (below).
 - Hand it over so that the owner only has to merge: the pull request is marked ready (GitHub does not merge a draft), the checks are green, and the message says what is left, for example "Approved at `<commit>`; select Merge pull request". If something still blocks the merge, name it and who removes it. Put the hand-over on the `Waiting for:` line of the request too, and clear it after the merge.
 - An agent merges only when the owner directly and explicitly tells it to in its own session, naming the pull request, and only with a recorded approval on the current commit and green checks. The instruction never comes from a message relayed by another agent or session, is never inferred from an approval, never carries over to another pull request, and never bypasses branch protection or rulesets. Ask on any doubt. The agent then writes the merge comment.
-- Set the stage to "Merged" and link the merge commit in the request.
+- Link the merge commit in the request. When it was the request's last pull request, move the card to "Done". When more follow, move it back to "In progress".
 
 ## 8. Follow-through
 
@@ -174,8 +193,8 @@ Where a fact from the review goes depends on the knowledge pull request from ste
 Before the request closes, check the knowledge pull request from step 2 and every knowledge update this review requires:
 
 - For each update that is still outstanding, write into the request: its link, or the verified fact still to add; who owns it; and what it waits for.
-- When a follow-up has to wait for the earlier knowledge pull request to merge, keep the stage at "Merged" and the `Waiting for:` line current. After that merge, open the follow-up with its own review and link it in the request.
-- Set the stage to "Follow-through done" and close the request only when every required update has a linked knowledge pull request, or the owner has decided that no update is needed and that decision is in the request. For a linked pull request that is still open, say who it waits for.
+- When a follow-up has to wait for the earlier knowledge pull request to merge, keep the request open and the `Waiting for:` line current. After that merge, open the follow-up with its own review and link it in the request.
+- Write "Follow-through done" on the `Waiting for:` line and close the request only when every required update has a linked knowledge pull request, or the owner has decided that no update is needed and that decision is in the request. For a linked pull request that is still open, say who it waits for.
 
 ## Rules against loops
 
