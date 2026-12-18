@@ -30,17 +30,17 @@ The documentation project is the organisation's project board for documentation 
 
 - There is no Status for the fact check: the card stays "In progress" until the draft is ready for the owner (step 5).
 - The follow-through (step 8) comes after "Done". The request stays open until it is finished, and its `Waiting for:` line says what is outstanding.
-- On a card that is a product issue, change only the owner's own assignment and the Status. No comments, labels or other fields, and never close it: its own process does.
+- On a card that is a product issue, change only the assignment added for the owner and the Status. No comments, labels or other fields, and never close it: its own process does.
 - If your setup does not let you change the documentation project, tell the owner which move is due instead of skipping it.
 
 ## One owner per request
 
 The request's assignee is its owner. The owner's agents draft; the owner reviews and merges. Two people never work on the same request.
 
-- **Nobody yet.** A request that names "either" waits on the documentation project in "Backlog" or "Ready" with no assignee, until a member of the project takes it. The reviews of existing pages are filed this way: no section of the docs has a fixed owner, and whoever takes a request owns it.
+- **Nobody yet.** A request that names "either" waits on the documentation project in "Backlog" or "Ready" with no assignee, until a member of the project takes it. Requests to review an existing page are filed this way too. No section of the docs has a fixed owner, and whoever takes a request owns it.
 - **Check first.** Before any step, read the request's assignee.
 - **Take it.** If the request names your person, or names "either" and nobody is assigned: assign your person, move the card to "In progress" (when the card is a product issue, also add your person as an assignee on it; its other assignees stay), and add one line ("Taken by <name>, <date>"). Then read the request again. If two people are assigned now, the one who came second removes themselves and stops.
-- **Hands off.** If another person is assigned, stop and say so. Go on only when your person tells you to take it over. Then reassign the request and the pull request, and add one line: who took over from whom, and when.
+- **Hands off.** If another person is assigned, stop and say so. Go on only when your person tells you to take it over. Then reassign the request and the pull request. When the card is a product issue, add your person as an assignee on it and ask the earlier owner to remove the assignment they added. Add one line: who took over from whom, and when.
 - **Second look.** Asked for by name on the request; never the default. One approval is enough.
 - **Release.** If the work cannot be finished, remove your person as the request's assignee (and, on a card that is a product issue, only the assignment that was added when the work was taken: its other assignees stay), move the card back to the column it came from and say why in one line.
 
@@ -208,7 +208,7 @@ Before the request closes, check the knowledge pull request from step 2 and ever
 
 ## Rules against loops
 
-1. Facts come from code and product knowledge. Docs text is never copied into product knowledge, and its text is never copied into the docs. The page list (step 8) is a pointer, not a fact: it holds page paths and heading texts so that a page can be found, and nothing is drafted from it.
+1. Facts come from code and product knowledge. Docs text is never copied into product knowledge, and its text is never copied into the docs. The page list (step 8) is a pointer, not a fact: it holds only page paths and heading texts, so that a page can be found, and nothing is drafted from it.
 2. Every knowledge change names its request, and every request links to its docs pull requests (never the other way round, because this repository is public). A change whose request is already handled starts nothing new.
 3. Only edits made by people send facts from the docs towards product knowledge.
 4. Wording-only changes never cross. A reworded heading changes the page list's pointer to it, and nothing else in product knowledge.
