@@ -95,7 +95,7 @@ The following settings can be available for a property (not all are shown in the
 + **Required**: Select this option to make it mandatory to add settings to this property for all pages that use this page type.
 + **Allow multiple values**: For some properties multiple values are possible. If you will allow the editor to enter more than one value, check this option. If multiple values are not possible for the property, this option is not shown.
 + **Date only**: If date should be the only type of data possible for this property, select this option.
-+ **Show in new page**: if this property should be available in the wizard when a new page is created, select this option.
++ **Show in new page**: if this property should be available in the wizard when a new page is created, select this option. In Omnia 7.12 and later, these properties are also the ones that can be edited when a page is edited from a page rollup dialog. See :doc:`Page rollup </blocks/page-rollup/index>`, under "Edit a page from the dialog".
 + **Show in edit properties**: if this property should be available in settings for a page when it's edited, select this option.
 + **Show label**: Select this to show the label for the property.
 + **Custom label**: If "Show label" is selected, the property name is displayed per default. If you want another label to be displayed, add it here.

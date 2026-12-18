@@ -45,7 +45,7 @@ See this page for more information: :doc:`The Everywhere panel </general-assets/
 
 Quick editing and publish from a dialog
 ----------------------------------------------
-It is now possible to do a light editing of a page in combination with the “Open page as a dialog”. An edit pencil is added to the page dialog. This pencil appears in SharePoint and is shown only to users who have permission to edit the page. 
+It is now possible to do a light editing of a page in combination with the “Open page as a dialog”. An edit pencil is added to the page dialog. This pencil appears in both Omnia and SharePoint, when "Show edit" is selected in the settings for the page rollup. It is shown only to users who have permission to edit the page.
 
 .. image:: quick-edit-dialog.png
 
@@ -54,6 +54,8 @@ Clicking the pen opens a quick edit dialog where the author can change page info
 .. image:: quick-edit-dialog-edits.png
 
 The properties available in the quick edit dialog are controlled by the page type. Properties configured with “Show in new page” appear in this window. The dialog handles a page that another person has taken control of. It displays “Take control” in place of Publish so the author can take control before continuing working with the page.
+
+How to set this up, and what the dialog contains, is described on this page: :doc:`Page rollup </blocks/page-rollup/index>`, under "Edit a page from the dialog".
 
 Restrict page types in the Create page action
 --------------------------------------------------
