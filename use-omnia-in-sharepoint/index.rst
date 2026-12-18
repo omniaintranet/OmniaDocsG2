@@ -69,6 +69,8 @@ If no page types are selected in the action button settings, users can choose fr
 
 This makes it possible to provide a creation button with a focused choice of page types for its particular purpose. 
 
+All settings for the button, and how to set it up so a page is created and published in one step, are described on this page: :doc:`Action button </blocks/button-link/index>`, under "Create page".
+
 Sign-off requests for SharePoint pages
 ----------------------------------------
 Sign-off requests can now be created for SharePoint pages as well. Here's how it works:

@@ -211,6 +211,23 @@ Using this button the action Create page can be executed. The following settings
 + **Set default value from current page**: When you select theis option, also choose property in the field shown. When this is selected, the new page receives the value for this property from the current page.
 + **Disable redirect to created page**: Available in Omnia 7.11 and earlier. Normally when a page has been created, the new page is activated so the author can, for example, continue working on the content. If this isn't needed the process can be sonewhat faster if this option is selected.
 + **Navigation mode**: Available in Omnia 7.12 and later. This setting replaces the above setting and "Disable redirect to created page" now is one of the available options, together with "Navigate to Omnia page" and "Navigate to SharePoint full page". If the "Navigate to SharePoint full page" option is selected, the page will open in the full page experience in the SharePoint site where the page is created. More information can be found here: :doc:`The full page experience </use-omnia-in-sharepoint/full-page-experience/index>`
++ **Select page types**: Available in Omnia 7.12 and later, when a page collection is selected. Use this option to decide which of the page types in the page collection the user can choose from when creating a page with this button. If no page type is selected here, all page types in the page collection are available.
++ **Open in dialog**: Available in Omnia 7.12 and later, when "Disable redirect to created page" is selected for "Navigation mode". When this option is selected, the new page is shown in a dialog when it has been created, and the user stays on the current page.
++ **Show edit**: Available when "Open in dialog" is selected. It is not selected by default. When this option is selected, a pencil is shown in the dialog for users who have permission to edit the page. The pencil opens the "Edit page" dialog, described here: :doc:`Page rollup </blocks/page-rollup/index>`, under "Edit a page from the dialog".
++ **Override default settings**: Available when "Open in dialog" is selected. Select this option to set your own settings for the dialog: "Enable rich text", "Enable view button on dialog", "Enable mention", and the properties to use for summary, content, image and date in the dialog.
+
+This image shows the settings with a page collection selected and "Open in dialog" and "Show edit" selected:
+
+.. image:: action-button-create-page-dialog-712.png
+   :alt: The settings for a Create page button, with a page collection, a page type, Open in dialog and Show edit selected.
+
+Create and publish a page directly from the button
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In Omnia 7.12 and later, a button can be set up so a user creates and publishes a page in one step, without opening the page in the editor. It works the same way in Omnia and in SharePoint. Three settings work together:
+
++ In the settings for the page collection, select "Auto publish" and "Show properties". With "Auto publish" selected, the button in the dialog for creating a page is named "Publish" and the page is published when the user clicks it. See :doc:`Page collection settings </pages/page-collections/page-collection-settings/index>`.
++ In the page type, select "Show in new page" for the properties the user should fill in. See :doc:`Page type settings </pages/page-types/page-type-settings/index>`.
++ For the button, select the page collection and, if needed, page types. Select "Disable redirect to created page" for "Navigation mode" if the user should stay on the current page.
 
 Event management
 ------------------
