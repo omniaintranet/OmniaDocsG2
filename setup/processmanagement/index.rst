@@ -16,17 +16,11 @@ Process types
 4. Click on Content services > Term store in the left-hand navigation.
 5. Make sure to add the Working Languages that you would like to support in Process management. Note! This is a global setting. It will affect all services dependent on the term store. Process type names in a language that the term store does not have are not written to the term set.
 
-.. image:: termstore-workinglanguages.png
-
 6. Create a new term set for Process Types. Use it for process types only: Omnia keeps the term set in sync with the process types and removes terms that are not process types.
-
-.. image:: processtypes.png
 
 7. Go to Omnia admin > Properties > Enterprise Properties.
 8. Find the property Process Type, under Processes, and click on the edit icon.
 9. Select the term set Process Types under Term Set and save.
-
-.. image:: processtypes2.png
 
 .. note:: Once the term set is saved, it can't be changed in the UI.
 
@@ -88,8 +82,6 @@ Basic process type
 .. image:: setup-processtype-publish.png
 
 .. image:: setup-processtype-review.png
-
-.. image:: setup-processtype-archive.png
 
 For more information, see :doc:`Process types </admin-settings/tenant-settings/process-management/process-types/index>`.
 
