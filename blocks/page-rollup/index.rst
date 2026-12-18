@@ -338,7 +338,7 @@ Available in Omnia 7.12 and later. Instead of opening the page when the link is 
 
 If variations exist for a page, a variation selector is automatically displayed in the dialog.
 
-After activation three more options are available: "Show Likes/Comments in dialog", "Show edit" and "Override default settings". "Show edit" is described under "Edit a page from the dialog" below. If you would like to set your own detailed settings, select "Override default settings".
+After activation three more options are available: "Show likes/comments in dialog", "Show edit" and "Override default settings". "Show edit" is described under "Edit a page from the dialog" below. If you would like to set your own detailed settings, select "Override default settings".
 
 The default settings can be edited in Omnia admin. See this page for more information: :doc:`Default rendering </admin-settings/business-group-settings/settings/default-rendering/index>`
 
@@ -371,17 +371,17 @@ To make this possible, select "Show edit" under "Show in dialog". The option is 
 When "Show edit" is selected, a pencil is shown in the dialog for users who have permission to edit the page. Other users don't see the pencil. Selecting "Show edit" does not give anyone permission to edit.
 
 .. image:: page-rollup-dialog-pencil-712.png
-   :alt: A page opened in a dialog from a page rollup, with the pencil at the top.
+   :alt: A page opened in a dialog from a page rollup, with the pencil at the top right.
 
-Clicking the pencil opens the "Edit Page" dialog and checks the page out to the author.
+Clicking the pencil opens the "Edit page" dialog and checks the page out to the author.
 
 .. image:: page-rollup-edit-page-dialog-712.png
-   :alt: The Edit Page dialog with the title, the page properties and the Publish and Cancel buttons.
+   :alt: The Edit page dialog with the title and the Publish and Cancel buttons.
 
 The following is available in the dialog:
 
 + **Title**: The title of the page. A title is required and can be at most 150 characters.
-+ **Properties**: The properties that have "Show in new page" selected in the page type. See :doc:`Page type settings </pages/page-types/page-type-settings/index>`.
++ **Properties**: The properties that have "Show in new page" selected in the page type. See :doc:`Page type settings </pages/page-types/page-type-settings/index>`. If no property has that option selected, the dialog shows the text "There are no properties to be edited."
 + **Variation**: If variations are used, the variation to edit is selected at the bottom left of the dialog.
 + **Publish**: Publishes the changes. The dialog is closed and the page is shown again, with the changes.
 + **Cancel**: Discards the changes, after a confirmation. Closing the dialog with the X does the same.
