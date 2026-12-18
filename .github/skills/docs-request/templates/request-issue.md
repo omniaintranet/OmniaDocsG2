@@ -62,6 +62,7 @@ The agent adds these sections as the work goes on:
 ## Follow-through
 - Reviewer edits: <n> wording, <n> facts
 - Facts sent to product knowledge: <link, or "none">
+- Page list in product knowledge (the `docs` field of the entries behind the pages): <link, or "no change needed">
 - Questions to the owner: <list, or "none">
 - Rule candidates: <list, or "none">
 ```

@@ -11,12 +11,14 @@ A request is an issue in the private product-knowledge repository. All evidence 
 
 Every step starts with the owner check below and ends with the request and its card updated: the card's Status, and in the request its links and what was found.
 
+When these rules change while a request is open, the request follows the new rules from its next step. At that step, bring the header of the request in line with the current template (`templates/request-issue.md`), for example a stage line replaced by the `Card:` line, and add one line: "Header converted to the current rules, <date>". Rewrite nothing else in the request.
+
 ## The documentation project
 
 The documentation project is the organisation's project board for documentation work. It is where people see what is being worked on. Every request has one card there, and the card's Status says how far the request is. The request itself carries no stage line.
 
 - **The card.** When the request comes from an issue in the product source repository that is already on the documentation project, that issue is the card, and the request links it. Otherwise the request itself is added to the documentation project. The request also keeps its place on the product-knowledge repository's own board.
-- **Assignee.** A card that is a product issue is assigned to the request's owner when the work starts.
+- **Assignee.** On a card that is a product issue, the request's owner is added as an assignee when the work starts. Assignees who are already there stay.
 - **Status:**
 
 | Status | When |
@@ -28,18 +30,19 @@ The documentation project is the organisation's project board for documentation 
 
 - There is no Status for the fact check: the card stays "In progress" until the draft is ready for the owner (step 5).
 - The follow-through (step 8) comes after "Done". The request stays open until it is finished, and its `Waiting for:` line says what is outstanding.
-- On a card that is a product issue, change only the assignee and the Status. No comments, labels or other fields, and never close it: its own process does.
+- On a card that is a product issue, change only the owner's own assignment and the Status. No comments, labels or other fields, and never close it: its own process does.
 - If your setup does not let you change the documentation project, tell the owner which move is due instead of skipping it.
 
 ## One owner per request
 
 The request's assignee is its owner. The owner's agents draft; the owner reviews and merges. Two people never work on the same request.
 
+- **Nobody yet.** A request that names "either" waits on the documentation project in "Backlog" or "Ready" with no assignee, until a member of the project takes it. The reviews of existing pages are filed this way: no section of the docs has a fixed owner, and whoever takes a request owns it.
 - **Check first.** Before any step, read the request's assignee.
-- **Take it.** If the request names your person, or names "either" and nobody is assigned: assign your person, move the card to "In progress" (and assign it, when it is a product issue), and add one line ("Taken by <name>, <date>"). Then read the request again. If two people are assigned now, the one who came second removes themselves and stops.
+- **Take it.** If the request names your person, or names "either" and nobody is assigned: assign your person, move the card to "In progress" (when the card is a product issue, also add your person as an assignee on it; its other assignees stay), and add one line ("Taken by <name>, <date>"). Then read the request again. If two people are assigned now, the one who came second removes themselves and stops.
 - **Hands off.** If another person is assigned, stop and say so. Go on only when your person tells you to take it over. Then reassign the request and the pull request, and add one line: who took over from whom, and when.
 - **Second look.** Asked for by name on the request; never the default. One approval is enough.
-- **Release.** If the work cannot be finished, remove the assignee (and, on a card that is a product issue, the assignment made when the work was taken), move the card back to the column it came from and say why in one line.
+- **Release.** If the work cannot be finished, remove your person as the request's assignee (and, on a card that is a product issue, only the assignment that was added when the work was taken: its other assignees stay), move the card back to the column it came from and say why in one line.
 
 ## 1. Request
 
@@ -96,7 +99,7 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 
 ## 4. Draft
 
-1. Branch off `master`. One branch and one pull request per line of the split. Name the branch after the page, never with the request's number (`AGENTS.md`, "Pull requests").
+1. Branch off `master`. One branch and one pull request per line of the split. Name the branch after the page, never with the request's number, and settle the name before the pull request is opened: the head branch of an open pull request is never renamed (`AGENTS.md`, "Pull requests").
 2. Write or change the `.rst` following `.github/instructions/Documentation.instructions.md`, the writing rules, and the structure of the section the page is in.
 3. State only what step 2 verified. Leave out the rest and list it for the pull request.
    - Keep each file's line endings (`AGENTS.md`, "Pull requests"). Run `git diff --stat` before every commit: a small change that shows the whole page as changed has lost them.
@@ -177,12 +180,19 @@ After the merge, compare the last draft before review with the merged text. Clas
 
 | Kind | What to do |
 | --- | --- |
-| Wording or structure | Nothing in product knowledge. If the same kind of correction has come up before, propose a writing rule in the request. |
+| Wording or structure | Nothing in product knowledge, except the page list (below) when a heading it names was reworded. If the same kind of correction has come up before, propose a writing rule in the request. |
 | A fact the reviewer added or changed, in the chat or directly on the pull request, confirmed in code | A pull request in the product-knowledge repository, with the reviewer recorded by role and date. |
 | A fact the reviewer committed directly on the pull request, not confirmed or contradicted by code | Nothing in product knowledge. Tell the owner, with the code reference in the request: the published page may be wrong. |
 | An image added, replaced or removed | Update the recipes in the request. |
 
 One update does not depend on the review: a knowledge line about the docs that the merged page has made out of date (noted in step 2). Update that line in a pull request in the product-knowledge repository. It changes only what the entry says about the docs, and copies no docs text (rule 1 below).
+
+The page list does not depend on the review either. A capability entry in product knowledge names the pages that document it in its `docs` field: the path of the `.rst` file, and a heading when the feature is one part of the page. After the merge, go through every page the request added, changed, moved, renamed or removed:
+
+- an entry behind the page does not name it yet: add it;
+- an entry names a path or a heading that the request changed or removed: correct it.
+
+This goes in a pull request in the product-knowledge repository. That repository's agent rules give the form of the field and the check to run before the pull request is opened (`npm run docs`). The check reads this repository's `master`, so the page list is updated after the docs pull request has merged, not before. Record the result in the request: the link, or "no change needed".
 
 Where a fact from the review goes depends on the knowledge pull request from step 2:
 
@@ -194,14 +204,14 @@ Before the request closes, check the knowledge pull request from step 2 and ever
 
 - For each update that is still outstanding, write into the request: its link, or the verified fact still to add; who owns it; and what it waits for.
 - When a follow-up has to wait for the earlier knowledge pull request to merge, keep the request open and the `Waiting for:` line current. After that merge, open the follow-up with its own review and link it in the request.
-- Write "Follow-through done" on the `Waiting for:` line and close the request only when every required update has a linked knowledge pull request, or the owner has decided that no update is needed and that decision is in the request. For a linked pull request that is still open, say who it waits for.
+- Write "Follow-through done" on the `Waiting for:` line and close the request only when every required update has a linked knowledge pull request, or the owner has decided that no update is needed and that decision is in the request. The page list is one of the required updates: its link, or "no change needed", is in the request. For a linked pull request that is still open, say who it waits for.
 
 ## Rules against loops
 
-1. Facts come from code and product knowledge. Docs text is never copied into product knowledge, and its text is never copied into the docs.
+1. Facts come from code and product knowledge. Docs text is never copied into product knowledge, and its text is never copied into the docs. The page list (step 8) is a pointer, not a fact: it holds page paths and heading texts so that a page can be found, and nothing is drafted from it.
 2. Every knowledge change names its request, and every request links to its docs pull requests (never the other way round, because this repository is public). A change whose request is already handled starts nothing new.
 3. Only edits made by people send facts from the docs towards product knowledge.
-4. Wording-only changes never cross.
+4. Wording-only changes never cross. A reworded heading changes the page list's pointer to it, and nothing else in product knowledge.
 5. When docs and code disagree, code wins, and a person is told.
 
 ## Not covered
