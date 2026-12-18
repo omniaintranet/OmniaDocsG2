@@ -338,7 +338,7 @@ Available in Omnia 7.12 and later. Instead of opening the page when the link is 
 
 If variations exist for a page, a variation selector is automatically displayed in the dialog.
 
-After activation two more options are available. If you would like to set your own detailed settings, select "Override default settings".
+After activation three more options are available: "Show likes/comments in dialog", "Show edit" and "Override default settings". "Show edit" is described under "Edit a page from the dialog" below. If you would like to set your own detailed settings, select "Override default settings".
 
 The default settings can be edited in Omnia admin. See this page for more information: :doc:`Default rendering </admin-settings/business-group-settings/settings/default-rendering/index>`
 
@@ -358,6 +358,35 @@ and you can use these as well:
 + **Dialog date**: To display a date in the dialog, select property here.
 + **Properties separator**: Choose how the space between properties should be displayed.
 + **Properties**: By clicking ADD PROPERTY you can add one or more properties for the page to be displayed in the dialog.
+
+Edit a page from the dialog
+-----------------------------
+Available in Omnia 7.12 and later. An author can edit a page from the dialog, without opening the page in the editor. It works the same way where the page rollup is used in Omnia and where it is used in SharePoint.
+
+To make this possible, expand "Show in dialog" in the settings for the page rollup block. Select "Open page as a dialog", then select "Show edit". "Show edit" is not selected by default.
+
+.. image:: page-rollup-show-edit-712.png
+   :alt: The Show in dialog settings of a page rollup, with Open page as a dialog and Show edit selected.
+
+When "Show edit" is selected, a pencil is shown in the dialog for users who have permission to edit the page. Other users don't see the pencil. Selecting "Show edit" does not give anyone permission to edit.
+
+.. image:: page-rollup-dialog-pencil-712.png
+   :alt: A page opened in a dialog from a page rollup, with the pencil at the top right.
+
+Clicking the pencil opens the "Edit page" dialog. If the page is available for editing and no one has it checked out, it is checked out to the author.
+
+.. image:: page-rollup-edit-page-dialog-712.png
+   :alt: The Edit page dialog with the title and the Publish and Cancel buttons.
+
+The following is available in the dialog:
+
++ **Title**: The title of the page. A title is required and can be at most 150 characters.
++ **Properties**: The properties that have "Show in new page" selected in the page type. See :doc:`Page type settings </pages/page-types/page-type-settings/index>`. If the page collection uses scheduled publishing, the date for scheduling is also included. Some properties may be hidden or read-only. If there is nothing to list, the dialog shows the text "There are no properties to be edited."
++ **Variation**: If variations are used, the variation to edit is selected at the bottom left of the dialog.
++ **Publish**: Available when the rules for the page allow the author to publish. After publishing, the "Edit page" dialog is closed and the page rollup dialog is updated.
++ **Cancel**: Asks for a confirmation, then discards the changes and undoes the check out. Closing the dialog with the X does the same. For a page that has only its first draft, the dialog can be closed without the question.
+
+If another user has the page checked out, "Take Control" is shown in place of "Publish". When the author has taken control, the page can be edited.
 
 Filter
 ***********
