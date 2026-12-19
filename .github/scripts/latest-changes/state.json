@@ -656,9 +656,76 @@
     "27b23367cbcd4ec41d4540ee61e3949e129a9045": "2026-12-17",
     "814c9bf45e15fd68988257718716ee0471e7c100": "2026-12-17",
     "527da1301da8c0fde533615c860daff60daefa53": "2026-12-17",
-    "301f7e45dc485cc74ce21cbaa651745c4cf4cb16": "2026-12-17"
+    "301f7e45dc485cc74ce21cbaa651745c4cf4cb16": "2026-12-17",
+    "55ebce979a98765ea1359068918c005a8ac28d9f": "2026-12-18",
+    "470ad3f07aa62632e5b19361c6422ee19e38ee69": "2026-12-18",
+    "8ef6921d26ea2b0aa6d14b15590d1ba31a96e6cf": "2026-12-18",
+    "e2172154fdc6d4a49f5a126edecda957939c5a53": "2026-12-18"
   },
   "entries": [
+    {
+      "date": "2026-12-18",
+      "path": "use-omnia-in-sharepoint/index.rst",
+      "classification": "Updated guidance",
+      "description": "Clarified that the edit pencil appears in both Omnia and SharePoint when Show edit is enabled, and added Page rollup documentation reference.",
+      "sources": [
+        "e2172154fdc6d4a49f5a126edecda957939c5a53"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "path": "setup/setup-omnia-teams/index.rst",
+      "classification": "Updated guidance",
+      "description": "Simplified the Teams app setup procedure to use Omnia's Teams app generator instead of manual App Studio configuration.",
+      "sources": [
+        "8ef6921d26ea2b0aa6d14b15590d1ba31a96e6cf"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "path": "setup/processmanagement/processlibrary/index.rst",
+      "classification": "Updated guidance",
+      "description": "Clarified Process Library setup steps with updated navigation to Directory and more specific guidance for activating the feature and configuring permissions.",
+      "sources": [
+        "470ad3f07aa62632e5b19361c6422ee19e38ee69"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "path": "setup/processmanagement/index.rst",
+      "classification": "Updated guidance",
+      "description": "Reorganized and clarified setup instructions with updated Omnia admin navigation paths and logical section grouping for process management configuration.",
+      "sources": [
+        "470ad3f07aa62632e5b19361c6422ee19e38ee69"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "path": "setup/basicsetup/publishingapp/index.rst",
+      "classification": "Updated screenshots",
+      "description": "Added screenshots showing the Features tab configuration for publishing app templates and the app creation wizard step.",
+      "sources": [
+        "55ebce979a98765ea1359068918c005a8ac28d9f"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "path": "pages/page-types/page-type-settings/index.rst",
+      "classification": "Added information",
+      "description": "Clarified that Show in new page setting controls which properties appear in page rollup dialog edits in Omnia 7.12 and later.",
+      "sources": [
+        "e2172154fdc6d4a49f5a126edecda957939c5a53"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "path": "blocks/page-rollup/index.rst",
+      "classification": "Added information",
+      "description": "Added instructions and screenshots for editing pages from the page rollup dialog in Omnia 7.12 and later.",
+      "sources": [
+        "e2172154fdc6d4a49f5a126edecda957939c5a53"
+      ]
+    },
     {
       "date": "2026-12-17",
       "path": "switch-site-selected/index.rst",

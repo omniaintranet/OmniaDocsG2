@@ -3,6 +3,30 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+18 December 2026
+----------------
+
+* `4. Publishing <https://omnia-docs-g2.readthedocs.io/en/latest/setup/basicsetup/publishingapp/index.html>`__ — **Updated screenshots**
+  Added screenshots showing the Features tab configuration for publishing app templates and the app creation wizard step.
+
+* `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **Updated guidance**
+  Clarified that the edit pencil appears in both Omnia and SharePoint when Show edit is enabled, and added Page rollup documentation reference.
+
+* `Page rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/page-rollup/index.html>`__ — **Added information**
+  Added instructions and screenshots for editing pages from the page rollup dialog in Omnia 7.12 and later.
+
+* `Page type settings <https://omnia-docs-g2.readthedocs.io/en/latest/pages/page-types/page-type-settings/index.html>`__ — **Added information**
+  Clarified that Show in new page setting controls which properties appear in page rollup dialog edits in Omnia 7.12 and later.
+
+* `Setup a Process Library <https://omnia-docs-g2.readthedocs.io/en/latest/setup/processmanagement/processlibrary/index.html>`__ — **Updated guidance**
+  Clarified Process Library setup steps with updated navigation to Directory and more specific guidance for activating the feature and configuring permissions.
+
+* `Setup Omnia in Microsoft Teams <https://omnia-docs-g2.readthedocs.io/en/latest/setup/setup-omnia-teams/index.html>`__ — **Updated guidance**
+  Simplified the Teams app setup procedure to use Omnia's Teams app generator instead of manual App Studio configuration.
+
+* `Setup Process management <https://omnia-docs-g2.readthedocs.io/en/latest/setup/processmanagement/index.html>`__ — **Updated guidance**
+  Reorganized and clarified setup instructions with updated Omnia admin navigation paths and logical section grouping for process management configuration.
+
 17 December 2026
 ----------------
 
