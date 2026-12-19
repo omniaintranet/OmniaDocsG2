@@ -229,6 +229,11 @@ In Omnia 7.12 and later, a button can be set up so a user creates and publishes 
 + In the page type, select "Show in new page" for the properties the user should fill in. See :doc:`Page type settings </pages/page-types/page-type-settings/index>`.
 + For the button, select the page collection and, if needed, page types. Select "Disable redirect to created page" for "Navigation mode" if the user should stay on the current page.
 
+When the user clicks the button, the dialog can look like this:
+
+.. image:: action-button-create-page-publish-712.png
+   :alt: The dialog for creating a page, with a title filled in and the Publish and Cancel buttons.
+
 Event management
 ------------------
 Using this type you can add buttons for Event management actions:
