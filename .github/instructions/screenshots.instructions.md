@@ -30,8 +30,9 @@ Every image in this repository is published to customers. These rules apply to a
 
 - Read the installed product version before each run and record it in the docs request.
 - **The feature or setting is missing** (the environment is older than the page): take no image. List it as pending in the pull request.
-- **The environment runs another version than the page describes:** take the image anyway. Compare the code of the shown screen between the release line the page describes and the environment's build, and record the result in the request. If the shown panel may differ, flag it for the reviewer in the request, in the review packet and in the pull request body. It does not block the image.
-- **The environment's build cannot be tied to a commit** (for example, it has no tag): compare with the nearest earlier build that can be. Say in the request which build was used, and flag the image as "may differ" for the reviewer. Never write that it matches.
+- **The environment runs another version than the page describes:** take the image anyway. Compare the code of the shown screen between the release line the page describes and the environment's build, and record the result in the request. Compare everything the image shows: titles, fields and options, and also the texts on the screen, such as descriptions and help texts. If the shown panel may differ, flag it for the reviewer in the request, in the review packet and in the pull request body. It does not block the image.
+- **Finding the commit of the environment's build:** a version with no git tag in the source repository can still be tied to a commit. The build system tags the build of each version (`v_<version>`), and that build names its commit. Look there before you conclude that the build cannot be tied; your setup's instructions say how to read it.
+- **The environment's build cannot be tied to a commit** (neither the source repository nor the build system has a tag for the version): compare with the nearest earlier build that can be. Say in the request which build was used, and flag the image as "may differ" for the reviewer. Never write that it matches.
 - Name the file with the version the page describes.
 
 ## How it is taken

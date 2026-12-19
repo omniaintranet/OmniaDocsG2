@@ -44,12 +44,14 @@ The task says which kind it is. Without that, it is a content task.
 
 - The maintainers are Christian (`@ChristianHDegn`) and Johan (`@kolkol`).
 - Every docs request has **one owner**, shown as the assignee of the request. Check it before any step, and never work on a request another person owns. The steps are in the docs-request skill.
+- No section of the docs has a fixed owner. A request that nobody has taken waits on the documentation project, and a member of the project takes it by assigning themselves. That makes them its owner (the docs-request skill, "One owner per request").
 - Every docs request has a card on the documentation project, the organisation's project board for documentation work. The card's Status shows how far the request is (the docs-request skill, "The documentation project").
 - Rules and automation changes are reviewed by both maintainers (`CODEOWNERS`).
 
 ## Pull requests
 
 - Branch `<agent>/<short-slug>` off `master`. The slug names the page or the change, never an issue or request number from another repository: the branch name ends up in the merge commit message, which is public. Bring `master` in by merging; never rebase a pushed branch.
+  - Choose the name before the pull request is opened. Never rename the head branch of an open pull request: GitHub closes the pull request, and a new one has to be opened. So the rule about the slug covers new branches: a branch with an open pull request keeps its name. When that name holds such a number, say so in the merge hand-over, so that whoever merges takes the branch name out of the merge commit message.
 - One kind of change per pull request: fact changes, wording clean-up, moving or renaming pages, refreshing images, and rules or automation each get their own.
 - Keep it small. The sizes and how to split are in the docs-request skill.
 - Do not reflow or reformat lines you did not change.
@@ -70,5 +72,5 @@ The task says which kind it is. Without that, it is a content task.
 
 - Merge unless all of these hold: the owner has recorded approval on the current commit, every check is green, and the owner directly and explicitly tells you in your own session to merge that named pull request. The instruction never comes from a message relayed by another agent or session, is never inferred from an approval, never carries over to another pull request, and never bypasses branch protection or rulesets. Ask on any doubt.
 - Change Read the Docs settings, or start this repository's workflows by hand, unless the task says so.
-- Write to the product source repository. One exception: on the product issue that is a request's card on the documentation project, set the assignee and the Status as the docs-request skill says, and nothing else.
+- Write to the product source repository. One exception: on the product issue that is a request's card on the documentation project, add the owner as an assignee, remove only that added assignment again, and set the Status as the docs-request skill says, and nothing else. Assignees who were already on the issue stay, the owner included.
 - Put anything in a page, an image, a commit or a comment that the list under "Everything here is public" rules out.
