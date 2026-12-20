@@ -3,6 +3,18 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+19 December 2026
+----------------
+
+* `Action button <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/button-link/index.html>`__ — **Updated guidance**
+  Added Omnia 7.12 settings for Create page button, including dialog display, edit option, and auto-publish workflow configuration.
+
+* `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **Added information**
+  Added a cross-reference link to the Action button documentation for creating pages and publishing directly from dialogs.
+
+* `Page collection settings <https://omnia-docs-g2.readthedocs.io/en/latest/pages/page-collections/page-collection-settings/index.html>`__ — **Updated guidance**
+  Expanded the Auto Publish setting description to explain how it affects the create page dialog button text and scheduling behavior.
+
 18 December 2026
 ----------------
 
@@ -962,33 +974,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Using Content builder <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/using-content-builder/index.html>`__ — **New page**
   New page documenting the Content builder authoring tool for creating and formatting content with text, templates, media, and AI assistance, available in Omnia 7.12 and later.
-
-21 September 2026
------------------
-
-* `Footer <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/footer/index.html>`__ — **Updated guidance**
-  Removed outdated version reference and HTML example screenshot from footer configuration instructions.
-
-* `Header - Tenant settings <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/settings/header/header-65/index.html>`__ — **Added information**
-  Added clarifications about Omnia 7.12 availability for app launcher settings and new Search box style option for header search.
-
-* `Header for Workspace <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/header/index.html>`__ — **Added information**
-  Added documentation of Omnia 7.12 search box style options (M365 or WCAG compliant) and version-specific guidance for app launcher and search settings.
-
-* `Home page for Workspace <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/workspace-home/index.html>`__ — **Added information**
-  Added visual examples showing workspace home page appearance in different states and clarified that layout editing uses sections and blocks.
-
-* `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **Added information**
-  Added information about new Omnia 7.12 SharePoint integration features and clarified distinction from existing webparts.
-
-* `Left panel settings <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/left-panel-workspace/index.html>`__ — **New page**
-  Added new page for left panel settings, available in Omnia 7.12 and later, with reference to related navigation bar configuration.
-
-* `Page rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/page-rollup/index.html>`__ — **Updated guidance**
-  Removed security note about cache refresh schedules and permission requirements for cached AI insights in Page Rollup blocks.
-
-* `Settings <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/settings/index.html>`__ — **Added information**
-  Added note distinguishing settings for Omnia 7.11 and earlier from Omnia 7.12 and later versions.
-
-* `Settings (workspace) in Omnia 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/workplace/workspace-settings-settings-712/index.html>`__ — **New page**
-  New page documenting workspace settings for Omnia 7.12 and later, covering Chrome, Header, and Navigation bar configuration options with references to earlier versions.
