@@ -1,7 +1,7 @@
 Release 7.12
 ============
 
-Release 7.12.9
+Release 7.12.11
 --------------------------------------
 
 - Fixed missing notifications in Multiple Query tabs when an item has no value for a filtered user property.
