@@ -3,6 +3,12 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+22 December 2026
+----------------
+
+* `Release 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/omnia-feed/7/hotfix-releases/versions.html>`__ — **Correction**
+  Corrected version number to 7.12.11 for the Omnia Feed hotfix release.
+
 19 December 2026
 ----------------
 
@@ -908,69 +914,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Using Content builder <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/using-content-builder/index.html>`__ — **Added information**
   Expanded with new sections for dividers, template conversion, duplicating areas, media objects, person objects, and complete table settings with multiple new instructional images.
-
-24 September 2026
------------------
-
-* `Bulk update and republish <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/bulk-update/index.html>`__ — **New page**
-  New documentation for bulk update and republish of controlled documents on SharePoint sites.
-
-* `Business profile <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/business-profile/index.html>`__ — **Updated guidance**
-  Added procedures and examples for listing business profiles in the tenant, including details about returned data and listing-specific considerations.
-
-* `Content builder <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/content-builder/index.html>`__ — **New page**
-  Added documentation for the Content builder block, an authoring tool available in Omnia 7.12 and later, including settings and configuration options.
-
-* `Controlled documents <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/document/index.html>`__ — **New page**
-  Added comprehensive documentation page for the controlled document connector covering discovery, creation, editing, and publishing operations.
-
-* `Controlled-document library <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/controlled-document-library/index.html>`__ — **New page**
-  New page documenting how to activate and manage controlled-document libraries on Teamwork apps through the connector.
-
-* `Document management <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/index.html>`__ — **New page**
-  Added documentation overview for Omnia document management, covering setup of document types, templates, libraries, and workflows for managing controlled documents.
-
-* `Document templates <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/document-template/index.html>`__ — **New page**
-  Added documentation for document templates covering listing, creating, and managing uploaded or linked templates through the connector.
-
-* `Document types <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/document-type/index.html>`__ — **New page**
-  Added comprehensive guide to document types covering listing, creating, configuring settings tabs, and managing document type hierarchies in the connector.
-
-* `Omnia MCP examples <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/index.html>`__ — **Added information**
-  Expanded guidance on scope selection, explaining how the connector offers candidates as a list and indicates when there are more than 50.
-
-* `Page rollup <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/page-rollup/index.html>`__ — **Spelling / grammar**
-  Corrected spelling of 'placeholder' in the Placeholder image if empty option description.
-
-* `Process <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/process/index.html>`__ — **New page**
-  New page documenting the Process connector for listing, viewing, and displaying process steps in Omnia Management System.
-
-* `Property bag <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/property-bag/index.html>`__ — **New page**
-  New page explaining how to view Omnia's property bag settings at tenant, business profile, and Publishing App scopes.
-
-* `Publishing App <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/publishing-app/index.html>`__ — **Updated guidance**
-  Expanded guidance with new sections detailing how to list apps, view app details, and create apps, plus additional considerations for scopes, statuses, and connector actions.
-
-* `Publishing App template <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/publishing-app-template/index.html>`__ — **Updated guidance**
-  Added documentation for listing Publishing App templates, including examples and scope requirements; previously covered only template creation.
-
-* `Release 7 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/mcp/7/index.html>`__ — **Added information**
-  Expanded the list of MCP supported areas to include property bags, Management System processes, document management, and Teamwork apps capabilities.
-
-* `Release 7.11 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/mcp/7/hotfix-releases/versions.html>`__ — **Added information**
-  Added Release 7.11.31 section documenting new MCP capabilities for managing business profiles, Publishing Apps, document types, controlled documents, and related features.
-
-* `Retention <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/retention/index.html>`__ — **New page**
-  Added new documentation page for the Retention connector, covering listing documents under retention and terminating retention for selected documents.
-
-* `Review and approval <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/review-approval/index.html>`__ — **New page**
-  Added documentation for review and approval workflows on controlled documents, including tasks, approval procedures, review management, and related connector actions.
-
-* `Search <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/search/index.html>`__ — **Updated guidance**
-  Added procedures for requesting search diagnostics to understand why searches behave as they do, explaining that diagnostics are only returned when asked and extend result length.
-
-* `Teamwork apps <https://omnia-docs-g2.readthedocs.io/en/latest/mcp/examples/document-management/teamwork-app/index.html>`__ — **New page**
-  Added Teamwork apps documentation covering template creation, app provisioning, feature activation, and connector actions.
-
-* `Using Content builder <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/using-content-builder/index.html>`__ — **New page**
-  New page documenting the Content builder authoring tool for creating and formatting content with text, templates, media, and AI assistance, available in Omnia 7.12 and later.
