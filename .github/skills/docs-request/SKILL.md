@@ -78,13 +78,17 @@ Group the fact list by page and set the size on the request, before any text is 
 
 Words are changed words. Images are the new and the replaced ones: an image that stays as it is does not count.
 
-Anything bigger is split. Write the proposed pull requests into the request: title, pages, facts and size of each. One pull request: go on. Several: start the first and list the rest, so the owner can change the split.
+Anything bigger is split. Write the proposed pull requests into the request: title, pages, facts and size of each. List them all, so the owner can change the split.
+
+For each published image you propose to remove without a replacement, give the reason in the request with the proposed split, also when there is only one pull request. Ask the owner whether to replace it, remove it or keep it for now: the choice is the owner's (`.github/instructions/screenshots.instructions.md`, "When to add an image"). Never leave it for the review.
+
+Start the first or only pull request when the owner has answered every such question for it. With no such question, start at once. Apply the same check before drafting each later pull request.
 
 - One pull request answers one reader question about one feature. It holds the pages that must change together for the docs to agree with themselves.
 - Every pull request is publishable alone: merging it leaves the docs correct, and it links only to pages that exist.
 - One kind of change per pull request (`AGENTS.md`). A pull request that moves a page changes no text in it.
 - A section and its images stay in the same pull request.
-- A pull request that only changes images says, for each image, what happens to it: replaced or removed. Removing an image from a published page without a replacement is the owner's choice (`.github/instructions/screenshots.instructions.md`, "When to add an image"). Put the question in the request with the split: replace, remove, or keep for now, with the reason for each image. Wait for the answer before drafting. Never leave it for the review.
+- In the Images section of a pull request that only changes images, list each changed image as added, replaced or removed.
 - Split by page first, then by audience, then by reader task, then by section of a long page.
 - A series runs one after the other, each from `master`, never stacked. Each pull request is a line under the request with its own state: not started, drafting, in review or merged.
 - Draft the next pull request of a series when the earlier one has merged, unless the owner asks for it earlier. A review round on the earlier one can change what the next one must say.

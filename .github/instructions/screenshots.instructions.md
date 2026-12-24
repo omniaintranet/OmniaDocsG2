@@ -9,7 +9,7 @@ Every image in this repository is published to customers. These rules apply to a
 ## When to add an image
 
 - One image per screen or dialog the reader must recognise. None for decoration.
-- Replace an existing image only when the screen has changed.
+- Replace an existing image only when the screen has changed, or when the owner chooses a replacement because the published image shows something it should not. Every replacement must pass the checks under "Before it is pushed".
 - Taking an image off a published page without a replacement is the owner's decision, also when the image shows something it should not. Ask before the pull request is drafted, and for each image: replace it, remove it, or keep it for now. In a docs request the question goes in the request with the split (the docs-request skill, step 3).
 - A section and its images are reviewed together, in the same pull request.
 
