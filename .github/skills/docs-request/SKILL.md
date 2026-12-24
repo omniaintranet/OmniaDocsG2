@@ -84,6 +84,7 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 - Every pull request is publishable alone: merging it leaves the docs correct, and it links only to pages that exist.
 - One kind of change per pull request (`AGENTS.md`). A pull request that moves a page changes no text in it.
 - A section and its images stay in the same pull request.
+- A pull request that only changes images says, for each image, what happens to it: replaced or removed. Removing an image from a published page without a replacement is the owner's choice (`.github/instructions/screenshots.instructions.md`, "When to add an image"). Put the question in the request with the split: replace, remove, or keep for now, with the reason for each image. Wait for the answer before drafting. Never leave it for the review.
 - Split by page first, then by audience, then by reader task, then by section of a long page.
 - A series runs one after the other, each from `master`, never stacked. Each pull request is a line under the request with its own state: not started, drafting, in review or merged.
 - Draft the next pull request of a series when the earlier one has merged, unless the owner asks for it earlier. A review round on the earlier one can change what the next one must say.
@@ -103,6 +104,7 @@ Anything bigger is split. Write the proposed pull requests into the request: tit
 2. Write or change the `.rst` following `.github/instructions/Documentation.instructions.md`, the writing rules, and the structure of the section the page is in.
 3. State only what step 2 verified. Leave out the rest and list it for the pull request.
    - Keep each file's line endings (`AGENTS.md`, "Pull requests"). Run `git diff --stat` before every commit: a small change that shows the whole page as changed has lost them.
+   - Run `git status` before every commit as well. After `git rm` of an image, the change to the page is not staged until you add it (`AGENTS.md`, "Pull requests").
 4. Take the screenshots (`.github/instructions/screenshots.instructions.md`).
 5. Build. Done means no new warnings compared with a build of `master`.
 6. Run the docs review check locally (`.github/docs-review/README.md`) and fix what it reports.
