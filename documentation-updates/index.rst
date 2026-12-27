@@ -896,21 +896,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Using targeting personas <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/user-management/targeting-personas/using-targeting-personas/index.html>`__ — **New page**
   New documentation page explaining how to use targeting personas in Omnia for testing purposes, including permission setup and step-by-step usage instructions.
-
-28 September 2026
------------------
-
-* `Content builder <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/content-builder/index.html>`__ — **Updated guidance**
-  Clarified that AI assistance creates suggested content rather than all content, and improved wording for clarity and tone.
-
-* `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **Updated guidance**
-  Clarified availability of webparts feature and reorganized Omnia 7.12 SharePoint integration content with new introductory section.
-
-* `Omnia 7 release notes <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.0/versions.html>`__ — **Added information**
-  Added release notes for version 7.11.31, covering bidirectional People Rollup, Burmese language support, search improvements, and a Business Profile onboarding redirect fix.
-
-* `The full page experience <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/full-page-experience/index.html>`__ — **New page**
-  New page documenting the Omnia full page experience feature in SharePoint, including enablement, configuration, and usage of the Omnia full page experience block.
-
-* `Using Content builder <https://omnia-docs-g2.readthedocs.io/en/latest/general-assets/using-content-builder/index.html>`__ — **Added information**
-  Expanded with new sections for dividers, template conversion, duplicating areas, media objects, person objects, and complete table settings with multiple new instructional images.

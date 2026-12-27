@@ -1,8 +1,6 @@
 {
   "version": 2,
   "processed_commits": {
-    "9b63631a8b96960ac91f6a5f7b318a1cf40eda9f": "2026-09-28",
-    "ce1504ad0d723c5e2c59b14ee9b40ef23542266a": "2026-09-28",
     "09078fa99aff89696fd301af71937c28654adf06": "2026-09-30",
     "b8952bc46cf4ee333ed4030b51d34233acd1d46a": "2026-10-09",
     "d4443ab0c445676e352f347e4e8eb542b04aae78": "2026-10-09",
@@ -14,8 +12,6 @@
     "1c23e52fcf5b9c44be18b7d9c17004f63a629dfd": "2026-10-15",
     "8bdcebc7ddf2f5083d1aeee3a8546cacd5cfe086": "2026-10-15",
     "e76d0087548b3d62ac5c05da9e874a165d6fc677": "2026-10-15",
-    "227199028650af76d1191fbd4eade3064c0293c3": "2026-09-28",
-    "df3fabf9c3fad4a642c40e22901dea2acb48ba12": "2026-09-28",
     "46cd0efcd996dfec1c58e541d76a94a3fac7577d": "2026-10-05",
     "ed14bb700122643782bb8f9904272be201755597": "2026-10-05",
     "96b82a417bc8c65d11f398396c09c6baafc38415": "2026-10-05",
@@ -152,32 +148,6 @@
     "7ae4fe2090f6a8a0250130350ca2069241bdc7a6": "2026-10-16",
     "8481859e4a7126385745c75e8f8fe69159a69653": "2026-10-16",
     "315bd1ba1378c4a091bf5cf315a9ee84581ef0f6": "2026-10-16",
-    "5a4e9a916922921d195da35f33cdcf8aa7015ee1": "2026-09-28",
-    "c9ffa163d83adcf7ab0768d46673a522fc077d2d": "2026-09-28",
-    "a80fc3d7060f094ea147812e42e1cdba169c521f": "2026-09-28",
-    "10ec62e190468aa382dd7af3228013cd8445d161": "2026-09-28",
-    "e2d0e30dfdd89adaa8c1409d7527de22e506dd1d": "2026-09-28",
-    "52b32f2607c175d7b4f6a9f07e65f3e7cdf75c03": "2026-09-28",
-    "37a2de428e982c155e687b3ecaedcb1cdd575f91": "2026-09-28",
-    "630219fec6042cdbfca34f3c655c917057d15d10": "2026-09-28",
-    "9a0a83f471b1ac1f0e671040b0a52940219d55a0": "2026-09-28",
-    "8c82907124fb9432d133162f9b0670a61220722c": "2026-09-28",
-    "2fa7e26c07a28445498b3f8833610ee8a89c14e5": "2026-09-28",
-    "bd336b40b1af2669820bb26d5823ede4e4acf042": "2026-09-28",
-    "ffe339ddf222842d8f64f014ce605e2823c252d4": "2026-09-28",
-    "c43362508f7780948879536913ec7e080940325e": "2026-09-28",
-    "f5a5a815d739547f6e864cfa0e1db4b0c26919b4": "2026-09-28",
-    "31f4ac3a10dd32bfe39d196365cbe583bd99627e": "2026-09-28",
-    "50cd7ee3f94e2ec9c84a0c6a5909aa54a4cf7cd6": "2026-09-28",
-    "ac7bf3fedd2cef5d758c9faaad2f08f51292e277": "2026-09-28",
-    "5fcef1df25ac2f2b785be27436f0a4d830c78931": "2026-09-28",
-    "ad224cb822925e6bbc42b210153d982023adb8b4": "2026-09-28",
-    "cb9ee0ec1f6d8c36df0a94782ecf58839b68ff1c": "2026-09-28",
-    "58c5cdd5e65072024fa169bf155b6ad8c3ca6d0f": "2026-09-28",
-    "cdf199993d4c8d565829daf4c667f3e2f2fe9dd4": "2026-09-28",
-    "907d51bb9fd4f1fb3c553c0a932c9e10fd5cc565": "2026-09-28",
-    "38696f6dbd23457fff98f332565a2f3daf3f63b0": "2026-09-28",
-    "8a7862bc4df12bb023dfb92ae252e4ea5224dff5": "2026-09-28",
     "1fe0d83dabdb19c8323448cc3e0da92a15b07df3": "2026-09-29",
     "6d1f7a42d982a391e9dc36eeaded854f77a5ffcc": "2026-09-29",
     "3bfabaca1383af4680248ab753b9bd1208dffdf0": "2026-09-29",
@@ -3323,70 +3293,6 @@
       "sources": [
         "4643031613e595099a6d8789d5485d7e1fade410",
         "99e45425c529d8a9919c47d04779a48c99634ea1"
-      ]
-    },
-    {
-      "date": "2026-09-28",
-      "path": "use-omnia-in-sharepoint/index.rst",
-      "classification": "Updated guidance",
-      "description": "Clarified availability of webparts feature and reorganized Omnia 7.12 SharePoint integration content with new introductory section.",
-      "sources": [
-        "50cd7ee3f94e2ec9c84a0c6a5909aa54a4cf7cd6",
-        "5fcef1df25ac2f2b785be27436f0a4d830c78931",
-        "ac7bf3fedd2cef5d758c9faaad2f08f51292e277"
-      ]
-    },
-    {
-      "date": "2026-09-28",
-      "path": "use-omnia-in-sharepoint/full-page-experience/index.rst",
-      "classification": "New page",
-      "description": "New page documenting the Omnia full page experience feature in SharePoint, including enablement, configuration, and usage of the Omnia full page experience block.",
-      "sources": [
-        "38696f6dbd23457fff98f332565a2f3daf3f63b0",
-        "58c5cdd5e65072024fa169bf155b6ad8c3ca6d0f",
-        "8a7862bc4df12bb023dfb92ae252e4ea5224dff5",
-        "907d51bb9fd4f1fb3c553c0a932c9e10fd5cc565",
-        "ad224cb822925e6bbc42b210153d982023adb8b4",
-        "cb9ee0ec1f6d8c36df0a94782ecf58839b68ff1c",
-        "cdf199993d4c8d565829daf4c667f3e2f2fe9dd4"
-      ]
-    },
-    {
-      "date": "2026-09-28",
-      "path": "release-notes/7.0/versions.rst",
-      "classification": "Added information",
-      "description": "Added release notes for version 7.11.31, covering bidirectional People Rollup, Burmese language support, search improvements, and a Business Profile onboarding redirect fix."
-    },
-    {
-      "date": "2026-09-28",
-      "path": "general-assets/using-content-builder/index.rst",
-      "classification": "Added information",
-      "description": "Expanded with new sections for dividers, template conversion, duplicating areas, media objects, person objects, and complete table settings with multiple new instructional images.",
-      "sources": [
-        "10ec62e190468aa382dd7af3228013cd8445d161",
-        "2fa7e26c07a28445498b3f8833610ee8a89c14e5",
-        "31f4ac3a10dd32bfe39d196365cbe583bd99627e",
-        "37a2de428e982c155e687b3ecaedcb1cdd575f91",
-        "52b32f2607c175d7b4f6a9f07e65f3e7cdf75c03",
-        "630219fec6042cdbfca34f3c655c917057d15d10",
-        "8c82907124fb9432d133162f9b0670a61220722c",
-        "9a0a83f471b1ac1f0e671040b0a52940219d55a0",
-        "a80fc3d7060f094ea147812e42e1cdba169c521f",
-        "bd336b40b1af2669820bb26d5823ede4e4acf042",
-        "c43362508f7780948879536913ec7e080940325e",
-        "e2d0e30dfdd89adaa8c1409d7527de22e506dd1d",
-        "f5a5a815d739547f6e864cfa0e1db4b0c26919b4",
-        "ffe339ddf222842d8f64f014ce605e2823c252d4"
-      ]
-    },
-    {
-      "date": "2026-09-28",
-      "path": "blocks/content-builder/index.rst",
-      "classification": "Updated guidance",
-      "description": "Clarified that AI assistance creates suggested content rather than all content, and improved wording for clarity and tone.",
-      "sources": [
-        "5a4e9a916922921d195da35f33cdcf8aa7015ee1",
-        "c9ffa163d83adcf7ab0768d46673a522fc077d2d"
       ]
     }
   ]
