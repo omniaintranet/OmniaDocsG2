@@ -1,7 +1,6 @@
 {
   "version": 2,
   "processed_commits": {
-    "09078fa99aff89696fd301af71937c28654adf06": "2026-09-30",
     "b8952bc46cf4ee333ed4030b51d34233acd1d46a": "2026-10-09",
     "d4443ab0c445676e352f347e4e8eb542b04aae78": "2026-10-09",
     "5644b6e09f7ac30ac61a0ee2e3eb19db0ad6225f": "2026-10-13",
@@ -148,40 +147,6 @@
     "7ae4fe2090f6a8a0250130350ca2069241bdc7a6": "2026-10-16",
     "8481859e4a7126385745c75e8f8fe69159a69653": "2026-10-16",
     "315bd1ba1378c4a091bf5cf315a9ee84581ef0f6": "2026-10-16",
-    "471fcf827ae600dcecbdd52c84addf9e72abad3b": "2026-09-30",
-    "7fb8b84e9916175a9e23b9b93ab1ce82b4abb3c2": "2026-09-30",
-    "9da61d9e4890de05eaf0e5eebae1f632174d8155": "2026-09-30",
-    "867308dc19ffa74ef5e3f1f24e1616f388fb8504": "2026-09-30",
-    "11c4d36f53d85923d34e4a29f1bfb11007dc3e2d": "2026-09-30",
-    "3c63bd07440d39e98e7cad44a52c4113f9c828d3": "2026-09-30",
-    "c83dd03ea5a334044dae885d63247330c9acce78": "2026-09-30",
-    "2f3daa71a9810935f9637ea1279d1bac190b8623": "2026-09-30",
-    "89fdd47b8e4d6af82a3b676f0728c714b91ed37b": "2026-09-30",
-    "1f9a7932087c9149cdca2ffbded436d8586a65ad": "2026-09-30",
-    "721a40ff3b538525625c7835570623b24d71f84f": "2026-09-30",
-    "5891c4109214f2f135ce4635fb04af446a9f09de": "2026-09-30",
-    "4c54e3644f4b57d2f1877826dd7f63e187fb9f44": "2026-09-30",
-    "74584b5622ee76fe0e1d3d1acee6bfee12ca4c9b": "2026-09-30",
-    "8acca59775577a129489678506077591be725d10": "2026-09-30",
-    "9cf9c8b9897a5c1afda22c69943c1313681a1b49": "2026-09-30",
-    "946ac6aac8c70a9381342dce0839b6d471c0da2d": "2026-09-30",
-    "539c09ff8fad733c2668cf003210e66f0c9d12b6": "2026-09-30",
-    "2aa09becbe3defc2eaca04685194141404436292": "2026-09-30",
-    "75043cf8204387e672a8bff55543d2331d5751ce": "2026-09-30",
-    "5889b0a2d58761a2640f424310e369c392160a8f": "2026-09-30",
-    "7122bedbae68e8c06e2f1a5709f60588799db614": "2026-09-30",
-    "3da8823f99f1635d04c111c6024bda2c67315809": "2026-09-30",
-    "3dc2f211fae0beeb30d92a56eca3806020598dfb": "2026-09-30",
-    "5c31b203f0e2a538bea019b650f4697e3b72a9a5": "2026-09-30",
-    "07fefa67d92e567345011b421e6d325db7326656": "2026-09-30",
-    "cc79dbcd3e67e4ffc9f33330e09410667b0f3acc": "2026-09-30",
-    "94cd07db21694cec38ee8e396511626fdd65dd44": "2026-09-30",
-    "fdf36abb87974e6519efe65056451c63eb8bb39f": "2026-09-30",
-    "a33b2b401e5fa2c1eb09d8365155c3000fd82d16": "2026-09-30",
-    "3b21e354b76047212291665c518fc36a0e34a951": "2026-09-30",
-    "061459b71531e6b2fd091b0b442d0176e094d762": "2026-09-30",
-    "7a2b8f99aca0bccbfd1de41dbee8cc564b08870a": "2026-09-30",
-    "d8c09baacec8016fa978fa349c51cea82a87b6c4": "2026-09-30",
     "5bdfc0997548c1efc09d39cbcbdbd43c1baba2a4": "2026-10-02",
     "a1804d1142a7afc5a66d2d5b393fe9f63dc0e182": "2026-10-02",
     "45bf76ee0582d11eb39c6842b769b48a16a415cb": "2026-10-02",
@@ -3019,104 +2984,6 @@
         "45bf76ee0582d11eb39c6842b769b48a16a415cb",
         "5bdfc0997548c1efc09d39cbcbdbd43c1baba2a4",
         "a1804d1142a7afc5a66d2d5b393fe9f63dc0e182"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "blocks/current-navigation/index.rst",
-      "classification": "Navigation update",
-      "description": "Added notice clarifying this page applies to Omnia 7.11 and earlier, directing Omnia 7.12+ users to version-specific documentation.",
-      "sources": [
-        "8acca59775577a129489678506077591be725d10"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "blocks/current-navigation-712/index.rst",
-      "classification": "New page",
-      "description": "Added documentation for Current navigation block settings in Omnia 7.12, including style presets, general configuration options, node indicators, and visual customization.",
-      "sources": [
-        "2aa09becbe3defc2eaca04685194141404436292",
-        "3da8823f99f1635d04c111c6024bda2c67315809",
-        "539c09ff8fad733c2668cf003210e66f0c9d12b6",
-        "5889b0a2d58761a2640f424310e369c392160a8f",
-        "7122bedbae68e8c06e2f1a5709f60588799db614",
-        "74584b5622ee76fe0e1d3d1acee6bfee12ca4c9b",
-        "75043cf8204387e672a8bff55543d2331d5751ce",
-        "946ac6aac8c70a9381342dce0839b6d471c0da2d",
-        "9cf9c8b9897a5c1afda22c69943c1313681a1b49"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "blocks/breadcrumb/index.rst",
-      "classification": "Added information",
-      "description": "Added note clarifying this page covers Omnia 7.11 and earlier, with a link to Omnia 7.12+ breadcrumb settings.",
-      "sources": [
-        "07fefa67d92e567345011b421e6d325db7326656",
-        "5c31b203f0e2a538bea019b650f4697e3b72a9a5"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "blocks/breadcrumb-settings-712/index.rst",
-      "classification": "New page",
-      "description": "New documentation page for Breadcrumb block settings in Omnia 7.12 and later, covering style presets, query options, separators, fonts, and hover state configuration.",
-      "sources": [
-        "061459b71531e6b2fd091b0b442d0176e094d762",
-        "3b21e354b76047212291665c518fc36a0e34a951",
-        "3dc2f211fae0beeb30d92a56eca3806020598dfb",
-        "7a2b8f99aca0bccbfd1de41dbee8cc564b08870a",
-        "94cd07db21694cec38ee8e396511626fdd65dd44",
-        "a33b2b401e5fa2c1eb09d8365155c3000fd82d16",
-        "cc79dbcd3e67e4ffc9f33330e09410667b0f3acc",
-        "d8c09baacec8016fa978fa349c51cea82a87b6c4",
-        "fdf36abb87974e6519efe65056451c63eb8bb39f"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "blocks/banner/index.rst",
-      "classification": "Added information",
-      "description": "Documented the Omnia 7.12 banner editor updates including new layout options and reorganized settings interface with explanatory screenshots.",
-      "sources": [
-        "11c4d36f53d85923d34e4a29f1bfb11007dc3e2d",
-        "3c63bd07440d39e98e7cad44a52c4113f9c828d3",
-        "721a40ff3b538525625c7835570623b24d71f84f",
-        "867308dc19ffa74ef5e3f1f24e1616f388fb8504",
-        "c83dd03ea5a334044dae885d63247330c9acce78"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "admin-settings/tenant-settings/user-management/targeting-personas/using-targeting-personas/index.rst",
-      "classification": "Updated guidance",
-      "description": "Added note that only targeting applies, not permissions, and relocated permission details to reference the tenant permissions page.",
-      "sources": [
-        "9da61d9e4890de05eaf0e5eebae1f632174d8155"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "admin-settings/tenant-settings/permissions/index.rst",
-      "classification": "Added information",
-      "description": "Added information about Analytics and Targeting personas permission settings available in Omnia 7.12 and later.",
-      "sources": [
-        "1f9a7932087c9149cdca2ffbded436d8586a65ad",
-        "2f3daa71a9810935f9637ea1279d1bac190b8623",
-        "471fcf827ae600dcecbdd52c84addf9e72abad3b",
-        "4c54e3644f4b57d2f1877826dd7f63e187fb9f44",
-        "5891c4109214f2f135ce4635fb04af446a9f09de",
-        "7fb8b84e9916175a9e23b9b93ab1ce82b4abb3c2"
-      ]
-    },
-    {
-      "date": "2026-09-30",
-      "path": "admin-settings/business-group-settings/permissions/index.rst",
-      "classification": "Spelling / grammar",
-      "description": "Corrected capitalization of 'profile' in the page title from 'Profile' to 'profile' for consistency with documentation style.",
-      "sources": [
-        "89fdd47b8e4d6af82a3b676f0728c714b91ed37b"
       ]
     }
   ]

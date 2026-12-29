@@ -827,27 +827,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Templates <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/sign-off-requests-613/sign-off-templates-613/index.html>`__ — **Updated guidance**
   Added separate procedures for adding SharePoint pages to sign-off templates, with reorganized and clearer step-by-step instructions for both Omnia and SharePoint workflows.
-
-30 September 2026
------------------
-
-* `Banner <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/banner/index.html>`__ — **Added information**
-  Documented the Omnia 7.12 banner editor updates including new layout options and reorganized settings interface with explanatory screenshots.
-
-* `Breadcrumb <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/breadcrumb/index.html>`__ — **Added information**
-  Added note clarifying this page covers Omnia 7.11 and earlier, with a link to Omnia 7.12+ breadcrumb settings.
-
-* `Breadcrumb settings in Omnia 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/breadcrumb-settings-712/index.html>`__ — **New page**
-  New documentation page for Breadcrumb block settings in Omnia 7.12 and later, covering style presets, query options, separators, fonts, and hover state configuration.
-
-* `Current navigation in Omnia 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/blocks/current-navigation-712/index.html>`__ — **New page**
-  Added documentation for Current navigation block settings in Omnia 7.12, including style presets, general configuration options, node indicators, and visual customization.
-
-* `Permissions for a business profile <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/business-group-settings/permissions/index.html>`__ — **Spelling / grammar**
-  Corrected capitalization of 'profile' in the page title from 'Profile' to 'profile' for consistency with documentation style.
-
-* `Permissions for the tenant <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/permissions/index.html>`__ — **Added information**
-  Added information about Analytics and Targeting personas permission settings available in Omnia 7.12 and later.
-
-* `Using targeting personas <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/user-management/targeting-personas/using-targeting-personas/index.html>`__ — **Updated guidance**
-  Added note that only targeting applies, not permissions, and relocated permission details to reference the tenant permissions page.
