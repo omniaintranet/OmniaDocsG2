@@ -1,3 +1,57 @@
+7.12.24
+========================================
+(Omnia 7.12.24 / Workplace 7.12.24 / WCM 7.12.24 / MS 7.12.24 / Analytics 7.12.11 / Feed 7.12.11)
+
+**Pages and blocks**
+
+- Page collections can now be moved to another publishing app when the apps have variations. The dialog shows how each variation maps to the target app, and the mapping can be changed for all variations except the default
+- Publishing apps can now be deleted after page collections have been moved out of them. Page types still used by the moved pages are kept as tenant page types (#61782)
+- Pages created by automatic page creation now get the default values set for the target page collection, including terms, dates, yes/no fields and the current user (#61788)
+- Automatic page translation now retries when the translation service is busy or fails. If a text still can't be translated, the page keeps the source text instead of getting a blank title, and the other languages are still translated (#61552)
+- A new setting, Max parallel translations, limits how many translations run at the same time for a page
+- Automatic page translation now creates all variation pages even if an FAQ item title is empty or can't be read
+- Users who can edit a page through page or page collection permissions can now use the Design tab when the page has a local page type (#62445)
+- Readers who open a page from the navigation after it has been republished now get the new version instead of an access denied page (#44205)
+- Current and hovered rows in the classic Current navigation block now use black or white text, whichever is easier to read against the theme color (#62102)
+- Unknown URLs outside publishing apps now show the Not Found layout instead of the start page (#61847)
+- Long page titles in the page picker now stay on one line and are cut off with an ellipsis (#61643)
+- Clicking a person's name in page feedback now opens their profile card instead of a broken Delve link (#62051)
+- Links to a SharePoint site in another business profile now update the navigation and notification panel without a page reload
+
+**Page Rollup**
+
+- The Newsletters view now shows the image above the text on mobile and in narrow columns, so the title and summary use the full width (#59879)
+- The previous and next arrows now stay fully visible when a list has many pages (#60753)
+- The like count now shows a thumbs-up instead of a heart when social reactions are turned off (#60724)
+
+**Search**
+
+- Page collection and publishing app can now be used to filter and refine pages in Omnia search, Page Rollup and Page Bulk Update, without setting up custom properties. Renamed page collections show their new title without reindexing (#59278)
+- Clicking a result in advanced search with "Run query with no filter" turned on no longer briefly shows a "No results found" message (#61618)
+- The search box placeholder no longer overlaps the typed text (#61408)
+
+**Documents and processes**
+
+- Upgrading or reactivating the Controlled documents library on a renamed Teamwork site now keeps the existing reader and approver groups
+- When publishing a controlled document or sending it for approval fails, the dialog now shows the reason, for example that the file is locked, encrypted or missing a required property, and what to do next
+- Word documents with continuous section breaks now get the right header on each page when converted to PDF
+- Process step status is now saved and shown consistently in Teams, SharePoint and the Process library
+
+**Accessibility**
+
+- Videos in the Media block now have a title for screen readers. Editors can write it in the video settings; otherwise the caption or a default text is used (#61243)
+- With accessibility features turned on, list views in all rollups now show the first text column in bold
+
+**Other**
+
+- A new Digital Signage administrator role can manage screens, page rollups and layouts without being a tenant admin (#61094)
+- Anonymous visitors can again open and download files uploaded to pages they have access to (#62059)
+- Site logos in rollups and search results now load with fewer requests
+- Sign-off reminder emails are no longer sent when "Send email in workflows" is turned off for the request type
+- "My Microsoft 365 profile" now opens the user's own profile in Microsoft 365 Copilot. The profile popup requires a Copilot license and Copilot Search (#60672)
+- General performance and security improvements
+
+
 7.12.16
 ========================================
 (Omnia 7.12.16 / Workplace 7.12.16 / WCM 7.12.16 / MS 7.12.16 / Analytics 7.12.5 / Feed 7.11.6)
