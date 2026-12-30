@@ -1,3 +1,60 @@
+7.12.24
+========================================
+(Omnia 7.12.24 / Workplace 7.12.24 / WCM 7.12.24 / MS 7.12.24 / Analytics 7.12.11 / Feed 7.12.11)
+
+**Pages and blocks**
+
+- Administrators can now move a page collection between publishing apps with one-to-one variation mapping. The move dialog shows each source variation and proposes a target variation by URL segment, with options to change any mapping. Moved pages, their rollup data, permissions and files are updated for the destination variation.
+- Automatic page creation now applies default values from the target page type's properties, including taxonomy terms, person assignments, dates and boolean flags. (#61788)
+- Publishing app deletion now succeeds when page collections have been moved to other apps, retaining page types that are still referenced by pages elsewhere.
+- Automatic page translation retries when the translator is temporarily unavailable and preserves the page title and text in the original language instead of publishing blank or incomplete content
+- Page version history now correctly displays the author and timestamp for draft versions saved after the initial version
+- Users with page or page collection editing rights can now edit the Design tab for pages that use local (publishing app) page types, without needing app-level permission
+- Automatic page translation no longer stops when an FAQ item title is stored as plain text, ensuring all language variations are created correctly
+- Current Navigation block text now reads clearly against selected and hovered row backgrounds, ensuring sufficient contrast for readability in both desktop and mobile menu views. (#62102)
+- Page picker dialog no longer wraps long page titles to multiple lines; titles stay on one row and truncate with ellipsis when needed. (#61643)
+- Feedback block now displays the profile card for each person who left feedback, showing their email address instead of a non-functional link. (#62051)
+- Saving permissions on a page or page collection in a non-default language variation now succeeds, closing the dialog and persisting the changes.
+
+**Page Rollup**
+
+- Newsletter page rollups stack images above text on mobile instead of squeezing them beside it, using the full width
+- Page Rollup and other rollup blocks keep navigation arrows fully visible when paging through many items, even with hundreds of page buttons. (#60753)
+- Page Rollup like-count indicator shows a thumbs-up icon when social reactions are disabled and a heart when enabled, restoring the previous behavior.
+
+**Search**
+
+- Page collection and Publishing app are now available as built-in properties for filtering, refining and displaying in Omnia search, Page Rollup queries and views, and Page Bulk Update searches. The properties stay correct when pages or collections move between apps.
+- Site logo icons in lists now load with batched requests instead of one request per logo, reducing the chance of SharePoint throttling
+- Advanced search blocks with run query enabled no longer show a brief "No results found" message when redirecting to a clicked result. (#61618)
+- Search box placeholder labels now float without covering the typed text, ensuring all characters remain visible at any configured height or font size. (#61408)
+
+**Documents and processes**
+
+- Preserve reader and approver group assignments when a Teamwork site title is renamed, preventing loss of access to controlled documents or interruption of approval workflows
+- Controlled documents now show why publishing failed: file locked, access denied, encryption, PDF conversion error, or throttling, with guidance on what to try next
+- Word documents with continuous section breaks now convert to PDF in controlled documents with correct headers and page breaks, matching the Word document layout
+- Process step status set in Microsoft Teams, SharePoint or the Omnia context now persists and is shared across contexts when viewing the latest published version
+- Anonymous visitors of extranet sites can again open and download documents uploaded to pages they can access
+
+**Accessibility**
+
+- Video iframes embedded by the Media block now include accessible titles for screen readers, using the editor's description when provided or a translated default label
+- With accessibility features on, the Media Rollup now consistently makes the first text column the row header in list views, matching the behavior of other rollups
+
+**Other**
+
+- Announcements created by extensions through the API are now readable by all users
+- New Digital Signage Admin role lets delegated users manage digital signage screens, layouts and templates without full tenant admin rights
+- The user profile completion check no longer throws errors for monthly schedules without an end date
+- Pages no longer show access denied in the metrics block when page cache contained a superseded version
+- Sign-off reminder emails now respect the request type's send email setting, matching other sign-off workflow emails
+- Microsoft 365 profile links now direct to the Copilot cloud experience, matching the behavior when opening from SharePoint
+- Unknown URLs outside of publishing apps now display the Not Found layout instead of the start page. (#61847)
+- Notification Panel block reloads its settings when navigating to a site in a different business profile, so the correct profile's panel displays without requiring a page reload.
+- General performance and security improvements
+
+
 7.12.16
 ========================================
 (Omnia 7.12.16 / Workplace 7.12.16 / WCM 7.12.16 / MS 7.12.16 / Analytics 7.12.5 / Feed 7.11.6)
