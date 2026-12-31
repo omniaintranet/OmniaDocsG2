@@ -56,6 +56,7 @@ The task says which kind it is. Without that, it is a content task.
 - Keep it small. The sizes and how to split are in the docs-request skill.
 - Do not reflow or reformat lines you did not change.
 - Keep each file's line endings. Many files here are checked out with Windows line endings, and some tools rewrite them without saying so (`sed -i` does). Run `git diff --stat` before every commit: a small change that shows the whole file as changed has lost its line endings. Restore the file and make the change again with a tool that keeps them.
+- Run `git status` before every commit. `git rm` stages only the removal of the file: the change to the page that showed the image is a separate change, and it is not staged until you add it. Commit the two together, so that no commit leaves a page pointing at an image that is gone.
 - A new page goes into a toctree. Every image has alt text.
 - Build before opening the pull request. Done means no new warnings compared with a build of `master`.
 - Run the docs review check locally and fix what it reports.
