@@ -3,6 +3,12 @@ Documentation updates
 
 Browse documentation pages updated in the last 90 days. Select a page title to read more.
 
+30 December 2026
+----------------
+
+* `Omnia 7 release notes <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.0/versions.html>`__ — **Added information**
+  Added release notes for Omnia 7.12.24 with improvements to page management, search, documents, processes, and accessibility.
+
 22 December 2026
 ----------------
 
@@ -812,18 +818,3 @@ Browse documentation pages updated in the last 90 days. Select a page title to r
 
 * `Release 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/7.12/index.html>`__ — **Updated guidance**
   Reorganized and expanded Release 7.12 content with detailed feature descriptions, audience guidance, and added images for clarity.
-
-2 October 2026
---------------
-
-* `How to use Omnia in SharePoint <https://omnia-docs-g2.readthedocs.io/en/latest/use-omnia-in-sharepoint/index.html>`__ — **Added information**
-  Added section documenting sign-off requests for SharePoint pages with explanation of how the feature works.
-
-* `Release 7.12 <https://omnia-docs-g2.readthedocs.io/en/latest/release-notes/omnia-feed/omnia-feed-app/7/versions.html>`__ — **Added information**
-  Added release notes documenting version 7.11.8 improvements to authentication flow, PDF link handling, and page variation matching.
-
-* `Sign-off requests <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/sign-off-requests-613/index.html>`__ — **Updated guidance**
-  Added prerequisites section clarifying required tenant features and updated scope to specify sign-off availability for Omnia and SharePoint pages.
-
-* `Templates <https://omnia-docs-g2.readthedocs.io/en/latest/admin-settings/tenant-settings/sign-off-requests-613/sign-off-templates-613/index.html>`__ — **Updated guidance**
-  Added separate procedures for adding SharePoint pages to sign-off templates, with reorganized and clearer step-by-step instructions for both Omnia and SharePoint workflows.

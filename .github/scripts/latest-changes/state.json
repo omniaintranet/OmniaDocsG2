@@ -147,24 +147,6 @@
     "7ae4fe2090f6a8a0250130350ca2069241bdc7a6": "2026-10-16",
     "8481859e4a7126385745c75e8f8fe69159a69653": "2026-10-16",
     "315bd1ba1378c4a091bf5cf315a9ee84581ef0f6": "2026-10-16",
-    "5bdfc0997548c1efc09d39cbcbdbd43c1baba2a4": "2026-10-02",
-    "a1804d1142a7afc5a66d2d5b393fe9f63dc0e182": "2026-10-02",
-    "45bf76ee0582d11eb39c6842b769b48a16a415cb": "2026-10-02",
-    "ceba983f7d6050baf79e71e984f2bacd3bff3ac5": "2026-10-02",
-    "3e8cc3724df12f59ab6334b78ecb56e01d416d9f": "2026-10-02",
-    "66c3072ee064e7c0e67999e7e99cef66ce7f9a75": "2026-10-02",
-    "614ab19d96929b83c0aef1cee9c47353aa350ccd": "2026-10-02",
-    "331911c945bcd48eefcd4195fed9832cdc74886a": "2026-10-02",
-    "48cdfbd86837201a27e223ab89b118a2752f6d6b": "2026-10-02",
-    "c2ce9166d730fac9a558c5e729b4fd9e808507ca": "2026-10-02",
-    "6962351a88e92c1491384a07fdd79b73efe38ec8": "2026-10-02",
-    "6229756c735d445197ae1b46c61c18e211f7ebf1": "2026-10-02",
-    "941da3e0db78ccb344c11f8f969393741330628e": "2026-10-02",
-    "54cf6320288e0e2527337fc3336c000a114b62d7": "2026-10-02",
-    "a789287865bffe246591d80bb4ec98666f3ed751": "2026-10-02",
-    "d48f634fcaaa69802dc5515fa4be9e0ede091212": "2026-10-02",
-    "311dfe8234910c8e38f14f581e49187db8e52704": "2026-10-02",
-    "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243": "2026-10-02",
     "a2ee70583a0d0ff2621a90ec4e51104809b6dae0": "2026-10-16",
     "1453ef909099c483481caddc23ce47d69bae65b2": "2026-10-16",
     "9d583fe2b3f564444dc7e549b1ebbaa615dda506": "2026-10-16",
@@ -517,9 +499,19 @@
     "8ef6921d26ea2b0aa6d14b15590d1ba31a96e6cf": "2026-12-18",
     "e2172154fdc6d4a49f5a126edecda957939c5a53": "2026-12-18",
     "5a16c579684811a84866ba944a9e9c66a2dcf393": "2026-12-19",
-    "0171ca06b90e11e60863f5fa82e125c454e0d712": "2026-12-22"
+    "0171ca06b90e11e60863f5fa82e125c454e0d712": "2026-12-22",
+    "420a0bc63bb43532aa48a35c14aee0ec8d0cf7f8": "2026-12-30"
   },
   "entries": [
+    {
+      "date": "2026-12-30",
+      "path": "release-notes/7.0/versions.rst",
+      "classification": "Added information",
+      "description": "Added release notes for Omnia 7.12.24 with improvements to page management, search, documents, processes, and accessibility.",
+      "sources": [
+        "420a0bc63bb43532aa48a35c14aee0ec8d0cf7f8"
+      ]
+    },
     {
       "date": "2026-12-22",
       "path": "release-notes/omnia-feed/7/hotfix-releases/versions.rst",
@@ -2934,56 +2926,6 @@
         "9464e3b4539d5c6c90341c3569f9ae1c9f293230",
         "a0fb2ad04887ee3ee4acfa7ef4a7b0d05fb20baa",
         "c7b0f648b5c44a74b2693e7b8ad618816083dc29"
-      ]
-    },
-    {
-      "date": "2026-10-02",
-      "path": "use-omnia-in-sharepoint/index.rst",
-      "classification": "Added information",
-      "description": "Added section documenting sign-off requests for SharePoint pages with explanation of how the feature works.",
-      "sources": [
-        "3e8cc3724df12f59ab6334b78ecb56e01d416d9f",
-        "54cf6320288e0e2527337fc3336c000a114b62d7",
-        "614ab19d96929b83c0aef1cee9c47353aa350ccd",
-        "66c3072ee064e7c0e67999e7e99cef66ce7f9a75",
-        "ceba983f7d6050baf79e71e984f2bacd3bff3ac5"
-      ]
-    },
-    {
-      "date": "2026-10-02",
-      "path": "release-notes/omnia-feed/omnia-feed-app/7/versions.rst",
-      "classification": "Added information",
-      "description": "Added release notes documenting version 7.11.8 improvements to authentication flow, PDF link handling, and page variation matching.",
-      "sources": [
-        "72b70e0b8ed73e0487b0885c4e0c1844a3dd9243"
-      ]
-    },
-    {
-      "date": "2026-10-02",
-      "path": "admin-settings/tenant-settings/sign-off-requests-613/sign-off-templates-613/index.rst",
-      "classification": "Updated guidance",
-      "description": "Added separate procedures for adding SharePoint pages to sign-off templates, with reorganized and clearer step-by-step instructions for both Omnia and SharePoint workflows.",
-      "sources": [
-        "311dfe8234910c8e38f14f581e49187db8e52704",
-        "48cdfbd86837201a27e223ab89b118a2752f6d6b",
-        "6229756c735d445197ae1b46c61c18e211f7ebf1",
-        "6962351a88e92c1491384a07fdd79b73efe38ec8",
-        "941da3e0db78ccb344c11f8f969393741330628e",
-        "a789287865bffe246591d80bb4ec98666f3ed751",
-        "c2ce9166d730fac9a558c5e729b4fd9e808507ca",
-        "d48f634fcaaa69802dc5515fa4be9e0ede091212"
-      ]
-    },
-    {
-      "date": "2026-10-02",
-      "path": "admin-settings/tenant-settings/sign-off-requests-613/index.rst",
-      "classification": "Updated guidance",
-      "description": "Added prerequisites section clarifying required tenant features and updated scope to specify sign-off availability for Omnia and SharePoint pages.",
-      "sources": [
-        "331911c945bcd48eefcd4195fed9832cdc74886a",
-        "45bf76ee0582d11eb39c6842b769b48a16a415cb",
-        "5bdfc0997548c1efc09d39cbcbdbd43c1baba2a4",
-        "a1804d1142a7afc5a66d2d5b393fe9f63dc0e182"
       ]
     }
   ]
